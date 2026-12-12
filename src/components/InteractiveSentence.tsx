@@ -92,11 +92,36 @@ const lexicon:Record<string,Entry>={
 'auftreten':{lemma:'auftreten',type:'Verb',meaning:'يظهر؛ يحدث',infinitive:'auftreten',praeteritum:'trat auf',perfekt:'ist aufgetreten',partizip:'aufgetreten'},
 'erscheinen':{lemma:'erscheinen',type:'Verb',meaning:'يظهر؛ يبدو؛ يصدر',infinitive:'erscheinen',praeteritum:'erschien',perfekt:'ist erschienen',partizip:'erschienen'},
 'führen':{lemma:'führen',type:'Verb',meaning:'يقود؛ يؤدي إلى',infinitive:'führen',praeteritum:'führte',perfekt:'hat geführt',partizip:'geführt'},
+,'erledigen':{lemma:'erledigen',type:'Verb, Infinitiv',meaning:'يُنجز؛ يُتمّ؛ يتعامل مع أمر وينهيه',infinitive:'erledigen',praeteritum:'erledigte',perfekt:'hat erledigt',partizip:'erledigt',example:'Viele Behördengänge lassen sich inzwischen online erledigen.',exampleTranslation:'أصبح من الممكن الآن إنجاز كثير من المعاملات الحكومية عبر الإنترنت.'}
+,'wahrnehmen':{lemma:'wahrnehmen',type:'Verb',meaning:'يدرك؛ يلاحظ؛ ينظر إلى شيء باعتباره',infinitive:'wahrnehmen',praeteritum:'nahm wahr',perfekt:'hat wahrgenommen',partizip:'wahrgenommen'}
+,'ausschließlich':{lemma:'ausschließlich',type:'Adverb',meaning:'حصريًا؛ فقط'}
+,'zunehmend':{lemma:'zunehmend',type:'Adverb / Adjektiv',meaning:'بشكل متزايد؛ متزايد'}
+,'Verlagerung':{lemma:'die Verlagerung',type:'Substantiv, feminin',meaning:'نقل؛ تحويل؛ انتقال مركز النشاط',gender:'die',plural:'die Verlagerungen'}
+,'Hindernisse':{lemma:'das Hindernis',type:'Substantiv, neutrum (Plural)',meaning:'عقبات؛ عوائق',gender:'das',plural:'die Hindernisse'}
+,'Hindernis':{lemma:'das Hindernis',type:'Substantiv, neutrum',meaning:'عقبة؛ عائق',gender:'das',plural:'die Hindernisse'}
+,'Voraussetzung':{lemma:'die Voraussetzung',type:'Substantiv, feminin',meaning:'شرط مسبق؛ متطلب أساسي',gender:'die',plural:'die Voraussetzungen'}
+,'zuverlässig':{lemma:'zuverlässig',type:'Adjektiv / Adverb',meaning:'موثوق؛ يمكن الاعتماد عليه'}
+,'verbunden':{lemma:'verbinden',type:'Partizip II / Adjektiv',meaning:'مرتبط؛ متصل',infinitive:'verbinden',praeteritum:'verband',perfekt:'hat verbunden',partizip:'verbunden'}
+,'Zeitersparnis':{lemma:'die Zeitersparnis',type:'Substantiv, feminin',meaning:'توفير الوقت',gender:'die'}
+,'gleichsetzen':{lemma:'gleichsetzen',type:'Verb',meaning:'يساوي بين شيئين؛ يعتبرهما شيئًا واحدًا',infinitive:'gleichsetzen',praeteritum:'setzte gleich',perfekt:'hat gleichgesetzt',partizip:'gleichgesetzt'}
+,'betrachten':{lemma:'betrachten',type:'Verb',meaning:'ينظر إلى؛ يتناول؛ يعتبر',infinitive:'betrachten',praeteritum:'betrachtete',perfekt:'hat betrachtet',partizip:'betrachtet'}
+,'ermöglicht':{lemma:'ermöglichen',type:'Verb, Präsens / Partizip II',meaning:'يتيح؛ يمكّن',infinitive:'ermöglichen',praeteritum:'ermöglichte',perfekt:'hat ermöglicht',partizip:'ermöglicht'}
+,'erheblich':{lemma:'erheblich',type:'Adjektiv / Adverb',meaning:'كبير؛ ملحوظ؛ بدرجة كبيرة'}
+,'vertraut':{lemma:'vertraut',type:'Adjektiv / Partizip II',meaning:'مألوف؛ على دراية بـ'}
+,'inzwischen':{lemma:'inzwischen',type:'Adverb',meaning:'في هذه الأثناء؛ الآن؛ في الوقت الحالي'}
+,'innerhalb':{lemma:'innerhalb',type:'Präposition + Genitiv',meaning:'داخل؛ في غضون'}
+,'früher':{lemma:'früh',type:'Adverb / Komparativ',meaning:'سابقًا؛ في وقت أبكر'}
+,'verbessern':{lemma:'verbessern',type:'Verb',meaning:'يحسّن؛ يطوّر',infinitive:'verbessern',praeteritum:'verbesserte',perfekt:'hat verbessert',partizip:'verbessert'}
+,'bedeutsam':{lemma:'bedeutsam',type:'Adjektiv',meaning:'ذو أهمية؛ مؤثر'}
+,'ermöglichen':{lemma:'ermöglichen',type:'Verb',meaning:'يتيح؛ يمكّن',infinitive:'ermöglichen',praeteritum:'ermöglichte',perfekt:'hat ermöglicht',partizip:'ermöglicht'}
+
 };
 function fallback(word:string):Entry{
  const low=word.toLocaleLowerCase('de');
  if(lexicon[low])return lexicon[low];
  if(lexicon[word])return lexicon[word];
+ const caseInsensitiveKey=Object.keys(lexicon).find(key=>key.toLocaleLowerCase('de')===low);
+ if(caseInsensitiveKey)return lexicon[caseInsensitiveKey];
  if(/(ieren|en)$/.test(low))return{lemma:low,type:'Vermutlich Verb (Infinitiv oder flektierte Form)',meaning:'المعنى التفصيلي لهذا الفعل يحتاج إلى قاموس معجمي؛ اضغط على صيغة المصدر بعد التحقق من السياق.',note:'التصريفات غير مخمّنة حتى لا تظهر لك معلومات صرفية غير دقيقة.'};
  if(/(ung|heit|keit|schaft|tion|tät|ismus)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, feminin',meaning:'غالبًا اسم يدل على مفهوم أو حالة؛ المعنى المعجمي يحتاج إلى مراجعة السياق.',gender:'die'};
  if(/(lich|ig|isch|bar|sam|los|voll)$/.test(low))return{lemma:low,type:'Vermutlich Adjektiv',meaning:'غالبًا صفة؛ معناها الدقيق يعتمد على سياق الجملة.'};
