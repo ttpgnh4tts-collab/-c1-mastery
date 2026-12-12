@@ -1,5 +1,5 @@
 import{useState}from'react';import{Bookmark,X}from'lucide-react';
-type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praeteritum?:string;perfekt?:string;partizip?:string;note?:string};
+type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
 'der':{lemma:'der',type:'bestimmter Artikel',meaning:'أداة تعريف للمذكر أو في حالات إعرابية أخرى.'},
@@ -26,7 +26,7 @@ const lexicon:Record<string,Entry>={
 'muss':{lemma:'müssen',type:'Modalverb, 3. Person Singular',meaning:'يجب؛ يتعين عليه',infinitive:'müssen',praeteritum:'musste',perfekt:'hat gemusst',partizip:'gemusst'},
 'Menschen':{lemma:'der Mensch',type:'Substantiv, maskulin (Plural)',meaning:'الناس؛ البشر',gender:'der',plural:'die Menschen'},
 'Mensch':{lemma:'der Mensch',type:'Substantiv, maskulin',meaning:'إنسان؛ شخص',gender:'der',plural:'die Menschen'},
-'Digitalisierung':{lemma:'die Digitalisierung',type:'Substantiv, feminin',meaning:'الرقمنة؛ التحول الرقمي',gender:'die',plural:'kein üblicher Plural'},
+ 'Digitalisierung':{lemma:'die Digitalisierung',type:'Substantiv, feminin',meaning:'الرقمنة؛ التحول الرقمي',gender:'die',plural:'kein üblicher Plural',example:'Die Digitalisierung verändert unseren Alltag.',exampleTranslation:'تغيّر الرقمنة حياتنا اليومية.'},
 'Technologien':{lemma:'die Technologie',type:'Substantiv, feminin (Plural)',meaning:'التقنيات',gender:'die',plural:'die Technologien'},
 'Technologie':{lemma:'die Technologie',type:'Substantiv, feminin',meaning:'التكنولوجيا؛ التقنية',gender:'die',plural:'die Technologien'},
 'Alltag':{lemma:'der Alltag',type:'Substantiv, maskulin',meaning:'الحياة اليومية؛ الروتين اليومي',gender:'der',plural:'die Alltage (selten)'},
@@ -37,17 +37,17 @@ const lexicon:Record<string,Entry>={
 'Abhängigkeiten':{lemma:'die Abhängigkeit',type:'Substantiv, feminin (Plural)',meaning:'حالات الاعتماد؛ التبعيات',gender:'die',plural:'die Abhängigkeiten'},
 'Abhängigkeit':{lemma:'die Abhängigkeit',type:'Substantiv, feminin',meaning:'اعتماد؛ تبعية',gender:'die',plural:'die Abhängigkeiten'},
 'Kommunikation':{lemma:'die Kommunikation',type:'Substantiv, feminin',meaning:'التواصل؛ الاتصال',gender:'die',plural:'die Kommunikationen (selten)'},
-'Verantwortung':{lemma:'die Verantwortung',type:'Substantiv, feminin',meaning:'المسؤولية',gender:'die',plural:'die Verantwortungen'},
+ 'Verantwortung':{lemma:'die Verantwortung',type:'Substantiv, feminin',meaning:'المسؤولية',gender:'die',plural:'die Verantwortungen',example:'Unternehmen tragen gesellschaftliche Verantwortung.',exampleTranslation:'تتحمل الشركات مسؤولية مجتمعية.'},
 'Bildung':{lemma:'die Bildung',type:'Substantiv, feminin',meaning:'التعليم؛ التكوين',gender:'die'},
-'Gefahr':{lemma:'die Gefahr',type:'Substantiv, feminin',meaning:'الخطر',gender:'die',plural:'die Gefahren'},
+ 'Gefahr':{lemma:'die Gefahr',type:'Substantiv, feminin',meaning:'الخطر',gender:'die',plural:'die Gefahren',example:'Es besteht die Gefahr sozialer Ausgrenzung.',exampleTranslation:'هناك خطر حدوث إقصاء اجتماعي.'},
 'Frage':{lemma:'die Frage',type:'Substantiv, feminin',meaning:'السؤال؛ المسألة',gender:'die',plural:'die Fragen'},
 'Grenze':{lemma:'die Grenze',type:'Substantiv, feminin',meaning:'الحد؛ الحدود الفاصلة',gender:'die',plural:'die Grenzen'},
 'Regeln':{lemma:'die Regel',type:'Substantiv, feminin (Plural)',meaning:'القواعد',gender:'die',plural:'die Regeln'},
 'Regel':{lemma:'die Regel',type:'Substantiv, feminin',meaning:'قاعدة',gender:'die',plural:'die Regeln'},
-'Zugang':{lemma:'der Zugang',type:'Substantiv, maskulin',meaning:'الوصول؛ إمكانية الدخول',gender:'der',plural:'die Zugänge'},
+ 'Zugang':{lemma:'der Zugang',type:'Substantiv, maskulin',meaning:'الوصول؛ إمكانية الدخول',gender:'der',plural:'die Zugänge',example:'Nicht alle Menschen haben Zugang zum Internet.',exampleTranslation:'ليس لدى جميع الناس إمكانية الوصول إلى الإنترنت.'},
 'Erfahrungen':{lemma:'die Erfahrung',type:'Substantiv, feminin (Plural)',meaning:'الخبرات؛ التجارب',gender:'die',plural:'die Erfahrungen'},
 'Erfahrung':{lemma:'die Erfahrung',type:'Substantiv, feminin',meaning:'خبرة؛ تجربة',gender:'die',plural:'die Erfahrungen'},
-'Kompetenz':{lemma:'die Kompetenz',type:'Substantiv, feminin',meaning:'الكفاءة؛ القدرة',gender:'die',plural:'die Kompetenzen'},
+ 'Kompetenz':{lemma:'die Kompetenz',type:'Substantiv, feminin',meaning:'الكفاءة؛ القدرة',gender:'die',plural:'die Kompetenzen',example:'Digitale Kompetenz wird immer wichtiger.',exampleTranslation:'أصبحت الكفاءة الرقمية أكثر أهمية.'},
 'Angebote':{lemma:'das Angebot',type:'Substantiv, neutrum (Plural)',meaning:'العروض؛ الخدمات المتاحة',gender:'das',plural:'die Angebote'},
 'Angebot':{lemma:'das Angebot',type:'Substantiv, neutrum',meaning:'عرض؛ خدمة متاحة',gender:'das',plural:'die Angebote'},
 'Informationen':{lemma:'die Information',type:'Substantiv, feminin (Plural)',meaning:'المعلومات',gender:'die',plural:'die Informationen'},
@@ -68,10 +68,10 @@ const lexicon:Record<string,Entry>={
 'kritisch':{lemma:'kritisch',type:'Adjektiv/Adverb',meaning:'نقدي؛ نقديًا'},
 'zugänglich':{lemma:'zugänglich',type:'Adjektiv',meaning:'متاح؛ سهل الوصول'},
 'verlässlich':{lemma:'verlässlich',type:'Adjektiv',meaning:'موثوق'},
-'unbestreitbar':{lemma:'unbestreitbar',type:'Adjektiv/Adverb',meaning:'لا يمكن إنكاره؛ مؤكد'},
-'verkürzt':{lemma:'verkürzen',type:'Partizip II / Adjektiv',meaning:'مختصر؛ بصورة مخلّة',infinitive:'verkürzen',praeteritum:'verkürzte',perfekt:'hat verkürzt',partizip:'verkürzt'},
-'verschwimmt':{lemma:'verschwimmen',type:'Verb, 3. Person Singular Präsens',meaning:'تتلاشى حدوده؛ يصبح غير واضح',infinitive:'verschwimmen',praeteritum:'verschwamm',perfekt:'ist verschwommen',partizip:'verschwommen'},
-'verschwimmen':{lemma:'verschwimmen',type:'Verb, Infinitiv',meaning:'تتلاشى حدوده؛ يصبح غير واضح',infinitive:'verschwimmen',praeteritum:'verschwamm',perfekt:'ist verschwommen',partizip:'verschwommen'},
+ 'unbestreitbar':{lemma:'unbestreitbar',type:'Adjektiv/Adverb',meaning:'لا يمكن إنكاره؛ مؤكد',example:'Die Digitalisierung hat unbestreitbare Vorteile.',exampleTranslation:'للرقمنة مزايا لا يمكن إنكارها.'},
+ 'verkürzt':{lemma:'verkürzen',type:'Partizip II / Adjektiv',meaning:'مختصر؛ بصورة مخلّة',infinitive:'verkürzen',praeteritum:'verkürzte',perfekt:'hat verkürzt',partizip:'verkürzt',example:'Es wäre verkürzt, das Problem nur technisch zu betrachten.',exampleTranslation:'سيكون من المخلّ النظر إلى المشكلة من الجانب التقني فقط.'},
+ 'verschwimmt':{lemma:'verschwimmen',type:'Verb, 3. Person Singular Präsens',meaning:'تتلاشى حدوده؛ يصبح غير واضح',infinitive:'verschwimmen',praeteritum:'verschwamm',perfekt:'ist verschwommen',partizip:'verschwommen',example:'Die Grenze zwischen Arbeit und Freizeit verschwimmt.',exampleTranslation:'تتلاشى الحدود بين العمل ووقت الفراغ.'},
+ 'verschwimmen':{lemma:'verschwimmen',type:'Verb, Infinitiv',meaning:'تتلاشى حدوده؛ يصبح غير واضح',infinitive:'verschwimmen',praeteritum:'verschwamm',perfekt:'ist verschwommen',partizip:'verschwommen',example:'Die Grenze zwischen Arbeit und Freizeit verschwimmt.',exampleTranslation:'تتلاشى الحدود بين العمل ووقت الفراغ.'},
 'erschweren':{lemma:'erschweren',type:'Verb, Infinitiv',meaning:'يجعل الأمر أكثر صعوبة',infinitive:'erschweren',praeteritum:'erschwerte',perfekt:'hat erschwert',partizip:'erschwert'},
 'ermöglichen':{lemma:'ermöglichen',type:'Verb, Infinitiv',meaning:'يتيح؛ يمكّن',infinitive:'ermöglichen',praeteritum:'ermöglichte',perfekt:'hat ermöglicht',partizip:'ermöglicht'},
 'verändern':{lemma:'verändern',type:'Verb, Infinitiv',meaning:'يغيّر؛ يبدّل',infinitive:'verändern',praeteritum:'veränderte',perfekt:'hat verändert',partizip:'verändert'},
@@ -106,5 +106,5 @@ export function InteractiveSentence({text,translation,saved,onSave}:{text:string
  const[active,setActive]=useState<string|null>(null);const[showTranslation,setShowTranslation]=useState(false);
  const entry=active?fallback(active):null;
  const tokens=text.split(/([\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*)/gu);
- return <div className="interactive-sentence"><p className="interactive-text">{tokens.map((part,i)=>/^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)?<button key={i} className={'word-token '+(saved.includes(part)?'word-saved':'')} onClick={()=>setActive(part)}>{part}</button>:<span key={i}>{part}</span>)}</p>{translation&&<><button className="translation-toggle" onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?'إخفاء الترجمة':'ترجمة الجملة'}</button>{showTranslation&&<p className="sentence-translation" dir="rtl">{translation}</p>}</>}{active&&entry&&<div className="word-popover"><button className="word-close" onClick={()=>setActive(null)}><X/></button><small>WORTANALYSE</small><h3>{active}</h3><div className="word-detail"><b>Grundform</b><span>{entry.lemma}</span></div><div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div><div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>{entry.gender&&<div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}{entry.plural&&<div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}{entry.infinitive&&<div className="verb-forms"><b>Verbformen</b><span>Infinitiv: {entry.infinitive}</span><span>Präteritum: {entry.praeteritum}</span><span>Perfekt: {entry.perfekt}</span><span>Partizip II: {entry.partizip}</span></div>}{entry.note&&<p className="word-note">{entry.note}</p>}<button className="save-word" onClick={()=>onSave(active!)}><Bookmark/> {saved.includes(active)?'Gespeichert':'Wort speichern'}</button></div>}</div>
+ return <div className="interactive-sentence"><p className="interactive-text">{tokens.map((part,i)=>/^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)?<button key={i} className={'word-token '+(saved.includes(part)?'word-saved':'')} onClick={()=>setActive(part)}>{part}</button>:<span key={i}>{part}</span>)}</p>{translation&&<><button className="translation-toggle" onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?'إخفاء الترجمة':'ترجمة الجملة'}</button>{showTranslation&&<p className="sentence-translation" dir="rtl">{translation}</p>}</>}{active&&entry&&<div className="word-popover"><button className="word-close" onClick={()=>setActive(null)}><X/></button><small>WORTANALYSE</small><h3>{active}</h3><div className="word-detail"><b>Grundform</b><span>{entry.lemma}</span></div><div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div><div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>{entry.gender&&<div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}{entry.plural&&<div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}{entry.infinitive&&<div className="verb-forms"><b>Verbformen</b><span>Infinitiv: {entry.infinitive}</span><span>Präteritum: {entry.praeteritum}</span><span>Perfekt: {entry.perfekt}</span><span>Partizip II: {entry.partizip}</span></div>}{entry.example&&<div className="word-example"><b>Beispiel</b><span>{entry.example}</span><small dir="rtl">{entry.exampleTranslation}</small></div>}{entry.note&&<p className="word-note">{entry.note}</p>}<button className="save-word" onClick={()=>onSave(active!)}><Bookmark/> {saved.includes(active)?'Gespeichert':'Wort speichern'}</button></div>}</div>
 }
