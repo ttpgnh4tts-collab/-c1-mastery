@@ -754,10 +754,30 @@ const articleExtra:Record<string,Entry>={
 'Chancen':{lemma:'die Chance',type:'Substantiv, feminin (Plural)',meaning:'الفرص؛ الإمكانيات',gender:'die',plural:'die Chancen'}
 };
 
+
+const articleFinal:Record<string,Entry>={
+'technische':{lemma:'technisch',type:'Adjektiv, flektiert',meaning:'تقني؛ تكنولوجي'},
+'Sprachkenntnissen':{lemma:'die Sprachkenntnis',type:'Substantiv, feminin (Dativ Plural)',meaning:'المهارات اللغوية؛ المعرفة باللغة',gender:'die',plural:'die Sprachkenntnisse'},
+'zusätzliche':{lemma:'zusätzlich',type:'Adjektiv, flektiert',meaning:'إضافي؛ زائد'},
+'vermeintlich':{lemma:'vermeintlich',type:'Adjektiv/Adverb',meaning:'مزعوم؛ مفترض ظاهريًا'},
+'stattfinden':{lemma:'stattfinden',type:'Verb',meaning:'يحدث؛ يُقام؛ يجري',infinitive:'stattfinden',praeteritum:'fand statt',perfekt:'hat stattgefunden',partizip:'stattgefunden'},
+'Medienkompetenz':{lemma:'die Medienkompetenz',type:'Substantiv, feminin',meaning:'الكفاءة الإعلامية؛ القدرة على التعامل النقدي مع وسائل الإعلام',gender:'die'},
+'bleiben':{lemma:'bleiben',type:'Verb',meaning:'يبقى؛ يظل',infinitive:'bleiben',praeteritum:'blieb',perfekt:'ist geblieben',partizip:'geblieben'},
+'wirtschaftliche':{lemma:'wirtschaftlich',type:'Adjektiv, flektiert',meaning:'اقتصادي؛ متعلق بالاقتصاد'},
+'gesellschaftlicher':{lemma:'gesellschaftlich',type:'Adjektiv, flektiert',meaning:'مجتمعي؛ اجتماعي'},
+'Bereichen':{lemma:'der Bereich',type:'Substantiv, maskulin (Dativ Plural)',meaning:'المجالات؛ القطاعات',gender:'der',plural:'die Bereiche'},
+'privaten':{lemma:'privat',type:'Adjektiv, flektiert',meaning:'خاص؛ شخصي'},
+'setzt':{lemma:'setzen',type:'Verb, Präsens',meaning:'يضع؛ يحدد؛ يفرض',infinitive:'setzen',praeteritum:'setzte',perfekt:'hat gesetzt',partizip:'gesetzt'},
+'verbessern':{lemma:'verbessern',type:'Verb',meaning:'يحسّن؛ يطوّر',infinitive:'verbessern',praeteritum:'verbesserte',perfekt:'hat verbessert',partizip:'verbessert'},
+'gute':{lemma:'gut',type:'Adjektiv, flektiert',meaning:'جيد؛ حسن'}
+};
 function fallback(word:string):Entry{
  const low=word.toLocaleLowerCase('de');
+ if(articleFinal[word])return articleFinal[word];
  if(articleExtra[word])return articleExtra[word];
  if(articleEntries[word])return articleEntries[word];
+ const finalKey=Object.keys(articleFinal).find(key=>key.toLocaleLowerCase('de')===low);
+ if(finalKey)return articleFinal[finalKey];
  const extraKey=Object.keys(articleExtra).find(key=>key.toLocaleLowerCase('de')===low);
  if(extraKey)return articleExtra[extraKey];
  const articleKey=Object.keys(articleEntries).find(key=>key.toLocaleLowerCase('de')===low);
