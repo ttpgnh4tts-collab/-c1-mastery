@@ -832,25 +832,20 @@ const functionWords:Record<string,Entry>={
 'viel':{lemma:'viel',type:'Indefinitpronomen/Adverb',meaning:'كثير؛ الكثير'},
 'machen':{lemma:'machen',type:'Verb',meaning:'يفعل؛ يصنع؛ يجعل',infinitive:'machen',praeteritum:'machte',perfekt:'hat gemacht',partizip:'gemacht'},
 'Was':{lemma:'was',type:'Frage-/Relativpronomen',meaning:'ماذا؛ ما الذي'},
-'wie':{lemma:'wie',type:'Frage-/Vergleichspartikel',meaning:'كيف؛ مثل؛ كما'},
 'ein':{lemma:'ein',type:'Indefinitartikel, maskulin/neutrum',meaning:'أداة نكرة للمذكر أو المحايد'},
-'wird':{lemma:'werden',type:'Verb, Präsens',meaning:'يصبح؛ يتم',infinitive:'werden',praeteritum:'wurde',perfekt:'ist geworden',partizip:'geworden'},
 'einen':{lemma:'ein',type:'Indefinitartikel, Akkusativ maskulin',meaning:'أداة نكرة للمذكر في Akkusativ'},
 'Dadurch':{lemma:'dadurch',type:'Adverb',meaning:'وبذلك؛ نتيجة لذلك؛ من خلال ذلك'},
 'ins':{lemma:'in das',type:'Präposition + Artikel, Akkusativ',meaning:'إلى الـ؛ داخل الـ'},
 'während':{lemma:'während',type:'Präposition + Genitiv / Konjunktion',meaning:'أثناء؛ بينما'},
 'so':{lemma:'so',type:'Adverb/Partikel',meaning:'هكذا؛ بهذا الشكل؛ إلى هذا الحد'},
-'einem':{lemma:'ein',type:'Indefinitartikel, Dativ',meaning:'أداة نكرة في حالة Dativ'},
 'ihre':{lemma:'ihr',type:'Possessivartikel, feminin/Plural',meaning:'خاصتها؛ خاصتهم؛ الخاصة بهم'},
 'dabei':{lemma:'dabei',type:'Adverb',meaning:'في ذلك؛ أثناء ذلك؛ في الوقت نفسه'},
-'welche':{lemma:'welcher',type:'Relativ-/Fragepronomen',meaning:'التي؛ الذين؛ أيّ'},
 'doch':{lemma:'doch',type:'Adverb/Partikel',meaning:'لكن؛ مع ذلك؛ بلى'},
 'zudem':{lemma:'zudem',type:'Adverb',meaning:'علاوة على ذلك؛ بالإضافة إلى ذلك'},
 'immer':{lemma:'immer',type:'Adverb',meaning:'دائمًا؛ باستمرار'},
 'zum':{lemma:'zu dem',type:'Präposition + Artikel, Dativ',meaning:'إلى الـ؛ بالنسبة إلى'},
 'ohne':{lemma:'ohne',type:'Präposition + Akkusativ',meaning:'بدون؛ من دون'},
 'diese':{lemma:'dieser',type:'Demonstrativartikel/Pronomen',meaning:'هذه؛ هؤلاء؛ هذا'},
-'einer':{lemma:'ein',type:'Indefinitartikel/Pronomen, feminin',meaning:'واحدة؛ أداة نكرة مؤنثة'},
 'geht':{lemma:'gehen',type:'Verb, Präsens',meaning:'يذهب؛ يسير؛ يتعلق الأمر بـ',infinitive:'gehen',praeteritum:'ging',perfekt:'ist gegangen',partizip:'gegangen'},
 'bereits':{lemma:'bereits',type:'Adverb',meaning:'بالفعل؛ مسبقًا'},
 'Solche':{lemma:'solch',type:'Demonstrativartikel/Pronomen',meaning:'مثل هذه؛ من هذا النوع'},
@@ -865,14 +860,25 @@ const functionWords:Record<string,Entry>={
 'Sie':{lemma:'sie/Sie',type:'Personalpronomen, 3. Person Plural / Höflichkeitsform',meaning:'هم/هن؛ حضرتك/حضراتكم'},
 'lassen':{lemma:'lassen',type:'Verb',meaning:'يترك؛ يسمح؛ يجعل',infinitive:'lassen',praeteritum:'ließ',perfekt:'hat gelassen',partizip:'gelassen'},
 'Wenn':{lemma:'wenn',type:'Konjunktion',meaning:'إذا؛ عندما'},
-'kein':{lemma:'kein',type:'Negativartikel',meaning:'لا؛ ليس أيّ'}
+
+};
+
+const functionWordsFinal:Record<string,Entry>={
+'Besonders':{lemma:'besonders',type:'Adverb',meaning:'بشكل خاص؛ على وجه الخصوص'},
+'noch':{lemma:'noch',type:'Adverb/Partikel',meaning:'ما زال؛ لا يزال؛ إضافي؛ حتى الآن'},
+'somit':{lemma:'somit',type:'Adverb',meaning:'وبالتالي؛ ومن ثمّ'},
+'um':{lemma:'um',type:'Präposition + Akkusativ / Konjunktion',meaning:'حول؛ عند؛ لكي (حسب السياق)'},
+'vom':{lemma:'von dem',type:'Präposition + Artikel, Dativ',meaning:'من الـ؛ عن الـ'}
 };
 function fallback(word:string):Entry{
  const low=word.toLocaleLowerCase('de');
+ if(functionWordsFinal[word])return functionWordsFinal[word];
  if(functionWords[word])return functionWords[word];
  if(articleFinal[word])return articleFinal[word];
  if(articleExtra[word])return articleExtra[word];
  if(articleEntries[word])return articleEntries[word];
+ const finalFunctionKey=Object.keys(functionWordsFinal).find(key=>key.toLocaleLowerCase('de')===low);
+ if(finalFunctionKey)return functionWordsFinal[finalFunctionKey];
  const functionKey=Object.keys(functionWords).find(key=>key.toLocaleLowerCase('de')===low);
  if(functionKey)return functionWords[functionKey];
  const finalKey=Object.keys(articleFinal).find(key=>key.toLocaleLowerCase('de')===low);
