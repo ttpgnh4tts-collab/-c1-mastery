@@ -34,7 +34,6 @@ const lexicon:Record<string,Entry>={
 'Fortschritt':{lemma:'der Fortschritt',type:'Substantiv, maskulin',meaning:'التقدم',gender:'der',plural:'die Fortschritte'},
 'Anwendungen':{lemma:'die Anwendung',type:'Substantiv, feminin (Plural)',meaning:'التطبيقات؛ الاستخدامات',gender:'die',plural:'die Anwendungen'},
 'Anwendung':{lemma:'die Anwendung',type:'Substantiv, feminin',meaning:'تطبيق؛ استخدام',gender:'die',plural:'die Anwendungen'},
-'Menschen':{lemma:'der Mensch',type:'Substantiv, maskulin (Plural)',meaning:'الناس؛ البشر',gender:'der',plural:'die Menschen'},
 'Abhängigkeiten':{lemma:'die Abhängigkeit',type:'Substantiv, feminin (Plural)',meaning:'حالات الاعتماد؛ التبعيات',gender:'die',plural:'die Abhängigkeiten'},
 'Abhängigkeit':{lemma:'die Abhängigkeit',type:'Substantiv, feminin',meaning:'اعتماد؛ تبعية',gender:'die',plural:'die Abhängigkeiten'},
 'Kommunikation':{lemma:'die Kommunikation',type:'Substantiv, feminin',meaning:'التواصل؛ الاتصال',gender:'die',plural:'die Kommunikationen (selten)'},
@@ -78,7 +77,6 @@ const lexicon:Record<string,Entry>={
 'verändern':{lemma:'verändern',type:'Verb, Infinitiv',meaning:'يغيّر؛ يبدّل',infinitive:'verändern',praeteritum:'veränderte',perfekt:'hat verändert',partizip:'verändert'},
 'verändert':{lemma:'verändern',type:'Verb, Präsens/Partizip II',meaning:'يغيّر؛ تغيّر',infinitive:'verändern',praeteritum:'veränderte',perfekt:'hat verändert',partizip:'verändert'},
 'profitieren':{lemma:'profitieren',type:'Verb, Infinitiv',meaning:'يستفيد',infinitive:'profitieren',praeteritum:'profitierte',perfekt:'hat profitiert',partizip:'profitiert'},
-'profitieren':{lemma:'profitieren',type:'Verb, Infinitiv',meaning:'يستفيد',infinitive:'profitieren',praeteritum:'profitierte',perfekt:'hat profitiert',partizip:'profitiert'},
 'abschaffen':{lemma:'abschaffen',type:'trennbares Verb',meaning:'يلغي؛ يستغني عن',infinitive:'abschaffen',praeteritum:'schaffte ab',perfekt:'hat abgeschafft',partizip:'abgeschafft'},
 'übernehmen':{lemma:'übernehmen',type:'Verb',meaning:'يتولى؛ يتبنّى',infinitive:'übernehmen',praeteritum:'übernahm',perfekt:'hat übernommen',partizip:'übernommen'},
 'verstehen':{lemma:'verstehen',type:'Verb',meaning:'يفهم',infinitive:'verstehen',praeteritum:'verstand',perfekt:'hat verstanden',partizip:'verstanden'},
@@ -93,7 +91,6 @@ const lexicon:Record<string,Entry>={
 'teilnehmen':{lemma:'teilnehmen',type:'Verb',meaning:'يشارك',infinitive:'teilnehmen',praeteritum:'nahm teil',perfekt:'hat teilgenommen',partizip:'teilgenommen'},
 'auftreten':{lemma:'auftreten',type:'Verb',meaning:'يظهر؛ يحدث',infinitive:'auftreten',praeteritum:'trat auf',perfekt:'ist aufgetreten',partizip:'aufgetreten'},
 'erscheinen':{lemma:'erscheinen',type:'Verb',meaning:'يظهر؛ يبدو؛ يصدر',infinitive:'erscheinen',praeteritum:'erschien',perfekt:'ist erschienen',partizip:'erschienen'},
-'führen':{lemma:'führen',type:'Verb',meaning:'يقود؛ يؤدي إلى',infinitive:'führen',praeteritum:'führte',perfekt:'hat geführt',partizip:'geführt'},
 'führen':{lemma:'führen',type:'Verb',meaning:'يقود؛ يؤدي إلى',infinitive:'führen',praeteritum:'führte',perfekt:'hat geführt',partizip:'geführt'},
 };
 function fallback(word:string):Entry{
