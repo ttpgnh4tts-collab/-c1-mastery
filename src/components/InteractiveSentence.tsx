@@ -92,7 +92,7 @@ const lexicon:Record<string,Entry>={
 'auftreten':{lemma:'auftreten',type:'Verb',meaning:'يظهر؛ يحدث',infinitive:'auftreten',praeteritum:'trat auf',perfekt:'ist aufgetreten',partizip:'aufgetreten'},
 'erscheinen':{lemma:'erscheinen',type:'Verb',meaning:'يظهر؛ يبدو؛ يصدر',infinitive:'erscheinen',praeteritum:'erschien',perfekt:'ist erschienen',partizip:'erschienen'},
 'führen':{lemma:'führen',type:'Verb',meaning:'يقود؛ يؤدي إلى',infinitive:'führen',praeteritum:'führte',perfekt:'hat geführt',partizip:'geführt'},
-,'erledigen':{lemma:'erledigen',type:'Verb, Infinitiv',meaning:'يُنجز؛ يُتمّ؛ يتعامل مع أمر وينهيه',infinitive:'erledigen',praeteritum:'erledigte',perfekt:'hat erledigt',partizip:'erledigt',example:'Viele Behördengänge lassen sich inzwischen online erledigen.',exampleTranslation:'أصبح من الممكن الآن إنجاز كثير من المعاملات الحكومية عبر الإنترنت.'}
+'erledigen':{lemma:'erledigen',type:'Verb, Infinitiv',meaning:'يُنجز؛ يُتمّ؛ يتعامل مع أمر وينهيه',infinitive:'erledigen',praeteritum:'erledigte',perfekt:'hat erledigt',partizip:'erledigt',example:'Viele Behördengänge lassen sich inzwischen online erledigen.',exampleTranslation:'أصبح من الممكن الآن إنجاز كثير من المعاملات الحكومية عبر الإنترنت.'}
 ,'wahrnehmen':{lemma:'wahrnehmen',type:'Verb',meaning:'يدرك؛ يلاحظ؛ ينظر إلى شيء باعتباره',infinitive:'wahrnehmen',praeteritum:'nahm wahr',perfekt:'hat wahrgenommen',partizip:'wahrgenommen'}
 ,'ausschließlich':{lemma:'ausschließlich',type:'Adverb',meaning:'حصريًا؛ فقط'}
 ,'zunehmend':{lemma:'zunehmend',type:'Adverb / Adjektiv',meaning:'بشكل متزايد؛ متزايد'}
@@ -113,7 +113,6 @@ const lexicon:Record<string,Entry>={
 ,'früher':{lemma:'früh',type:'Adverb / Komparativ',meaning:'سابقًا؛ في وقت أبكر'}
 ,'verbessern':{lemma:'verbessern',type:'Verb',meaning:'يحسّن؛ يطوّر',infinitive:'verbessern',praeteritum:'verbesserte',perfekt:'hat verbessert',partizip:'verbessert'}
 ,'bedeutsam':{lemma:'bedeutsam',type:'Adjektiv',meaning:'ذو أهمية؛ مؤثر'}
-,'ermöglichen':{lemma:'ermöglichen',type:'Verb',meaning:'يتيح؛ يمكّن',infinitive:'ermöglichen',praeteritum:'ermöglichte',perfekt:'hat ermöglicht',partizip:'ermöglicht'}
 
 };
 function fallback(word:string):Entry{
