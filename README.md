@@ -9,7 +9,7 @@ Dein persönlicher Lernraum zur Vorbereitung auf die Goethe-C1-Prüfung.
 - Persönlicher Lernfortschritt und gespeicherte Wörter
 
 ## Aktueller Stand
-Erste Frontend-Grundlage mit Dashboard, Themenbibliothek, Artikelauswahl und lokaler Fortschrittsanzeige.
+Frontend-Grundlage mit Dashboard, 20 Themenbereichen und einem ersten vollständig ausgearbeiteten C1-Lernartikel. Der erste Artikel enthält Lesetext, arabisch erklärte C1-Vokabeln, Redemittel, Satzstrukturanalyse, interaktive Verständnisfragen und eine Diskussionsaufgabe. Fortschritt und Wortmarkierungen sind derzeit sitzungs-/komponentenbasiert; dauerhafte Speicherung und Nutzerkonten sind noch nicht integriert.
 
 ## Lokal starten
 ```bash
