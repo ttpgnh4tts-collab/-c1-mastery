@@ -26,7 +26,7 @@ const lexicon:Record<string,Entry>={
 'muss':{lemma:'müssen',type:'Modalverb, 3. Person Singular',meaning:'يجب؛ يتعين عليه',infinitive:'müssen',praeteritum:'musste',perfekt:'hat gemusst',partizip:'gemusst'},
 'Menschen':{lemma:'der Mensch',type:'Substantiv, maskulin (Plural)',meaning:'الناس؛ البشر',gender:'der',plural:'die Menschen'},
 'Mensch':{lemma:'der Mensch',type:'Substantiv, maskulin',meaning:'إنسان؛ شخص',gender:'der',plural:'die Menschen'},
-'Digitalisierung':{lemma:'die Digitalisierung',type:'Substantiv, feminin',meaning:'الرقمنة؛ التحول الرقمي',gender:'die',plural:'通常 ohne Plural'},
+'Digitalisierung':{lemma:'die Digitalisierung',type:'Substantiv, feminin',meaning:'الرقمنة؛ التحول الرقمي',gender:'die',plural:'kein üblicher Plural'},
 'Technologien':{lemma:'die Technologie',type:'Substantiv, feminin (Plural)',meaning:'التقنيات',gender:'die',plural:'die Technologien'},
 'Technologie':{lemma:'die Technologie',type:'Substantiv, feminin',meaning:'التكنولوجيا؛ التقنية',gender:'die',plural:'die Technologien'},
 'Alltag':{lemma:'der Alltag',type:'Substantiv, maskulin',meaning:'الحياة اليومية؛ الروتين اليومي',gender:'der',plural:'die Alltage (selten)'},
