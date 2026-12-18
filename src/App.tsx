@@ -47,15 +47,17 @@ function routeUrl(route: AppRoute): string {
   return url.pathname + url.search;
 }
 type QuizResult = { answers: Record<number, number>; score: number; total: number; completedAt: string };
+type QuizAttempt = QuizResult & { articleId: string };
 type ProgressData = {
   completedArticles: string[];
   quizResults: Record<string, QuizResult>;
+  quizAttempts: QuizAttempt[];
   lastOpenedArticle: { topicId: string; articleIndex: number; articleId: string } | null;
 };
 
 const PROGRESS_KEY = 'c1-mastery-progress-v1';
 const THEME_KEY = 'c1-mastery-theme';
-const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, lastOpenedArticle: null });
+const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, quizAttempts: [], lastOpenedArticle: null });
 
 function loadProgress(): ProgressData {
   try {
@@ -85,6 +87,19 @@ function loadProgress(): ProgressData {
         };
       }
     }
+    const quizAttempts: QuizAttempt[] = Array.isArray(value.quizAttempts)
+      ? value.quizAttempts.flatMap((attempt: unknown) => {
+          if (!attempt || typeof attempt !== 'object') return [];
+          const item = attempt as Record<string, unknown>;
+          if (typeof item.articleId !== 'string' || !item.answers || typeof item.answers !== 'object' || !Number.isFinite(item.score) || !Number.isFinite(item.total)) return [];
+          const answers: Record<number, number> = {};
+          for (const [key, answer] of Object.entries(item.answers as Record<string, unknown>)) {
+            const index = Number(key);
+            if (Number.isInteger(index) && Number.isInteger(answer)) answers[index] = answer as number;
+          }
+          return [{ articleId: item.articleId, answers, score: item.score as number, total: item.total as number, completedAt: typeof item.completedAt === 'string' ? item.completedAt : '' }];
+        })
+      : Object.entries(quizResults).map(([articleId, result]) => ({ articleId, ...result }));
     const last = value.lastOpenedArticle;
     const lastTopic = last && typeof last.topicId === 'string'
       ? topics.find(topic => topic.id === last.topicId)
@@ -94,7 +109,7 @@ function loadProgress(): ProgressData {
       && last.articleId === lastTopic.id + '-' + last.articleIndex
       ? { topicId: lastTopic.id, articleIndex: last.articleIndex, articleId: last.articleId }
       : null;
-    return { completedArticles: [...new Set(completedArticles)], quizResults, lastOpenedArticle: validLast };
+    return { completedArticles: [...new Set(completedArticles)], quizResults, quizAttempts, lastOpenedArticle: validLast };
   } catch {
     return emptyProgress();
   }
@@ -486,8 +501,12 @@ export default function App() {
               <section id="structures" className="learning-section"><span className="eyebrow">03 / GRAMMATIK IM KONTEXT</span><h2>Komplexe Satzstrukturen</h2>{currentArticle.structures.map((structure, index) => <div className="structure-row" key={structure.sentence}><span>0{index + 1}</span><div><strong>{structure.sentence}</strong><p>{structure.explain}</p></div></div>)}</section>
 
               <section id="quiz" className="learning-section"><span className="eyebrow">04 / LESEVERSTÄNDNIS</span><h2>Prüfe dein Verständnis</h2>{currentArticle.questions.map((question, index) => <div className="quiz-card" key={question.q}><strong>{index + 1}. {question.q}</strong>{question.options.map((option, optionIndex) => <label className={checked ? (optionIndex === question.answer ? 'correct' : answers[index] === optionIndex ? 'incorrect' : '') : answers[index] === optionIndex ? 'selected' : ''} key={option}><input type="radio" name={'q' + index} checked={answers[index] === optionIndex} disabled={checked} onChange={() => setAnswers(previous => ({ ...previous, [index]: optionIndex }))} /><span>{option}</span></label>)}{checked && <p className="quiz-explanation">{answers[index] === question.answer ? 'Richtig!' : 'Noch nicht ganz.'} {question.why}</p>}</div>)}
-                <button className="button-primary" onClick={() => { const score = currentArticle.questions.filter((question, index) => answers[index] === question.answer).length; setChecked(true); setProgress(previous => ({ ...previous, quizResults: { ...previous.quizResults, [currentArticle.id]: { answers, score, total: currentArticle.questions.length, completedAt: new Date().toISOString() } } })); }} disabled={Object.keys(answers).length !== currentArticle.questions.length || checked}>Antworten überprüfen <Check /></button>
+                <button className="button-primary" onClick={() => { const score = currentArticle.questions.filter((question, index) => answers[index] === question.answer).length; setChecked(true); setProgress(previous => {
+                    const result = { answers, score, total: currentArticle.questions.length, completedAt: new Date().toISOString() };
+                    return { ...previous, quizResults: { ...previous.quizResults, [currentArticle.id]: result }, quizAttempts: [...previous.quizAttempts, { articleId: currentArticle.id, ...result }] };
+                  }); }} disabled={Object.keys(answers).length !== currentArticle.questions.length || checked}>Antworten überprüfen <Check /></button>
                 {checked && <p className="quiz-score">Dein Ergebnis: {currentArticle.questions.filter((question, index) => answers[index] === question.answer).length} von {currentArticle.questions.length} richtig.</p>}
+                {progress.quizAttempts.filter(attempt => attempt.articleId === currentArticle.id).length > 0 && <div className="quiz-history"><h3>Deine bisherigen Versuche</h3><div className="quiz-history-list">{progress.quizAttempts.filter(attempt => attempt.articleId === currentArticle.id).slice().reverse().map((attempt, index) => <div className="quiz-history-row" key={attempt.completedAt + '-' + index}><span>Versuch {progress.quizAttempts.filter(item => item.articleId === currentArticle.id).length - index}</span><strong>{attempt.score}/{attempt.total} · {Math.round(attempt.score / Math.max(1, attempt.total) * 100)}%</strong><time>{attempt.completedAt ? new Date(attempt.completedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'Gespeichert'}</time></div>)}</div></div>}
               </section>
 
               <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); navigateTo({ view: 'topic', topicId: active.id }); }}>Artikel abschließen <Check /></button></section>
