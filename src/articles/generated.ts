@@ -1741,7 +1741,7 @@ const phraseBank = [
 
 /* Ergänzende, themenspezifische C1-Begriffe. Diese Einträge werden in allen
    drei Artikeln des jeweiligen Themenfelds angezeigt und sind im Lesetext anklickbar. */
-type VocabularyEntry = { word: string; type: string; meaning: string; example: string; translation: string };
+type VocabularyEntry = { word: string; type: string; meaning: string; example: string; translation: string; plural?: string; genitive?: string; verbForms?: string; preposition?: string; case?: string; collocations?: string[] };
 const supplementaryVocabulary: Record<string, VocabularyEntry[]> = {
   bildung: [
     {word:'der Bildungsaufstieg',type:'Substantiv, maskulin',meaning:'الحراك التعليمي الصاعد؛ الانتقال إلى مستوى تعليمي أعلى',example:'Eine verlässliche Lernförderung kann den Bildungsaufstieg erleichtern.',translation:'يمكن للدعم التعليمي الموثوق أن يسهّل الحراك التعليمي الصاعد.'},
@@ -1919,6 +1919,21 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
   ]
  ];
  const finalSections = theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections;
+ const vocabularyGrammar: Record<string, Partial<VocabularyEntry>> = {
+  'die Chancengerechtigkeit': {genitive:'der Chancengerechtigkeit',plural:'meist ohne Plural',collocations:['Chancengerechtigkeit fördern','Chancengerechtigkeit gewährleisten']},
+  'die Bildungsbenachteiligung': {genitive:'der Bildungsbenachteiligung',plural:'meist ohne Plural',collocations:['Bildungsbenachteiligung abbauen','von Bildungsbenachteiligung betroffen sein']},
+  'die Durchlässigkeit': {genitive:'der Durchlässigkeit',plural:'die Durchlässigkeiten (selten)',collocations:['Durchlässigkeit des Bildungssystems','vertikale Durchlässigkeit']},
+  'die Selektionsfunktion': {genitive:'der Selektionsfunktion',plural:'die Selektionsfunktionen',collocations:['eine Selektionsfunktion erfüllen']},
+  'das Leistungsgefälle': {genitive:'des Leistungsgefälles',plural:'die Leistungsgefälle',collocations:['ein deutliches Leistungsgefälle','Leistungsgefälle ausgleichen']},
+  'der Bildungsaufstieg': {genitive:'des Bildungsaufstiegs',plural:'die Bildungsaufstiege',collocations:['sozialer Bildungsaufstieg','einen Bildungsaufstieg ermöglichen']},
+  'die Lernförderung': {genitive:'der Lernförderung',plural:'meist ohne Plural',collocations:['gezielte Lernförderung','kostenfreie Lernförderung']},
+  'die Übergangsempfehlung': {genitive:'der Übergangsempfehlung',plural:'die Übergangsempfehlungen',collocations:['eine Übergangsempfehlung aussprechen','verbindliche Übergangsempfehlung']}
+ };
+ const vocabulary: VocabularyEntry[] = [
+  ...theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]})),
+  ...(supplementaryVocabulary[theme.id] || [])
+ ].map(item=>({...item,...(vocabularyGrammar[item.word] || {})}));
+
  const structures = [
   {sentence:'Wenngleich die Maßnahme mit erheblichen Chancen verbunden ist, dürfen ihre möglichen Nebenfolgen nicht ausgeblendet werden.',explain:'Konzessivsatz mit „wenngleich“: Ein Vorteil wird eingeräumt, zugleich wird eine Einschränkung formuliert. Das finite Verb steht im Nebensatz am Ende.'},
   {sentence:'Nicht zuletzt dadurch, dass unterschiedliche Interessen frühzeitig berücksichtigt werden, steigt die Akzeptanz einer gemeinsamen Lösung.',explain:'„Nicht zuletzt dadurch, dass“ benennt einen zusätzlichen Wirkungsfaktor. Im dass-Satz steht das finite Verb am Ende.'},
