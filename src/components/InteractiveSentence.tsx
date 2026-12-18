@@ -1540,7 +1540,7 @@ export function InteractiveSentence({
             }}
           ><Volume2 /></button>
         </div>
-        <div className="word-detail"><b>Grundform</b><span>{entry.lemma}</span></div>
+        <div className="word-detail"><b>{entry.type.startsWith("Automatische Übersetzung") || entry.type.startsWith("Vermutlich") ? "Wortform" : "Grundform"}</b><span>{entry.lemma}</span></div>
         <div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div>
         <div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>
         {isLookingUp && <p className="word-note">جارٍ جلب الترجمة العربية…</p>}
