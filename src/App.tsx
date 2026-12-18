@@ -511,7 +511,7 @@ function TopicCard({ topic, number, total, done, onClick }: { topic: Topic; numb
   const priorityLabel = topic.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : topic.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität';
   return (
     <button className="topic-card" onClick={onClick}>
-      <div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><div className="topic-card-top-meta"><span className="topic-card-index">THEMA <b>{String(number).padStart(2, "0")}</b><i>/ {String(total).padStart(2, "0")}</i></span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div></div>
+      <span className="topic-card-index" aria-label={"Thema " + number}>{String(number).padStart(2, "0")}</span><div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div>
       <h3>{topic.title}</h3>
       <div className="topic-arabic">{topic.ar}</div>
       <div className={'topic-priority-badge ' + priorityClass}>{priorityLabel}</div>
