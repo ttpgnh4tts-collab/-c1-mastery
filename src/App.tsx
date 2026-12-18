@@ -231,9 +231,9 @@ export default function App() {
     [words, wordReviews]
   );
   const currentReviewWord = dueReviewWords[0];
-  const currentReviewDetail = currentReviewWord
+  const currentReviewDetail: VocabularyDetail | undefined = currentReviewWord
     ? savedWordDetails.find(item => item.word === currentReviewWord)?.detail
-      || [...digitalArticle.vocabulary, ...digitalArticle2.vocabulary, ...digitalArticle3.vocabulary, ...Object.values(generatedArticles).flatMap(article => article.vocabulary)].find(item => item.word.toLocaleLowerCase('de') === currentReviewWord.toLocaleLowerCase('de'))
+      || ([...digitalArticle.vocabulary, ...digitalArticle2.vocabulary, ...digitalArticle3.vocabulary, ...Object.values(generatedArticles).flatMap(article => article.vocabulary)] as VocabularyDetail[]).find(item => item.word.toLocaleLowerCase('de') === currentReviewWord.toLocaleLowerCase('de'))
     : undefined;
   const filteredTopics = useMemo(
     () => topics.filter(topic => (topic.title + topic.ar + topic.desc).toLowerCase().includes(query.toLowerCase())),
