@@ -1132,12 +1132,12 @@ const noPluralNouns = new Set([
  'der Datenschutz','das Urteilsvermögen','das Ermessen','das Hintertreffen','die Vorsicht',
  'die Öffentlichkeit','die Quellenkritik','die Software','der Anpassungsdruck','die Selbstbestimmung',
  'der Nutzen','die Anwesenheit','die Kreativität','die Produktivität','der Arbeitsdruck',
- 'die Verhältnismäßigkeit','die Mitbestimmung','die Teilhabe','das Internet','das Wissen',
+ 'die Verhältnismäßigkeit','die Mitbestimmung','die Teilhabe','das Internet','das Wissen','die Transparenz',
  'das Miteinander','die Gesundheit','die Altersarmut','die Angehörigenpflege','der Artenschutz',
  'die Kaufkraft','die Wertschöpfung','das kulturelle Erbe'
 ]);
 function getNounPlural(lemma: string, type: string): string {
-  const core = lemma.replace(/^(der|die|das)\\s+/i, '');
+  const core = lemma.replace(/^(der|die|das)\s+/i, '');
   if (noPluralNouns.has(lemma)) return 'kein üblicher Plural';
   if (/Plural/.test(type)) return 'Pluralform: siehe Wortform';
   if (/(ung|heit|keit|schaft|tion|tät|ik|enz|anz|ität)$/i.test(core)) return 'die ' + core + 'en';
@@ -1146,7 +1146,7 @@ function getNounPlural(lemma: string, type: string): string {
   if (/platz$/i.test(core)) return 'die ' + core.replace(/a(?=tz$)/i, 'ä') + 'e';
   if (/zeit$/i.test(core)) return 'die ' + core + 'en';
   if (/nis$/i.test(core)) return 'die ' + core.replace(/nis$/i, 'nisse');
-  if (/(tum|um)$/i.test(core)) return 'Pluralform зависит عن الكلمة؛ لا تُشتق آليًا';
+  if (/(tum|um)$/i.test(core)) return 'Pluralform ist vom jeweiligen Wort abhängig und lässt sich hier nicht zuverlässig ableiten';
   return 'Pluralform im Einzelfall prüfen';
 }
 
