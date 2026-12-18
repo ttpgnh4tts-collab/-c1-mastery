@@ -169,13 +169,11 @@ a{color:inherit}
 .topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .topic-card{display:flex;flex-direction:column;min-width:0;min-height:214px;padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);text-align:left;color:var(--text);box-shadow:var(--shadow-sm);transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
 .topic-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:var(--shadow-md)}
-.topic-card-top{display:flex;align-items:center;justify-content:space-between}
+.topic-card{position:relative}
+.topic-card-top{display:flex;align-items:center;justify-content:space-between;padding-top:17px}
 .topic-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
 .topic-icon svg{width:18px;height:18px;stroke-width:1.8}
-.topic-card-top-meta{display:grid;justify-items:end;gap:6px}
-.topic-card-index{display:inline-flex;align-items:baseline;gap:4px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface-soft);color:var(--muted);font:700 8px Manrope;letter-spacing:.75px}
-.topic-card-index b{color:var(--accent);font-size:10px}
-.topic-card-index i{font-style:normal;color:var(--muted);font-weight:600}
+.topic-card-index{position:absolute;top:10px;left:15px;color:var(--muted);font:700 10px Manrope;letter-spacing:.5px;line-height:1}
 .topic-card-count{font:700 10px Manrope;color:var(--text-soft)}
 .topic-card-count span{font:400 9px 'Inter';color:var(--muted)}
 .topic-card h3{font:800 15px Manrope;letter-spacing:-.25px;color:var(--text);margin:15px 0 3px}
@@ -408,7 +406,7 @@ a{color:inherit}
 .word-token{font:inherit;color:inherit;line-height:inherit;border:0;border-radius:4px;padding:0 1px;background:transparent;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
 .word-token:hover,.word-token:focus{background:var(--accent-soft);color:var(--accent);outline:0}
 .word-token.word-saved{background:var(--warning-soft);text-decoration-color:var(--warning)}
-.word-popover{position:relative;z-index:3;margin:12px 0 16px;padding:18px 19px;background:var(--surface-raised);border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:13px;box-shadow:var(--shadow-md);max-width:560px;color:var(--text)}
+.word-popover{position:relative;z-index:5;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:12px 0 16px;padding:18px 19px;background:var(--surface-raised);border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:13px;box-shadow:var(--shadow-md);color:var(--text);overflow-wrap:anywhere;max-height:min(70vh,620px);overflow-y:auto;scrollbar-gutter:stable}
 .word-popover>small{font-size:9px;letter-spacing:1.3px;color:var(--muted)}
 .word-popover h3{font:800 19px Manrope;color:var(--text);margin:5px 0 13px}
 .word-title-row{display:flex;align-items:center;gap:10px;margin:5px 0 13px}
@@ -420,9 +418,9 @@ a{color:inherit}
 .speak-word:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .word-close{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:var(--surface-soft);border-radius:8px;width:29px;height:29px;display:grid;place-items:center;color:var(--muted)}
 .word-close svg{width:14px}
-.word-detail{display:grid;grid-template-columns:115px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.6}
+.word-detail{display:grid;grid-template-columns:minmax(88px,115px) minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.6}
 .word-detail b{color:var(--muted-strong)}
-.word-detail span{color:var(--text-soft)}
+.word-detail span{color:var(--text-soft);min-width:0;overflow-wrap:anywhere;word-break:normal}
 .verb-forms{display:grid;gap:5px;padding:11px;margin-top:8px;background:var(--surface-soft);border:1px solid var(--line);border-radius:9px;font-size:11px;color:var(--text-soft)}
 .verb-forms b{margin-bottom:3px}
 .word-note{font-size:10px;line-height:1.6;color:var(--warning);background:var(--warning-soft);padding:9px;border-radius:8px}
@@ -434,7 +432,7 @@ a{color:inherit}
 .word-example>b{font-size:10px;color:var(--muted)}
 .word-example>span{color:var(--text-soft)}
 .word-example>small{color:var(--muted-strong);font-size:10px}
-@media(max-width:620px){.interactive-text{font-size:12px;line-height:1.95}.word-popover{padding:15px}.word-detail{grid-template-columns:90px 1fr}}
+@media(max-width:620px){.interactive-text{font-size:12px;line-height:1.95}.word-popover{padding:15px 13px;max-height:65vh}.word-detail{grid-template-columns:82px minmax(0,1fr);gap:7px;font-size:10px}.word-close{right:7px;top:7px}}
 
 
 /* C1 Mastery — Editorial Learning Studio design tokens */
