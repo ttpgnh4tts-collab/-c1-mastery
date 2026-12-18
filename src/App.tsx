@@ -29,8 +29,8 @@ function loadProgress(): ProgressData {
     if (!raw) return emptyProgress();
     const value = JSON.parse(raw);
     if (!value || typeof value !== 'object') return emptyProgress();
-    const completedArticles = Array.isArray(value.completedArticles)
-      ? value.completedArticles.filter((item: unknown): item is string => typeof item === 'string')
+    const completedArticles: string[] = Array.isArray(value.completedArticles)
+      ? (value.completedArticles as unknown[]).filter((item): item is string => typeof item === 'string')
       : [];
     const quizResults: Record<string, QuizResult> = {};
     if (value.quizResults && typeof value.quizResults === 'object' && !Array.isArray(value.quizResults)) {
@@ -196,7 +196,7 @@ export default function App() {
         </nav>
 
         <div className="sidebar-progress">
-          <div className="progress-orbit"><span>{completion}%</span></div>
+          <div className="progress-orbit" style={{ background: `conic-gradient(var(--accent) ${completion * 3.6}deg, var(--line) 0deg)` }}><span>{completion}%</span></div>
           <div><strong>Dein Lernziel</strong><p>Schritt für Schritt zu sicherem C1-Deutsch.</p></div>
           <div className="progress-track"><i style={{ width: completion + '%' }} /></div>
           <small>{done.length} von 60 Artikeln abgeschlossen</small>
