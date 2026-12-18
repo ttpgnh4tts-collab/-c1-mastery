@@ -434,7 +434,7 @@ export default function App() {
                     return <div className="progress-topic-row" key={topic.id}><span>{topic.title}</span><div className="metric-track"><i style={{width: (completed / total * 100) + '%'}} /></div><strong>{completed}/{total}</strong></div>;
                   })}
                 </div>
-                <div className="recent-quiz-results"><h3>آخر محاولاتك في الاختبارات</h3>
+                <div className="recent-quiz-results"><h3>DEINE LETZTEN QUIZVERSUCHE</h3>
                   {recentAttempts.length ? recentAttempts.map((attempt,index) => {
                     const topic = topics.find(item => attempt.articleId.startsWith(item.id + '-'));
                     const articleNumber = Number(attempt.articleId.slice((topic?.id.length || 0) + 1));
