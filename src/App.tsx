@@ -238,6 +238,7 @@ export default function App() {
   };
 
   useEffect(() => {
+    window.history.scrollRestoration = 'manual';
     const initialUrl = routeUrl(initialRoute);
     window.history.replaceState(
       { ...(window.history.state || {}), c1Mastery: true, route: initialRoute, previousUrl: null, scrollY: window.scrollY },
