@@ -172,7 +172,19 @@ export default function App() {
 
   const done = progress.completedArticles;
   const plannedArticles = topics.reduce((total, topic) => total + topic.articles.length, 0);
-  const completion = Math.round(Math.min(done.length, plannedArticles) / plannedArticles * 100);
+  const availableArticles = topics.reduce((total, topic) => total + (topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0)), 0);
+  const completedAvailableArticles = done.filter(id => {
+    const [topicId, rawIndex] = id.split('-');
+    const index = Number(rawIndex);
+    return Number.isInteger(index) && (topicId === 'digital' ? index >= 0 && index < 3 : Boolean(generatedArticles[topicId]?.[index]));
+  }).length;
+  const completion = availableArticles ? Math.round(completedAvailableArticles / availableArticles * 100) : 0;
+  const quizAttempts = progress.quizAttempts;
+  const quizAverage = quizAttempts.length
+    ? Math.round(quizAttempts.reduce((sum, attempt) => sum + (attempt.total ? attempt.score / attempt.total * 100 : 0), 0) / quizAttempts.length)
+    : 0;
+  const quizPassed = quizAttempts.filter(attempt => attempt.total > 0 && attempt.score / attempt.total >= 0.6).length;
+  const recentAttempts = [...quizAttempts].reverse().slice(0, 5);
   const savedWordDetails = useMemo(() => {
     const allArticles = [digitalArticle, digitalArticle2, digitalArticle3, ...Object.values(generatedArticles).flat()];
     const vocabulary = allArticles.flatMap(article => article.vocabulary);
@@ -406,6 +418,31 @@ export default function App() {
                 <StatCard icon={<BookOpen />} value={done.length + ' / ' + plannedArticles} label="Artikel abgeschlossen" detail="Dein Lesefortschritt" />
                 <StatCard icon={<Bookmark />} value={words.length} label="Gespeicherte Wörter" detail="Dein persönliches Lexikon" />
                 <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
+              </section>
+
+              <section className="progress-dashboard">
+                <div className="section-heading"><div><span className="eyebrow">DEINE LERNANALYSE</span><h2>Dein Fortschritt im Überblick</h2><p>Ausgewertet aus deinen gespeicherten Leseabschlüssen und Quizversuchen.</p></div></div>
+                <div className="progress-metrics">
+                  <div className="progress-metric"><span>Verfügbare Artikel abgeschlossen</span><strong>{completedAvailableArticles} <small>/ {availableArticles}</small></strong><div className="metric-track"><i style={{width: completion + '%'}} /></div></div>
+                  <div className="progress-metric"><span>Durchschnittliche Quizleistung</span><strong>{quizAttempts.length ? quizAverage + '%' : '–'}</strong><small>{quizAttempts.length} gespeicherte {quizAttempts.length === 1 ? 'Versuch' : 'Versuche'}</small></div>
+                  <div className="progress-metric"><span>Quiz bestanden</span><strong>{quizPassed} <small>/ {quizAttempts.length}</small></strong><small>Bestanden ab 60 %</small></div>
+                </div>
+                <div className="progress-topic-list"><h3>Fortschritt nach Themen</h3>
+                  {topics.filter(topic => topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0)).map(topic => {
+                    const total = topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0);
+                    const completed = done.filter(id => id.startsWith(topic.id + '-') && Number(id.slice(topic.id.length + 1)) < total).length;
+                    return <div className="progress-topic-row" key={topic.id}><span>{topic.title}</span><div className="metric-track"><i style={{width: (completed / total * 100) + '%'}} /></div><strong>{completed}/{total}</strong></div>;
+                  })}
+                </div>
+                <div className="recent-quiz-results"><h3>آخر محاولاتك في الاختبارات</h3>
+                  {recentAttempts.length ? recentAttempts.map((attempt,index) => {
+                    const topic = topics.find(item => attempt.articleId.startsWith(item.id + '-'));
+                    const articleNumber = Number(attempt.articleId.slice((topic?.id.length || 0) + 1));
+                    const title = topic?.articles[articleNumber] || 'Artikel';
+                    const percent = attempt.total ? Math.round(attempt.score / attempt.total * 100) : 0;
+                    return <div className="recent-quiz-row" key={attempt.articleId + attempt.completedAt + index}><div><strong>{title}</strong><small>{topic?.title || 'Thema'} · {attempt.completedAt ? new Date(attempt.completedAt).toLocaleDateString('de-DE') : 'Datum unbekannt'}</small></div><b>{attempt.score}/{attempt.total} · {percent}%</b></div>;
+                  }) : <p className="no-quiz-results">Du hast noch keine Quizversuche gespeichert. Nach deinem ersten Test erscheinen deine Ergebnisse hier.</p>}
+                </div>
               </section>
 
               <section className="section-heading dashboard-topics-heading">
