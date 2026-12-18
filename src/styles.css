@@ -1385,3 +1385,30 @@ button:focus-visible, a:focus-visible {
 :root[data-theme="dark"] .word-review-panel{background:var(--surface)}
 :root[data-theme="dark"] .word-review-card{background:var(--surface-soft)}
 @media(max-width:620px){.word-review-panel{padding:17px;border-radius:16px}.word-review-heading{gap:10px}.word-review-card{padding:16px}.word-review-card-top{align-items:flex-start;flex-direction:column;gap:5px}.word-review-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* C1 language studio: Redemittel and advanced grammar library */
+.language-intro{margin-bottom:22px}
+.language-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.language-overview>div{display:grid;gap:4px;padding:17px 19px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.language-overview strong{font:650 25px Fraunces,Georgia,serif;color:var(--accent)}
+.language-overview span{font-size:10px;color:var(--muted-strong)}
+.language-search{margin:18px 0 14px}
+.language-filters{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}
+.language-filters button{flex:0 0 auto;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted-strong);font-size:10px;font-weight:650;transition:background .18s,border-color .18s,color .18s}
+.language-filters button.active,.language-filters button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+.language-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:8px}
+.language-card{min-width:0;padding:19px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.language-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.language-card-top span{padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:9px;font-weight:700}
+.language-card-top small{color:var(--muted);font-size:10px}
+.language-card h2{margin:15px 0 8px;font:650 clamp(20px,2.4vw,25px)/1.25 Fraunces,Georgia,serif;letter-spacing:-.025em;color:var(--text);overflow-wrap:anywhere}
+.language-meaning{margin:0 0 15px;color:var(--accent-strong);font-size:13px;font-weight:600;line-height:1.7}
+.language-function,.language-example,.language-pattern{margin-top:12px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface-soft)}
+.language-function strong,.language-example strong,.language-pattern strong{display:block;margin-bottom:5px;color:var(--muted-strong);font-size:9px;letter-spacing:.04em}
+.language-function p,.language-example p{margin:0;color:var(--text-soft);font-size:11px;line-height:1.7}
+.language-example small{display:block;margin-top:8px;color:var(--muted-strong);font-size:11px;line-height:1.7}
+.language-pattern code{display:block;color:var(--accent-strong);font:500 11px/1.7 'Inter',sans-serif;white-space:normal}
+:root[data-theme="dark"] .language-card,:root[data-theme="dark"] .language-overview>div{background:var(--surface)}
+@media(max-width:760px){.language-card-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.language-overview{gap:8px}.language-overview>div{padding:13px 10px}.language-overview strong{font-size:22px}.language-overview span{font-size:9px}.language-card{padding:16px}}
