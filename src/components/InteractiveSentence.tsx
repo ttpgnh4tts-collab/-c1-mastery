@@ -1136,6 +1136,61 @@ const noPluralNouns = new Set([
  'das Miteinander','die Gesundheit','die Altersarmut','die Angehörigenpflege','der Artenschutz',
  'die Kaufkraft','die Wertschöpfung','das kulturelle Erbe'
 ]);
+const nounPluralOverrides: Record<string, string> = {
+  'das Leistungsgefälle':'die Leistungsgefälle',
+  'der Echokammereffekt':'die Echokammereffekte',
+  'die Fürsorgepflicht':'die Fürsorgepflichten',
+  'die Rechenschaftspflicht':'die Rechenschaftspflichten',
+  'die Daseinsvorsorge':'kein üblicher Plural',
+  'die Kreislaufwirtschaft':'die Kreislaufwirtschaften',
+  'die Transformationslast':'die Transformationslasten',
+  'die Ambiguitätstoleranz':'die Ambiguitätstoleranzen',
+  'die Flächenkonkurrenz':'die Flächenkonkurrenzen',
+  'die Sorgeinfrastruktur':'die Sorgeinfrastrukturen',
+  'der Sprachwandel':'kein üblicher Plural',
+  'die Standortkonkurrenz':'die Standortkonkurrenzen',
+  'die Leistungsnorm':'die Leistungsnormen',
+  'die Körpernorm':'die Körpernormen',
+  'die Evidenzlage':'die Evidenzlagen',
+  'die Forschungsethik':'kein üblicher Plural',
+  'die Mietbelastungsquote':'die Mietbelastungsquoten',
+  'die Erinnerungskultur':'die Erinnerungskulturen',
+  'die kulturelle Teilhabe':'kein üblicher Plural',
+  'die Verdrängungsdynamik':'die Verdrängungsdynamiken',
+  'die Kaufkraft':'kein üblicher Plural',
+  'die Bewegungsarmut':'kein üblicher Plural',
+  'die Angehörigenpflege':'kein üblicher Plural',
+  'die Altersarmut':'kein üblicher Plural',
+  'die Mehrsprachigkeit':'die Mehrsprachigkeiten (selten)',
+  'die Sprachprestigehierarchie':'die Sprachprestigehierarchien',
+  'die Registerkompetenz':'die Registerkompetenzen',
+  'die Erwerbsbiografie':'die Erwerbsbiografien',
+  'die Wiedereingliederung':'die Wiedereingliederungen',
+  'die Qualifikationsentwertung':'die Qualifikationsentwertungen',
+  'die Automatisierungsdividende':'die Automatisierungsdividenden',
+  'die Verantwortungsdiffusion':'die Verantwortungsdiffusionen',
+  'die Lieferkettenresilienz':'die Lieferkettenresilienzen',
+  'die Interdependenz':'die Interdependenzen',
+  'die Handelsverflechtung':'die Handelsverflechtungen',
+  'die Gesundheitskompetenz':'die Gesundheitskompetenzen',
+  'die Präventionsorientierung':'die Präventionsorientierungen',
+  'die Risikowahrnehmung':'die Risikowahrnehmungen',
+  'die Gesundheitsdeterminante':'die Gesundheitsdeterminanten',
+  'die Informationsasymmetrie':'die Informationsasymmetrien',
+  'die Teilhabeschwelle':'die Teilhabeschwellen',
+  'die Gewinnorientierung':'die Gewinnorientierungen',
+  'die Marktkonzentration':'die Marktkonzentrationen',
+  'die Erkenntnisgrenze':'die Erkenntnisgrenzen',
+  'die Ergebnisoffenheit':'die Ergebnisoffenheiten (selten)',
+  'die Nachverdichtung':'die Nachverdichtungen',
+  'die Segregation':'die Segregationen',
+  'die touristische Tragfähigkeit':'die touristischen Tragfähigkeiten',
+  'die Saisonabhängigkeit':'die Saisonabhängigkeiten',
+  'die Emissionsintensität':'die Emissionsintensitäten',
+  'die Erhaltungszucht':'kein üblicher Plural',
+  'die Lebensraumfragmentierung':'die Lebensraumfragmentierungen',
+  'die Verhaltensbereicherung':'die Verhaltensbereicherungen'
+};
 function getNounPlural(lemma: string, type: string): string {
   const core = lemma.replace(/^(der|die|das)\s+/i, '');
   if (noPluralNouns.has(lemma)) return 'kein üblicher Plural';
@@ -1148,6 +1203,18 @@ function getNounPlural(lemma: string, type: string): string {
   if (/nis$/i.test(core)) return 'die ' + core.replace(/nis$/i, 'nisse');
   if (/(tum|um)$/i.test(core)) return 'Pluralform ist vom jeweiligen Wort abhängig und lässt sich hier nicht zuverlässig ableiten';
   return 'Pluralform im Einzelfall prüfen';
+}
+
+function makeRegularPresent(infinitive: string): string | null {
+  if (!infinitive.endsWith('en') || infinitive.length < 4 || infinitive.endsWith('eln')) return null;
+  const stem = infinitive.slice(0, -2);
+  const duEnding = /[sßxz]$/i.test(stem) ? 't' : /[dt]$/i.test(stem) ? 'est' : 'st';
+  const erEnding = /[dt]$/i.test(stem) ? 'et' : 't';
+  const ichForm = stem + 'e';
+  const duForm = stem + duEnding;
+  const erForm = stem + erEnding;
+  return 'ich ' + ichForm + ' · du ' + duForm + ' · er/sie/es ' + erForm
+    + ' · wir ' + infinitive + ' · ihr ' + erForm + ' · sie/Sie ' + infinitive;
 }
 
 function enrichEntry(entry: Entry, activeWord: string): Entry {
@@ -1170,8 +1237,12 @@ function enrichEntry(entry: Entry, activeWord: string): Entry {
       completed.praeteritum = paradigm.praeteritum || completed.praeteritum;
       completed.perfekt = paradigm.perfekt || completed.perfekt;
       completed.partizip = paradigm.partizip || completed.partizip;
-    } else if (completed.type.includes('Präsens') && !completed.praesens) {
-      completed.praesens = 'er/sie/es ' + activeWord;
+    } else {
+      const isRegularWeakVerb = Boolean(completed.praeteritum && /te$/.test(completed.praeteritum)
+        && completed.partizip && /t$/.test(completed.partizip));
+      const generatedPresent = isRegularWeakVerb ? makeRegularPresent(infinitive) : null;
+      if (generatedPresent) completed.praesensConjugation = generatedPresent;
+      if (completed.type.includes('Präsens') && !completed.praesens) completed.praesens = 'er/sie/es ' + activeWord;
     }
   }
   return completed;
