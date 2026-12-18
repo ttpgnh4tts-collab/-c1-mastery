@@ -909,7 +909,7 @@ function fallback(word:string):Entry{
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
 type ArticleVocabularyItem={word:string;type:string;meaning:string;example?:string;translation?:string};
-function findArticleEntry(word:string,vocabulary?:ArticleVocabularyItem[]):Entry|null{
+function findArticleEntry(word:string,vocabulary?:readonly ArticleVocabularyItem[]):Entry|null{
  const target=word.toLocaleLowerCase('de');
  const match=vocabulary?.find(item=>{
   const parts=item.word.split(' ').filter(part=>!['der','die','das'].includes(part.toLocaleLowerCase('de')));
