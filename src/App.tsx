@@ -457,7 +457,7 @@ export default function App() {
                       <h2>{section.heading}</h2>
                       <div className="sentence-stack">
                         {(section.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [section.text]).map((sentence, sentenceIndex) => (
-                          <InteractiveSentence key={index + '-' + sentenceIndex} text={sentence.trim()} translation={'translations' in section ? section.translations?.[sentenceIndex] : undefined} saved={words} onSave={word => setWords(previous => previous.includes(word) ? previous : [...previous, word])} />
+                          <InteractiveSentence key={index + '-' + sentenceIndex} text={sentence.trim()} translation={'translations' in section ? section.translations?.[sentenceIndex] : undefined} vocabulary={currentArticle.vocabulary} saved={words} onSave={word => setWords(previous => previous.includes(word) ? previous : [...previous, word])} />
                         ))}
                       </div>
                     </section>
