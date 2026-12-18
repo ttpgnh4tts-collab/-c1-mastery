@@ -497,6 +497,8 @@ a{color:inherit}
 
 html { scroll-padding-top: 88px; }
 body { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.65; }
+.welcome-row h1, .page-intro h1, .topic-hero h1, .article-heading h1,
+.section-heading h2, .reading-section h2, .learning-section > h2, .topic-card h3 { font-family: 'Fraunces', Georgia, serif; }
 h1, h2, h3, .brand-copy strong, .stat-card > strong, .section-heading h2,
 .topic-card h3, .topic-hero h1, .article-heading h1, .reading-section h2,
 .learning-section > h2, .vocab-main strong, .phrase-card strong, .structure-row strong {
