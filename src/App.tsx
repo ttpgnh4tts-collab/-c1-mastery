@@ -178,7 +178,7 @@ export default function App() {
     document.documentElement.style.colorScheme = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage may be unavailable */ }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    metaTheme?.setAttribute('content', theme === 'dark' ? '#10151D' : '#F6F7F9');
+    metaTheme?.setAttribute('content', theme === 'dark' ? '#111A15' : '#F7F6F0');
   }, [theme]);
 
   const currentRoute = (): AppRoute => {
@@ -356,7 +356,7 @@ export default function App() {
           {view === 'home' && (
             <>
               <section className="welcome-row">
-                <div><span className="eyebrow">DEIN PERSÖNLICHER LERNRAUM</span><h1>Willkommen zurück.</h1><p>Heute ist ein guter Tag, um deinem C1-Ziel ein Stück näherzukommen.</p></div>
+                <div><span className="eyebrow">DEIN PERSÖNLICHER LERNRAUM</span><h1>Willkommen zurück.</h1><p>Ein klarer Lernweg, anspruchsvolle Texte und neue sprachliche Nuancen – alles an einem Ort.</p></div>
                 <div className="date-badge"><span className="date-dot" /> DEIN LERNFORTSCHRITT</div>
               </section>
 
@@ -365,7 +365,7 @@ export default function App() {
                   <span className="hero-kicker"><Sparkles /> DEUTSCH AUF C1-NIVEAU</span>
                   <h2>Sprache verstehen.<br /><em>Nuancen erkennen.</em></h2>
                   <p>Lies anspruchsvolle Texte, entdecke präzise Formulierungen und entwickle ein sicheres Sprachgefühl – Schritt für Schritt.</p>
-                  <button className="button-primary" onClick={resumeLearning}>Weiterlernen <ArrowRight /></button>
+                  <div className="hero-actions"><button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlernen' : 'Jetzt starten'} <ArrowRight /></button><button className="hero-secondary" onClick={() => navigateTo({ view: 'library' })}>Themen entdecken</button></div>
                 </div>
                 <div className="hero-visual" aria-hidden="true">
                   <div className="hero-ring ring-one" /><div className="hero-ring ring-two" />
@@ -383,9 +383,9 @@ export default function App() {
                 <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
               </section>
 
-              <section className="section-heading">
-                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>{topics.length} Themen · drei Perspektiven je Thema · ein klares Lernziel</p></div>
-                <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen <ArrowRight /></button>
+              <section className="section-heading dashboard-topics-heading">
+                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>Wähle ein Themenfeld und vertiefe dein C1-Verständnis in drei Perspektiven.</p></div>
+                <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle {topics.length} Themen <ArrowRight /></button>
               </section>
               <section className="topic-grid">
                 {topics.slice(0, 6).map((topic, index) => <TopicCard key={topic.id} topic={topic} number={index + 1} total={topics.length} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
