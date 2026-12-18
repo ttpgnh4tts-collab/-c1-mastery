@@ -445,10 +445,10 @@ export default function App() {
             <>
               <button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu {active.title}</button>
               <section className="article-heading">
-                <div><span className="eyebrow">LESEVERSTEHEN / {active.title.toUpperCase()} / {currentArticle.level === 'C2' ? 'C2-WORTSCHATZ' : 'C1'}</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
+                <div><span className="eyebrow">LESEVERSTEHEN / {active.title.toUpperCase()} / C1</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
                 <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
               </section>
-              <div className="article-meta-line"><span><GraduationCap /> {currentArticle.level === 'C2' ? 'C2-Wortschatz' : 'C1-Niveau'}</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von {active.articles.length}</span></div>
+              <div className="article-meta-line"><span><GraduationCap /> C1-Niveau</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von {active.articles.length}</span></div>
               <div className="reading-layout">
                 <article className="reading-card">
                   <div className="reading-card-top"><span>DER LESETEXT</span><span>0{articleIndex + 1} / {String(active.articles.length).padStart(2, '0')}</span></div>
