@@ -431,7 +431,7 @@ export default function App() {
                   return (
                     <article className={available ? 'article-row available' : 'article-row unavailable'} key={id}>
                       <div className="article-number">0{index + 1}</div>
-                      <div className="article-row-content"><span className="eyebrow">{isDone ? 'ABGESCHLOSSEN' : 'ARTIKEL ' + (index + 1) + (active.id === 'digital' ? ' · C1' : ' · C2-WORTSCHATZ')}</span><h3>{title}</h3><p>{['Gesellschaftliche und persönliche Perspektive','Chancen, Risiken und kritische Einordnung','Zukunftsszenarien und strukturelle Veränderungen'][index]}</p><div className="article-tags"><span><Clock3 /> {available ? [18, 18, 18][index] : 'Demnächst verfügbar'}{available ? ' Min.' : ''}</span>{isDone && <span className="done-tag"><Check /> Abgeschlossen</span>}</div></div>
+                      <div className="article-row-content"><span className="eyebrow">{isDone ? 'ABGESCHLOSSEN' : 'ARTIKEL ' + (index + 1) + (active.id === 'digital' ? ' · C1' : ' · C2-WORTSCHATZ')}</span><h3>{title}</h3><p>{['Gesellschaftliche und persönliche Perspektive','Chancen, Risiken und kritische Einordnung','Zukunftsszenarien und strukturelle Veränderungen'][index]}</p><div className="article-tags"><span><Clock3 /> {available ? (active.id === 'digital' ? 18 : 12) : 'Demnächst verfügbar'}{available ? ' Min.' : ''}</span>{isDone && <span className="done-tag"><Check /> Abgeschlossen</span>}</div></div>
                       <button className="round-arrow" disabled={!available} aria-label={available ? 'Artikel öffnen' : 'Demnächst verfügbar'} onClick={() => openArticle(active, index)}><ArrowRight /></button>
                     </article>
                   );
