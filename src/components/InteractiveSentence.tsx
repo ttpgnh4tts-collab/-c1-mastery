@@ -1035,16 +1035,23 @@ export function InteractiveSentence({
   const [lookupError, setLookupError] = useState<string | null>(null);
 
   const localEntry = active ? (findArticleEntry(active, vocabulary) || fallback(active)) : null;
+  const dictionaryForm = active ? getDictionaryForm(active) : '';
+  const isConjugatedVerb = Boolean(active && dictionaryForm.toLocaleLowerCase('de') !== active.toLocaleLowerCase('de'));
   const entry = localEntry && onlineMeaning
     ? {
         ...localEntry,
-        type: localEntry.type === 'Noch nicht eindeutig bestimmt' || localEntry.type.startsWith('Vermutlich')
-          ? 'Automatische Übersetzung · Wortart noch nicht geprüft'
-          : localEntry.type,
+        lemma: isConjugatedVerb ? dictionaryForm : localEntry.lemma,
+        type: isConjugatedVerb
+          ? 'Verb · صيغة مصرّفة'
+          : localEntry.type === 'Noch nicht eindeutig bestimmt' || localEntry.type.startsWith('Vermutlich')
+            ? 'Automatische Übersetzung · Wortart noch nicht geprüft'
+            : localEntry.type,
         meaning: onlineMeaning,
-        note: 'ترجمة آلية للكلمة منفردة؛ اختَر معنى الكلمة وفق سياق الجملة.'
+        note: 'ترجمة آلية للكلمة في صيغة المصدر؛ المعنى الأدق يتحدد من سياق الجملة.'
       }
-    : localEntry;
+    : localEntry && isConjugatedVerb
+      ? { ...localEntry, lemma: dictionaryForm, type: 'Verb · صيغة مصرّفة' }
+      : localEntry;
 
   useEffect(() => {
     if (!active || !localEntry || !needsOnlineTranslation(localEntry)) {
