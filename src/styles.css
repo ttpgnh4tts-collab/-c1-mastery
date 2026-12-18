@@ -1412,3 +1412,43 @@ button:focus-visible, a:focus-visible {
 :root[data-theme="dark"] .language-card,:root[data-theme="dark"] .language-overview>div{background:var(--surface)}
 @media(max-width:760px){.language-card-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.language-overview{gap:8px}.language-overview>div{padding:13px 10px}.language-overview strong{font-size:22px}.language-overview span{font-size:9px}.language-card{padding:16px}}
+
+
+/* Interactive C1 language practice */
+.language-practice{margin:34px 0 30px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface-soft)}
+.language-practice-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.language-practice-heading h2{margin:7px 0 6px;font:650 clamp(25px,3vw,32px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.language-practice-heading p{max-width:570px;margin:0;color:var(--muted-strong);font-size:11px;line-height:1.7}
+.language-practice-score{flex:0 0 auto;display:grid;gap:4px;text-align:right}
+.language-practice-score strong{font:650 22px Fraunces,Georgia,serif;color:var(--accent)}
+.language-practice-score span{font-size:9px;color:var(--muted-strong)}
+.language-exercise-progress{margin:19px 0 12px}
+.language-exercise-progress>div{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:var(--muted-strong);font-size:10px}
+.language-exercise-progress strong{color:var(--accent-strong)}
+.language-exercise-progress>i{display:block;height:5px;overflow:hidden;border-radius:99px;background:var(--line)}
+.language-exercise-progress>i b{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .2s ease}
+.language-exercise-card{padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.language-exercise-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.language-exercise-top span{padding:5px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent-strong);font-size:9px;font-weight:700}
+.language-exercise-top small{color:var(--muted);font-size:9px;letter-spacing:.08em}
+.language-exercise-context{margin:17px 0 7px;color:var(--muted-strong);font-size:10px;line-height:1.6}
+.language-exercise-card h3{margin:0 0 16px;font:600 clamp(17px,2.2vw,21px)/1.55 Fraunces,Georgia,serif;color:var(--text)}
+.language-exercise-options{display:grid;gap:8px}
+.language-exercise-options button{display:flex;align-items:center;gap:11px;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text-soft);text-align:left;font-size:11px;line-height:1.6;transition:border-color .15s,background .15s}
+.language-exercise-options button>span{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:7px;background:var(--surface-soft);color:var(--muted-strong);font-size:9px;font-weight:700}
+.language-exercise-options button.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--text)}
+.language-exercise-options button.correct{border-color:var(--success);background:var(--success-soft);color:var(--text)}
+.language-exercise-options button.incorrect{border-color:#bd6d63;background:rgba(189,109,99,.09)}
+.language-exercise-options button:disabled{cursor:default}
+.language-exercise-options button svg{flex:0 0 16px;margin-left:auto;color:var(--success)}
+.language-exercise-feedback{margin-top:13px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.language-exercise-feedback strong{font-size:11px}
+.language-exercise-feedback p{margin:5px 0 0;color:var(--text-soft);font-size:10px;line-height:1.7}
+.language-exercise-feedback.is-correct{border-color:var(--success);background:var(--success-soft)}
+.language-exercise-feedback.is-incorrect{border-color:#bd6d63;background:rgba(189,109,99,.08)}
+.language-exercise-actions{display:flex;align-items:center;gap:12px;margin-top:17px;flex-wrap:wrap}
+.language-exercise-actions .button-primary{min-height:42px}
+.language-exercise-actions .button-primary:disabled{opacity:.45;cursor:not-allowed}
+.language-exercise-reset{padding:9px 5px;border:0;background:transparent;color:var(--muted-strong);font-size:10px}
+.language-exercise-history{margin:12px 2px 0;color:var(--muted-strong);font-size:10px}
+@media(max-width:620px){.language-practice{padding:15px;margin-top:25px}.language-practice-heading{gap:10px}.language-practice-score strong{font-size:18px}.language-exercise-card{padding:14px}.language-exercise-actions .button-primary{width:100%;justify-content:center}.language-exercise-options button{font-size:10px}}
