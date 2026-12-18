@@ -1,5 +1,5 @@
 import{useEffect,useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
-type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
+type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
 'der':{lemma:'der',type:'bestimmter Artikel',meaning:'أداة تعريف للمذكر أو في حالات إعرابية أخرى.'},
@@ -882,6 +882,168 @@ const functionWordsFinal:Record<string,Entry>={
 'um':{lemma:'um',type:'Präposition + Akkusativ / Konjunktion',meaning:'حول؛ عند؛ لكي (حسب السياق)'},
 'vom':{lemma:'von dem',type:'Präposition + Artikel, Dativ',meaning:'من الـ؛ عن الـ'}
 };
+
+const sitewideEntries: Record<string, Entry> = {
+ 'obwohl':{lemma:'obwohl',type:'Konjunktion',meaning:'على الرغم من أن؛ رغم أن'},
+ 'weil':{lemma:'weil',type:'Konjunktion',meaning:'لأن؛ بسبب أن'},
+ 'des':{lemma:'der / das',type:'bestimmter Artikel, Genitiv',meaning:'أداة تعريف للمذكر أو المحايد في Genitiv؛ يتحدد معناها حسب التركيب'},
+ 'daraus':{lemma:'daraus',type:'Pronominaladverb',meaning:'من ذلك؛ بناءً على ذلك؛ نتيجة لذلك'},
+ 'denen':{lemma:'der / die / das',type:'Relativpronomen, Dativ Plural',meaning:'الذين / اللواتي / التي؛ بحسب الاسم الذي يعود عليه الضمير'},
+ 'vielmehr':{lemma:'vielmehr',type:'Adverb',meaning:'بل بالأحرى؛ وإنما'},
+ 'hingegen':{lemma:'hingegen',type:'Adverb',meaning:'في المقابل؛ على النقيض'},
+ 'dennoch':{lemma:'dennoch',type:'Adverb',meaning:'ومع ذلك؛ رغم ذلك'},
+ 'allerdings':{lemma:'allerdings',type:'Adverb',meaning:'لكن؛ غير أن؛ بالفعل حسب السياق'},
+ 'zugleich':{lemma:'zugleich',type:'Adverb',meaning:'في الوقت نفسه؛ في آن واحد'},
+ 'bislang':{lemma:'bislang',type:'Adverb',meaning:'حتى الآن؛ إلى وقتنا هذا'},
+ 'zwangsläufig':{lemma:'zwangsläufig',type:'Adjektiv/Adverb',meaning:'حتمي؛ بالضرورة؛ بصورة لا مفر منها'},
+ 'langfristig':{lemma:'langfristig',type:'Adjektiv/Adverb',meaning:'طويل الأمد؛ على المدى الطويل'},
+ 'kurzfristig':{lemma:'kurzfristig',type:'Adjektiv/Adverb',meaning:'قصير الأمد؛ على المدى القصير'},
+ 'dauerhaft':{lemma:'dauerhaft',type:'Adjektiv/Adverb',meaning:'دائم؛ مستمر؛ على نحو طويل الأمد'},
+ 'unterschiedliche':{lemma:'unterschiedlich',type:'Adjektiv, flektiert',meaning:'مختلف؛ متنوع؛ متباين'},
+ 'verlässliche':{lemma:'verlässlich',type:'Adjektiv, flektiert',meaning:'موثوق؛ يمكن الاعتماد عليه'},
+ 'unabhängige':{lemma:'unabhängig',type:'Adjektiv, flektiert',meaning:'مستقل؛ غير تابع'},
+ 'kulturelle':{lemma:'kulturell',type:'Adjektiv, flektiert',meaning:'ثقافي؛ متعلق بالثقافة'},
+ 'ökologische':{lemma:'ökologisch',type:'Adjektiv, flektiert',meaning:'بيئي؛ متعلق بالبيئة'},
+ 'politische':{lemma:'politisch',type:'Adjektiv, flektiert',meaning:'سياسي؛ متعلق بالسياسة'},
+ 'finanzielle':{lemma:'finanziell',type:'Adjektiv, flektiert',meaning:'مالي؛ متعلق بالمال أو التمويل'},
+ 'regionale':{lemma:'regional',type:'Adjektiv, flektiert',meaning:'إقليمي؛ محلي'},
+ 'kommunale':{lemma:'kommunal',type:'Adjektiv, flektiert',meaning:'بلدي؛ تابع للبلدية'},
+ 'strukturelle':{lemma:'strukturell',type:'Adjektiv, flektiert',meaning:'بنيوي؛ متعلق بالبنية أو الهيكل'},
+ 'altersgerechte':{lemma:'altersgerecht',type:'Adjektiv, flektiert',meaning:'ملائم للعمر؛ مناسب للمرحلة العمرية'},
+ 'niedrigschwellige':{lemma:'niedrigschwellig',type:'Adjektiv, flektiert',meaning:'سهل الوصول؛ لا يتطلب شروطًا أو عوائق كبيرة'},
+ 'ethische':{lemma:'ethisch',type:'Adjektiv, flektiert',meaning:'أخلاقي؛ متعلق بالأخلاق'},
+ 'fehlende':{lemma:'fehlend',type:'Adjektiv / Partizip I',meaning:'مفقود؛ غير متوفر؛ غائب'},
+ 'betroffene':{lemma:'betroffen',type:'Adjektiv / substantiviertes Adjektiv',meaning:'متأثر؛ معنيّ بالأمر؛ الشخص أو الفئة المتضررة'},
+ 'faire':{lemma:'fair',type:'Adjektiv, flektiert',meaning:'عادل؛ منصف؛ نزيه'},
+ 'lokale':{lemma:'lokal',type:'Adjektiv, flektiert',meaning:'محلي؛ خاص بالمكان'},
+ 'private':{lemma:'privat',type:'Adjektiv, flektiert',meaning:'خاص؛ شخصي؛ غير عام'},
+ 'offene':{lemma:'offen',type:'Adjektiv, flektiert',meaning:'مفتوح؛ منفتح؛ غير محسوم حسب السياق'},
+ 'gezielte':{lemma:'gezielt',type:'Adjektiv / Partizip II',meaning:'موجّه؛ متعمّد؛ محدد الهدف'},
+ 'sichere':{lemma:'sicher',type:'Adjektiv, flektiert',meaning:'آمن؛ مضمون؛ مؤكّد حسب السياق'},
+ 'ungleiche':{lemma:'ungleich',type:'Adjektiv, flektiert',meaning:'غير متساوٍ؛ متفاوت'},
+ 'professionelle':{lemma:'professionell',type:'Adjektiv, flektiert',meaning:'مهني؛ احترافي'},
+ 'psychische':{lemma:'psychisch',type:'Adjektiv, flektiert',meaning:'نفسي؛ متعلق بالحالة النفسية'},
+ 'zentrale':{lemma:'zentral',type:'Adjektiv, flektiert',meaning:'محوري؛ أساسي؛ مركزي'},
+ 'tatsächliche':{lemma:'tatsächlich',type:'Adjektiv, flektiert',meaning:'فعلي؛ حقيقي؛ واقعي'},
+ 'ausreichende':{lemma:'ausreichend',type:'Adjektiv, flektiert',meaning:'كافٍ؛ وافٍ'},
+ 'problematisch':{lemma:'problematisch',type:'Adjektiv',meaning:'إشكالي؛ يثير مشكلات'},
+ 'realistisch':{lemma:'realistisch',type:'Adjektiv',meaning:'واقعي؛ قابل للتحقق'},
+ 'maßgeblich':{lemma:'maßgeblich',type:'Adjektiv/Adverb',meaning:'جوهري؛ حاسم؛ بدرجة كبيرة'},
+ 'sozial':{lemma:'sozial',type:'Adjektiv',meaning:'اجتماعي؛ متعلق بالمجتمع'},
+ 'besser':{lemma:'gut',type:'Adjektiv, Komparativ',meaning:'أفضل؛ بصورة أحسن'},
+ 'später':{lemma:'spät',type:'Adverb/Adjektiv, Komparativ',meaning:'لاحقًا؛ في وقت متأخر'},
+ 'schwer':{lemma:'schwer',type:'Adjektiv/Adverb',meaning:'صعب؛ ثقيل؛ بدرجة كبيرة حسب السياق'},
+ 'wenig':{lemma:'wenig',type:'Indefinitpronomen/Adverb',meaning:'قليل؛ قليلًا'},
+ 'jede':{lemma:'jeder',type:'Indefinitpronomen, flektiert',meaning:'كل؛ كل واحدة/واحد حسب الاسم'},
+ 'Vertrauen':{lemma:'das Vertrauen',type:'Substantiv, neutrum',meaning:'الثقة؛ الاطمئنان',gender:'das',plural:'kein üblicher Plural'},
+ 'verantwortung':{lemma:'die Verantwortung',type:'Substantiv, feminin',meaning:'المسؤولية؛ تحمّل تبعات الأفعال والقرارات',gender:'die',plural:'die Verantwortungen (selten; meist Singular)'},
+ 'zugang':{lemma:'der Zugang',type:'Substantiv, maskulin',meaning:'الوصول؛ إمكانية الدخول أو الاستفادة من خدمة',gender:'der',plural:'die Zugänge'},
+ 'infrastruktur':{lemma:'die Infrastruktur',type:'Substantiv, feminin',meaning:'البنية التحتية؛ المرافق والأنظمة الأساسية',gender:'die',plural:'die Infrastrukturen'},
+ 'mobilität':{lemma:'die Mobilität',type:'Substantiv, feminin',meaning:'التنقل؛ القدرة على الحركة والانتقال',gender:'die',plural:'Mobilitäten (selten; meist Singular)'},
+ 'gesundheit':{lemma:'die Gesundheit',type:'Substantiv, feminin',meaning:'الصحة؛ الحالة الصحية',gender:'die',plural:'kein üblicher Plural'},
+ 'zugehörigkeit':{lemma:'die Zugehörigkeit',type:'Substantiv, feminin',meaning:'الانتماء؛ الشعور بالانتساب إلى جماعة أو مجتمع',gender:'die',plural:'die Zugehörigkeiten'},
+ 'beteiligung':{lemma:'die Beteiligung',type:'Substantiv, feminin',meaning:'المشاركة؛ الإسهام؛ المساهمة',gender:'die',plural:'die Beteiligungen'},
+ 'förderung':{lemma:'die Förderung',type:'Substantiv, feminin',meaning:'الدعم؛ التشجيع؛ التمويل أو الرعاية',gender:'die',plural:'die Förderungen'},
+ 'orientierung':{lemma:'die Orientierung',type:'Substantiv, feminin',meaning:'التوجيه؛ الاستدلال؛ تحديد الاتجاه',gender:'die',plural:'die Orientierungen'},
+ 'anerkennung':{lemma:'die Anerkennung',type:'Substantiv, feminin',meaning:'الاعتراف؛ التقدير؛ الإقرار',gender:'die',plural:'die Anerkennungen'},
+ 'beschäftigung':{lemma:'die Beschäftigung',type:'Substantiv, feminin',meaning:'العمل؛ التوظيف؛ الانشغال بنشاط',gender:'die',plural:'die Beschäftigungen'},
+ 'identität':{lemma:'die Identität',type:'Substantiv, feminin',meaning:'الهوية؛ ما يميز الشخص أو الجماعة',gender:'die',plural:'die Identitäten'},
+ 'sichtbarkeit':{lemma:'die Sichtbarkeit',type:'Substantiv, feminin',meaning:'الظهور؛ إمكانية الرؤية أو الحضور في المجال العام',gender:'die',plural:'die Sichtbarkeiten (selten)'},
+ 'schutz':{lemma:'der Schutz',type:'Substantiv, maskulin',meaning:'الحماية؛ الوقاية',gender:'der',plural:'kein üblicher Plural'},
+ 'institutionen':{lemma:'die Institution',type:'Substantiv, feminin (Plural)',meaning:'المؤسسات؛ الهيئات الرسمية أو الاجتماعية',gender:'die',plural:'die Institutionen'},
+ 'Kosten':{lemma:'die Kosten',type:'Substantiv, feminin, Plural',meaning:'التكاليف؛ المصروفات؛ النفقات',gender:'die',plural:'nur Plural'},
+ 'belastungen':{lemma:'die Belastung',type:'Substantiv, feminin (Plural)',meaning:'الأعباء؛ الضغوط؛ التكاليف التي يتحملها شخص أو جهة',gender:'die',plural:'die Belastungen'},
+ 'perspektiven':{lemma:'die Perspektive',type:'Substantiv, feminin (Plural)',meaning:'وجهات النظر؛ الآفاق المستقبلية',gender:'die',plural:'die Perspektiven'},
+ 'verfahren':{lemma:'das Verfahren',type:'Substantiv, neutrum',meaning:'إجراء؛ عملية أو أسلوب رسمي',gender:'das',plural:'die Verfahren'},
+ 'beziehungen':{lemma:'die Beziehung',type:'Substantiv, feminin (Plural)',meaning:'العلاقات؛ الروابط',gender:'die',plural:'die Beziehungen'},
+ 'kinder':{lemma:'das Kind',type:'Substantiv, neutrum (Plural)',meaning:'الأطفال؛ الصغار',gender:'das',plural:'die Kinder'},
+ 'kultur':{lemma:'die Kultur',type:'Substantiv, feminin',meaning:'الثقافة؛ الفنون والعادات والقيم',gender:'die',plural:'die Kulturen'},
+ 'haushalte':{lemma:'der Haushalt',type:'Substantiv, maskulin (Plural)',meaning:'الأسر المعيشية؛ ميزانيات المنازل',gender:'der',plural:'die Haushalte'},
+ 'person':{lemma:'die Person',type:'Substantiv, feminin',meaning:'شخص؛ فرد',gender:'die',plural:'die Personen'},
+ 'standards':{lemma:'der Standard',type:'Substantiv, maskulin (Plural)',meaning:'المعايير؛ المستويات القياسية',gender:'der',plural:'die Standards'},
+ 'anforderungen':{lemma:'die Anforderung',type:'Substantiv, feminin (Plural)',meaning:'المتطلبات؛ الشروط المطلوبة',gender:'die',plural:'die Anforderungen'},
+ 'transparenz':{lemma:'die Transparenz',type:'Substantiv, feminin',meaning:'الشفافية؛ الوضوح في الإجراءات والمعلومات',gender:'die',plural:'kein üblicher Plural'},
+ 'wohnraum':{lemma:'der Wohnraum',type:'Substantiv, maskulin',meaning:'المساكن؛ المساحة السكنية المتاحة',gender:'der',plural:'die Wohnräume'},
+ 'finanzierung':{lemma:'die Finanzierung',type:'Substantiv, feminin',meaning:'التمويل؛ تدبير الأموال اللازمة',gender:'die',plural:'die Finanzierungen'},
+ 'investitionen':{lemma:'die Investition',type:'Substantiv, feminin (Plural)',meaning:'الاستثمارات؛ الأموال التي تُوظف لتحقيق عائد أو هدف',gender:'die',plural:'die Investitionen'},
+ 'werbung':{lemma:'die Werbung',type:'Substantiv, feminin',meaning:'الإعلان؛ الترويج التجاري',gender:'die',plural:'die Werbungen (selten; meist Singular)'},
+ 'gestaltung':{lemma:'die Gestaltung',type:'Substantiv, feminin',meaning:'التصميم؛ التشكيل؛ طريقة التنظيم',gender:'die',plural:'die Gestaltungen'},
+ 'überlastung':{lemma:'die Überlastung',type:'Substantiv, feminin',meaning:'الإرهاق؛ الحمل الزائد؛ الضغط المفرط',gender:'die',plural:'die Überlastungen'},
+ 'forschung':{lemma:'die Forschung',type:'Substantiv, feminin',meaning:'البحث العلمي؛ الدراسات والأنشطة البحثية',gender:'die',plural:'Forschungen (selten; meist Singular)'},
+ 'prüfung':{lemma:'die Prüfung',type:'Substantiv, feminin',meaning:'الاختبار؛ الفحص؛ التقييم',gender:'die',plural:'die Prüfungen'},
+ 'verteilung':{lemma:'die Verteilung',type:'Substantiv, feminin',meaning:'التوزيع؛ تقسيم الموارد أو الأعباء',gender:'die',plural:'die Verteilungen'},
+ 'absicherung':{lemma:'die Absicherung',type:'Substantiv, feminin',meaning:'التأمين؛ توفير الحماية أو الضمان',gender:'die',plural:'die Absicherungen'},
+ 'begleitung':{lemma:'die Begleitung',type:'Substantiv, feminin',meaning:'المرافقة؛ الدعم والمتابعة',gender:'die',plural:'die Begleitungen'},
+ 'sicherung':{lemma:'die Sicherung',type:'Substantiv, feminin',meaning:'التأمين؛ الحماية؛ وسيلة الأمان',gender:'die',plural:'die Sicherungen'},
+ 'voraussetzung':{lemma:'die Voraussetzung',type:'Substantiv, feminin',meaning:'شرط مسبق؛ متطلب أساسي',gender:'die',plural:'die Voraussetzungen'},
+ 'wertschöpfung':{lemma:'die Wertschöpfung',type:'Substantiv, feminin',meaning:'خلق القيمة الاقتصادية؛ القيمة المضافة',gender:'die',plural:'Wertschöpfungen (selten; meist Singular)'},
+ 'produktion':{lemma:'die Produktion',type:'Substantiv, feminin',meaning:'الإنتاج؛ عملية تصنيع السلع أو تقديم الخدمات',gender:'die',plural:'die Produktionen'},
+ 'integration':{lemma:'die Integration',type:'Substantiv, feminin',meaning:'الاندماج؛ الإدماج داخل المجتمع أو النظام',gender:'die',plural:'die Integrationen'},
+ 'konzentration':{lemma:'die Konzentration',type:'Substantiv, feminin',meaning:'التركيز؛ تجميع الانتباه أو الموارد',gender:'die',plural:'die Konzentrationen'},
+ 'prävention':{lemma:'die Prävention',type:'Substantiv, feminin',meaning:'الوقاية؛ الإجراءات الاستباقية لمنع الضرر أو المرض',gender:'die',plural:'Präventionen (selten; meist Singular)'},
+ 'beeinflussen':{lemma:'beeinflussen',type:'Verb, Infinitiv',meaning:'يؤثر في؛ يغيّر اتجاه أو سلوك شيء',infinitive:'beeinflussen',praeteritum:'beeinflusste',perfekt:'hat beeinflusst',partizip:'beeinflusst'},
+ 'verstärken':{lemma:'verstärken',type:'Verb, Infinitiv',meaning:'يعزّز؛ يزيد القوة أو الشدة',infinitive:'verstärken',praeteritum:'verstärkte',perfekt:'hat verstärkt',partizip:'verstärkt'},
+ 'stärken':{lemma:'stärken',type:'Verb, Infinitiv',meaning:'يقوّي؛ يعزّز',infinitive:'stärken',praeteritum:'stärkte',perfekt:'hat gestärkt',partizip:'gestärkt'},
+ 'schaffen':{lemma:'schaffen',type:'Verb, Infinitiv',meaning:'ينشئ؛ يخلق؛ ينجز أو يتمكن من شيء حسب السياق',infinitive:'schaffen',praeteritum:'schuf / schaffte',perfekt:'hat geschaffen / hat geschafft',partizip:'geschaffen / geschafft'},
+ 'beeinträchtigen':{lemma:'beeinträchtigen',type:'Verb, Infinitiv',meaning:'يضرّ بـ؛ يؤثر سلبًا في؛ يعيق',infinitive:'beeinträchtigen',praeteritum:'beeinträchtigte',perfekt:'hat beeinträchtigt',partizip:'beeinträchtigt'},
+ 'ersetzen':{lemma:'ersetzen',type:'Verb, Infinitiv',meaning:'يستبدل؛ يحلّ محل شيء آخر',infinitive:'ersetzen',praeteritum:'ersetzte',perfekt:'hat ersetzt',partizip:'ersetzt'},
+ 'eröffnen':{lemma:'eröffnen',type:'Verb, Infinitiv',meaning:'يفتتح؛ يتيح فرصة أو احتمالًا جديدًا',infinitive:'eröffnen',praeteritum:'eröffnete',perfekt:'hat eröffnet',partizip:'eröffnet'},
+ 'erzeugen':{lemma:'erzeugen',type:'Verb, Infinitiv',meaning:'ينتج؛ يولّد؛ يسبب',infinitive:'erzeugen',praeteritum:'erzeugte',perfekt:'hat erzeugt',partizip:'erzeugt'},
+ 'erfüllen':{lemma:'erfüllen',type:'Verb, Infinitiv',meaning:'يحقق؛ يفي بـ؛ يلبّي شرطًا أو توقعًا',infinitive:'erfüllen',praeteritum:'erfüllte',perfekt:'hat erfüllt',partizip:'erfüllt'},
+ 'verlangen':{lemma:'verlangen',type:'Verb, Infinitiv',meaning:'يطلب؛ يتطلب؛ يشترط',infinitive:'verlangen',praeteritum:'verlangte',perfekt:'hat verlangt',partizip:'verlangt'},
+ 'verfügen':{lemma:'verfügen über',type:'Verb, Infinitiv',meaning:'يمتلك؛ لديه تحت تصرفه؛ يتوفر له',infinitive:'verfügen',praeteritum:'verfügte',perfekt:'hat verfügt',partizip:'verfügt'},
+ 'berücksichtigen':{lemma:'berücksichtigen',type:'Verb, Infinitiv',meaning:'يراعي؛ يأخذ في الحسبان',infinitive:'berücksichtigen',praeteritum:'berücksichtigte',perfekt:'hat berücksichtigt',partizip:'berücksichtigt'},
+ 'betreffen':{lemma:'betreffen',type:'Verb, Infinitiv',meaning:'يتعلق بـ؛ يخصّ؛ يؤثر في',infinitive:'betreffen',praeteritum:'betraf',perfekt:'hat betroffen',partizip:'betroffen'},
+ 'verbinden':{lemma:'verbinden',type:'Verb, Infinitiv',meaning:'يربط؛ يصل؛ يجمع بين',infinitive:'verbinden',praeteritum:'verband',perfekt:'hat verbunden',partizip:'verbunden'},
+ 'verwechseln':{lemma:'verwechseln',type:'Verb, Infinitiv',meaning:'يخلط بين شيئين؛ يظن أحدهما الآخر',infinitive:'verwechseln',praeteritum:'verwechselte',perfekt:'hat verwechselt',partizip:'verwechselt'},
+ 'bewältigen':{lemma:'bewältigen',type:'Verb, Infinitiv',meaning:'يتغلب على؛ يتعامل بنجاح مع مهمة أو أزمة',infinitive:'bewältigen',praeteritum:'bewältigte',perfekt:'hat bewältigt',partizip:'bewältigt'},
+ 'erschließen':{lemma:'erschließen',type:'Verb, Infinitiv',meaning:'يفتح مجالًا أو إمكانية؛ يستنتج أو يستكشف',infinitive:'erschließen',praeteritum:'erschloss',perfekt:'hat erschlossen',partizip:'erschlossen'},
+ 'sichern':{lemma:'sichern',type:'Verb, Infinitiv',meaning:'يؤمّن؛ يضمن؛ يحمي',infinitive:'sichern',praeteritum:'sicherte',perfekt:'hat gesichert',partizip:'gesichert'}
+};
+
+const irregularVerbForms: Record<string, string> = {
+ 'erhält':'erhalten','erhielt':'erhalten','erhielten':'erhalten','behält':'behalten','behielt':'behalten',
+ 'enthält':'enthalten','enthielt':'enthalten','verhält':'verhalten','verhielt':'verhalten',
+ 'fällt':'fallen','fiel':'fallen','fielen':'fallen','hält':'halten','hielt':'halten','läuft':'laufen','lief':'laufen',
+ 'schläft':'schlafen','schlief':'schlafen','trägt':'tragen','trug':'tragen','spricht':'sprechen','sprach':'sprechen',
+ 'nimmt':'nehmen','nahm':'nehmen','gibt':'geben','gab':'geben','sieht':'sehen','sah':'sehen','liest':'lesen','las':'lesen',
+ 'isst':'essen','aß':'essen','weiß':'wissen','wusste':'wissen','kann':'können','konnte':'können','muss':'müssen',
+ 'musste':'müssen','darf':'dürfen','durfte':'dürfen','will':'wollen','wollte':'wollen','ist':'sein','war':'sein',
+ 'sind':'sein','hat':'haben','hatte':'haben','wird':'werden','wurde':'werden','betrifft':'betreffen',
+ 'berücksichtigt':'berücksichtigen','verlangt':'verlangen','verfügt':'verfügen','verbindet':'verbinden','schafft':'schaffen',
+ 'wächst':'wachsen','gilt':'gelten','findet':'finden','stellt':'stellen','eröffnet':'eröffnen','erzeugt':'erzeugen',
+ 'erfüllt':'erfüllen','beteiligt':'beteiligen','beeinträchtigt':'beeinträchtigen','verwechselt':'verwechseln',
+ 'reduziert':'reduzieren','organisiert':'organisieren','bewertet':'bewerten','erreicht':'erreichen','bedeutet':'bedeuten',
+ 'beeinflusst':'beeinflussen','erweitert':'erweitern','berührt':'berühren','verändert':'verändern','geprägt':'prägen',
+ 'getroffen':'treffen','gehalten':'halten','geschaffen':'schaffen'
+};
+type VerbParadigm = { praesens?: string; conjugation?: string; praeteritum?: string; perfekt?: string; partizip?: string };
+const verbParadigms: Record<string, VerbParadigm> = {
+ erhalten:{praesens:'er/sie/es erhält',conjugation:'ich erhalte · du erhältst · er/sie/es erhält · wir erhalten · ihr erhaltet · sie/Sie erhalten',praeteritum:'erhielt',perfekt:'hat erhalten',partizip:'erhalten'},
+ betreffen:{praesens:'er/sie/es betrifft',conjugation:'ich betreffe · du betriffst · er/sie/es betrifft · wir betreffen · ihr betrefft · sie/Sie betreffen',praeteritum:'betraf',perfekt:'hat betroffen',partizip:'betroffen'},
+ berücksichtigen:{praesens:'er/sie/es berücksichtigt',conjugation:'ich berücksichtige · du berücksichtigst · er/sie/es berücksichtigt · wir berücksichtigen · ihr berücksichtigt · sie/Sie berücksichtigen',praeteritum:'berücksichtigte',perfekt:'hat berücksichtigt',partizip:'berücksichtigt'},
+ verlangen:{praesens:'er/sie/es verlangt',conjugation:'ich verlange · du verlangst · er/sie/es verlangt · wir verlangen · ihr verlangt · sie/Sie verlangen',praeteritum:'verlangte',perfekt:'hat verlangt',partizip:'verlangt'},
+ verfügen:{praesens:'er/sie/es verfügt',conjugation:'ich verfüge · du verfügst · er/sie/es verfügt · wir verfügen · ihr verfügt · sie/Sie verfügen',praeteritum:'verfügte',perfekt:'hat verfügt',partizip:'verfügt'},
+ verbinden:{praesens:'er/sie/es verbindet',conjugation:'ich verbinde · du verbindest · er/sie/es verbindet · wir verbinden · ihr verbindet · sie/Sie verbinden',praeteritum:'verband',perfekt:'hat verbunden',partizip:'verbunden'},
+ schaffen:{praesens:'er/sie/es schafft',conjugation:'ich schaffe · du schaffst · er/sie/es schafft · wir schaffen · ihr schafft · sie/Sie schaffen',praeteritum:'schuf / schaffte',perfekt:'hat geschaffen / hat geschafft',partizip:'geschaffen / geschafft'},
+ tragen:{praesens:'er/sie/es trägt',conjugation:'ich trage · du trägst · er/sie/es trägt · wir tragen · ihr tragt · sie/Sie tragen',praeteritum:'trug',perfekt:'hat getragen',partizip:'getragen'},
+ wachsen:{praesens:'er/sie/es wächst',conjugation:'ich wachse · du wächst · er/sie/es wächst · wir wachsen · ihr wachst · sie/Sie wachsen',praeteritum:'wuchs',perfekt:'ist gewachsen',partizip:'gewachsen'},
+ gelten:{praesens:'er/sie/es gilt',conjugation:'ich gelte · du giltst · er/sie/es gilt · wir gelten · ihr geltet · sie/Sie gelten',praeteritum:'galt',perfekt:'hat gegolten',partizip:'gegolten'},
+ finden:{praesens:'er/sie/es findet',conjugation:'ich finde · du findest · er/sie/es findet · wir finden · ihr findet · sie/Sie finden',praeteritum:'fand',perfekt:'hat gefunden',partizip:'gefunden'},
+ stellen:{praesens:'er/sie/es stellt',conjugation:'ich stelle · du stellst · er/sie/es stellt · wir stellen · ihr stellt · sie/Sie stellen',praeteritum:'stellte',perfekt:'hat gestellt',partizip:'gestellt'},
+ eröffnen:{praesens:'er/sie/es eröffnet',conjugation:'ich eröffne · du eröffnest · er/sie/es eröffnet · wir eröffnen · ihr eröffnet · sie/Sie eröffnen',praeteritum:'eröffnete',perfekt:'hat eröffnet',partizip:'eröffnet'},
+ erzeugen:{praesens:'er/sie/es erzeugt',conjugation:'ich erzeuge · du erzeugst · er/sie/es erzeugt · wir erzeugen · ihr erzeugt · sie/Sie erzeugen',praeteritum:'erzeugte',perfekt:'hat erzeugt',partizip:'erzeugt'},
+ erfüllen:{praesens:'er/sie/es erfüllt',conjugation:'ich erfülle · du erfüllst · er/sie/es erfüllt · wir erfüllen · ihr erfüllt · sie/Sie erfüllen',praeteritum:'erfüllte',perfekt:'hat erfüllt',partizip:'erfüllt'},
+ beteiligen:{praesens:'er/sie/es beteiligt',conjugation:'ich beteilige · du beteiligst · er/sie/es beteiligt · wir beteiligen · ihr beteiligt · sie/Sie beteiligen',praeteritum:'beteiligte',perfekt:'hat beteiligt',partizip:'beteiligt'},
+ beeinträchtigen:{praesens:'er/sie/es beeinträchtigt',conjugation:'ich beeinträchtige · du beeinträchtigst · er/sie/es beeinträchtigt · wir beeinträchtigen · ihr beeinträchtigt · sie/Sie beeinträchtigen',praeteritum:'beeinträchtigte',perfekt:'hat beeinträchtigt',partizip:'beeinträchtigt'},
+ verwechseln:{praesens:'er/sie/es verwechselt',conjugation:'ich verwechsle · du verwechselst · er/sie/es verwechselt · wir verwechseln · ihr verwechselt · sie/Sie verwechseln',praeteritum:'verwechselte',perfekt:'hat verwechselt',partizip:'verwechselt'},
+ reduzieren:{praesens:'er/sie/es reduziert',conjugation:'ich reduziere · du reduzierst · er/sie/es reduziert · wir reduzieren · ihr reduziert · sie/Sie reduzieren',praeteritum:'reduzierte',perfekt:'hat reduziert',partizip:'reduziert'},
+ organisieren:{praesens:'er/sie/es organisiert',conjugation:'ich organisiere · du organisierst · er/sie/es organisiert · wir organisieren · ihr organisiert · sie/Sie organisieren',praeteritum:'organisierte',perfekt:'hat organisiert',partizip:'organisiert'},
+ bewerten:{praesens:'er/sie/es bewertet',conjugation:'ich bewerte · du bewertest · er/sie/es bewertet · wir bewerten · ihr bewertet · sie/Sie bewerten',praeteritum:'bewertete',perfekt:'hat bewertet',partizip:'bewertet'},
+ erreichen:{praesens:'er/sie/es erreicht',conjugation:'ich erreiche · du erreichst · er/sie/es erreicht · wir erreichen · ihr erreicht · sie/Sie erreichen',praeteritum:'erreichte',perfekt:'hat erreicht',partizip:'erreicht'},
+ bedeuten:{praesens:'er/sie/es bedeutet',conjugation:'ich bedeute · du bedeutest · er/sie/es bedeutet · wir bedeuten · ihr bedeutet · sie/Sie bedeuten',praeteritum:'bedeutete',perfekt:'hat bedeutet',partizip:'bedeutet'}
+};
+
 function fallback(word:string):Entry{
  const low=word.toLocaleLowerCase('de');
  if(functionWordsFinal[word])return functionWordsFinal[word];
@@ -899,13 +1061,16 @@ function fallback(word:string):Entry{
  if(extraKey)return articleExtra[extraKey];
  const articleKey=Object.keys(articleEntries).find(key=>key.toLocaleLowerCase('de')===low);
  if(articleKey)return articleEntries[articleKey];
+ if(sitewideEntries[word])return sitewideEntries[word];
+ if(sitewideEntries[low])return sitewideEntries[low];
  if(lexicon[low])return lexicon[low];
  if(lexicon[word])return lexicon[word];
  const caseInsensitiveKey=Object.keys(lexicon).find(key=>key.toLocaleLowerCase('de')===low);
  if(caseInsensitiveKey)return lexicon[caseInsensitiveKey];
- if(/(ieren|en)$/.test(low))return{lemma:low,type:'Vermutlich Verb (Infinitiv oder flektierte Form)',meaning:'المعنى التفصيلي لهذا الفعل يحتاج إلى قاموس معجمي؛ اضغط على صيغة المصدر بعد التحقق من السياق.',note:'التصريفات غير مخمّنة حتى لا تظهر لك معلومات صرفية غير دقيقة.'};
- if(/(ung|heit|keit|schaft|tion|tät|ismus)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, feminin',meaning:'غالبًا اسم يدل على مفهوم أو حالة؛ المعنى المعجمي يحتاج إلى مراجعة السياق.',gender:'die'};
- if(/(lich|ig|isch|bar|sam|los|voll)$/.test(low))return{lemma:low,type:'Vermutlich Adjektiv',meaning:'غالبًا صفة؛ معناها الدقيق يعتمد على سياق الجملة.'};
+ if(/ismus$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, maskulin',meaning:'اسم غالبًا يدل على مذهب أو تيار فكري؛ يجب تأكيد المعنى بحسب السياق.',gender:'der'};
+ if(/(ung|heit|keit|schaft|tion|tät)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, feminin',meaning:'اسم مؤنث غالبًا يدل على عملية أو حالة أو مفهوم؛ الترجمة الدقيقة تُجلب بحسب الكلمة.',gender:'die'};
+ if(/(chen|lein|ment|um)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, neutrum',meaning:'اسم محايد غالبًا؛ المعنى الدقيق يُحدد بحسب الكلمة والسياق.',gender:'das'};
+ if(/(lich|ig|isch|bar|sam|los|voll)$/.test(low))return{lemma:low,type:'Vermutlich Adjektiv',meaning:'صفة غالبًا؛ معناها الدقيق يتحدد بحسب سياق الجملة.'};
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
 
@@ -959,12 +1124,29 @@ const germanIrregularForms: Record<string, string> = {
 };
 function getDictionaryForm(word: string): string {
   const lower = word.toLocaleLowerCase('de');
-  if (germanIrregularForms[lower]) return germanIrregularForms[lower];
-  if (/(e|est|et|en|st|t)$/.test(lower) && lower.length > 5) {
-    const stem = lower.replace(/(est|et|en|st|t|e)$/, '');
-    if (stem.length > 3) return stem + 'en';
+  return irregularVerbForms[lower] || word;
+}
+
+function enrichEntry(entry: Entry, activeWord: string): Entry {
+  const completed = { ...entry };
+  if (completed.type.includes('Substantiv') && !completed.plural) {
+    completed.plural = nounPluralInfo[completed.lemma] || 'Pluralform im Einzelfall prüfen';
   }
-  return word;
+  const infinitive = completed.infinitive || (completed.type.startsWith('Verb') ? completed.lemma : '');
+  if (infinitive) {
+    const paradigm = verbParadigms[infinitive];
+    if (paradigm) {
+      completed.infinitive = infinitive;
+      completed.praesens = paradigm.praesens || completed.praesens;
+      completed.praesensConjugation = paradigm.conjugation || completed.praesensConjugation;
+      completed.praeteritum = paradigm.praeteritum || completed.praeteritum;
+      completed.perfekt = paradigm.perfekt || completed.perfekt;
+      completed.partizip = paradigm.partizip || completed.partizip;
+    } else if (completed.type.includes('Präsens') && !completed.praesens) {
+      completed.praesens = 'er/sie/es ' + activeWord;
+    }
+  }
+  return completed;
 }
 
 function needsOnlineTranslation(entry: Entry): boolean {
@@ -1037,7 +1219,7 @@ export function InteractiveSentence({
   const localEntry = active ? (findArticleEntry(active, vocabulary) || fallback(active)) : null;
   const dictionaryForm = active ? getDictionaryForm(active) : '';
   const isConjugatedVerb = Boolean(active && dictionaryForm.toLocaleLowerCase('de') !== active.toLocaleLowerCase('de'));
-  const entry = localEntry && onlineMeaning
+  const rawEntry = localEntry && onlineMeaning
     ? {
         ...localEntry,
         lemma: isConjugatedVerb ? dictionaryForm : localEntry.lemma,
@@ -1050,8 +1232,9 @@ export function InteractiveSentence({
         note: 'ترجمة آلية للكلمة في صيغة المصدر؛ المعنى الأدق يتحدد من سياق الجملة.'
       }
     : localEntry && isConjugatedVerb
-      ? { ...localEntry, lemma: dictionaryForm, type: 'Verb · صيغة مصرّفة' }
+      ? { ...localEntry, lemma: dictionaryForm, type: 'Verb · صيغة مصرّفة', infinitive: dictionaryForm }
       : localEntry;
+  const entry = rawEntry ? enrichEntry(rawEntry, active || '') : null;
 
   useEffect(() => {
     if (!active || !localEntry || !needsOnlineTranslation(localEntry)) {
@@ -1165,6 +1348,8 @@ export function InteractiveSentence({
         {entry.infinitive && <div className="verb-forms">
           <b>Verbformen</b>
           <span>Infinitiv: {entry.infinitive}</span>
+          {entry.praesensConjugation && <span>Präsens: {entry.praesensConjugation}</span>}
+          {!entry.praesensConjugation && entry.praesens && <span>Präsens: {entry.praesens}</span>}
           <span>Präteritum: {entry.praeteritum}</span>
           <span>Perfekt: {entry.perfekt}</span>
           <span>Partizip II: {entry.partizip}</span>
