@@ -1923,7 +1923,7 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
    answer:2,
    why:'Der Lösungsabschnitt nennt diesen Ansatz und erläutert, welche Zuständigkeiten und Voraussetzungen für die Umsetzung wichtig sind.'
   }
- ];;
+ ];
  return {
   id:theme.id+'-'+index,title:spec.title,level:'C1',readingMinutes:10,
   lead:'Eine differenzierte Analyse von ' + spec.focus.charAt(0).toLowerCase()+spec.focus.slice(1) + ' und den damit verbundenen gesellschaftlichen Zielkonflikten.',
