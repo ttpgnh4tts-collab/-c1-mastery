@@ -1,4 +1,4 @@
-import{useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
+import{useEffect,useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
@@ -908,21 +908,232 @@ function fallback(word:string):Entry{
  if(/(lich|ig|isch|bar|sam|los|voll)$/.test(low))return{lemma:low,type:'Vermutlich Adjektiv',meaning:'غالبًا صفة؛ معناها الدقيق يعتمد على سياق الجملة.'};
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
-type ArticleVocabularyItem={word:string;type:string;meaning:string;example?:string;translation?:string};
-function findArticleEntry(word:string,vocabulary?:readonly ArticleVocabularyItem[]):Entry|null{
- const target=word.toLocaleLowerCase('de');
- const match=vocabulary?.find(item=>{
-  const parts=item.word.split(' ').filter(part=>!['der','die','das'].includes(part.toLocaleLowerCase('de')));
-  return parts.some(part=>{
-   const key=part.toLocaleLowerCase('de');
-   return target===key||(key.length>=7&&target.startsWith(key)&&['e','en','n','s','r'].includes(target.slice(key.length)));
+
+type ArticleVocabularyItem = { word: string; type: string; meaning: string; example?: string; translation?: string };
+type CachedTranslation = { meaning: string; savedAt: number };
+const WORD_TRANSLATION_CACHE_KEY = 'c1-mastery-word-translations-de-ar-v1';
+
+function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyItem[]): Entry | null {
+  const target = word.toLocaleLowerCase('de');
+  const match = vocabulary?.find(item => {
+    const parts = item.word.split(' ').filter(part => !['der', 'die', 'das'].includes(part.toLocaleLowerCase('de')));
+    return parts.some(part => {
+      const key = part.toLocaleLowerCase('de');
+      return target === key || (key.length >= 7 && target.startsWith(key) && ['e', 'en', 'n', 's', 'r'].includes(target.slice(key.length)));
+    });
   });
- });
- return match?{lemma:match.word,type:match.type,meaning:match.meaning,example:match.example,exampleTranslation:match.translation}:null;
+  return match ? {
+    lemma: match.word,
+    type: match.type,
+    meaning: match.meaning,
+    example: match.example,
+    exampleTranslation: match.translation
+  } : null;
 }
-export function InteractiveSentence({text,translation,saved,onSave,vocabulary}:{text:string;translation?:string;saved:string[];onSave:(w:string)=>void;vocabulary?:readonly ArticleVocabularyItem[]}){
- const[active,setActive]=useState<string|null>(null);const[showTranslation,setShowTranslation]=useState(false);const[isSpeaking,setIsSpeaking]=useState(false);
- const entry=active?(findArticleEntry(active,vocabulary)||fallback(active)):null;
- const tokens=text.split(/([\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*)/gu);
- return <div className="interactive-sentence"><p className="interactive-text">{tokens.map((part,i)=>/^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)?<button key={i} className={'word-token '+(saved.includes(part)?'word-saved':'')} onClick={()=>{if(typeof window!=='undefined'&&'speechSynthesis'in window)window.speechSynthesis.cancel();setIsSpeaking(false);setActive(part)}}>{part}</button>:<span key={i}>{part}</span>)}</p>{translation&&<><button className="translation-toggle" onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?'إخفاء الترجمة':'ترجمة الجملة'}</button>{showTranslation&&<p className="sentence-translation" dir="rtl">{translation}</p>}</>}{active&&entry&&<div className="word-popover"><button className="word-close" onClick={()=>setActive(null)}><X/></button><small>WORTANALYSE</small><div className="word-title-row"><h3>{active}</h3><button type="button" className={'speak-word '+(isSpeaking?'speaking':'')} aria-label={isSpeaking?'إيقاف نطق الكلمة':'استمع إلى نطق الكلمة بالألمانية'} title={isSpeaking?'إيقاف':'استمع إلى الكلمة بالألمانية'} onClick={()=>{if(typeof window==='undefined'||!('speechSynthesis'in window))return;if(isSpeaking){window.speechSynthesis.cancel();setIsSpeaking(false);return}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(active!);utterance.lang='de-DE';utterance.rate=0.85;const germanVoice=window.speechSynthesis.getVoices().find(voice=>voice.lang.toLowerCase().startsWith('de'));if(germanVoice)utterance.voice=germanVoice;utterance.onstart=()=>setIsSpeaking(true);utterance.onend=()=>setIsSpeaking(false);utterance.onerror=()=>setIsSpeaking(false);window.speechSynthesis.speak(utterance)}}><Volume2/></button></div><div className="word-detail"><b>Grundform</b><span>{entry.lemma}</span></div><div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div><div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>{entry.gender&&<div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}{entry.plural&&<div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}{entry.infinitive&&<div className="verb-forms"><b>Verbformen</b><span>Infinitiv: {entry.infinitive}</span><span>Präteritum: {entry.praeteritum}</span><span>Perfekt: {entry.perfekt}</span><span>Partizip II: {entry.partizip}</span></div>}{entry.example&&<div className="word-example"><b>Beispiel</b><span>{entry.example}</span><small dir="rtl">{entry.exampleTranslation}</small></div>}{entry.note&&<p className="word-note">{entry.note}</p>}<button className="save-word" onClick={()=>onSave(active!)}><Bookmark/> {saved.includes(active)?'Gespeichert':'Wort speichern'}</button></div>}</div>
+
+function needsOnlineTranslation(entry: Entry): boolean {
+  return entry.type === 'Noch nicht eindeutig bestimmt'
+    || entry.type.startsWith('Vermutlich')
+    || entry.meaning.startsWith('لم يُضف المعنى المعجمي')
+    || entry.meaning.startsWith('المعنى التفصيلي لهذا الفعل');
+}
+
+function readTranslationCache(): Record<string, CachedTranslation> {
+  try {
+    const raw = localStorage.getItem(WORD_TRANSLATION_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function cleanTranslation(value: string): string {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/<[^>]*>/g, '')
+    .trim();
+}
+
+async function translateWordOnline(word: string, signal: AbortSignal): Promise<string> {
+  const params = new URLSearchParams({ q: word, langpair: 'de|ar', mt: '1' });
+  const response = await fetch('https://api.mymemory.translated.net/get?' + params.toString(), {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+    signal
+  });
+  if (!response.ok) throw new Error('Übersetzungsdienst nicht erreichbar');
+  const data = await response.json();
+  if (Number(data?.responseStatus) !== 200 || typeof data?.responseData?.translatedText !== 'string') {
+    throw new Error(typeof data?.responseDetails === 'string' ? data.responseDetails : 'Keine Übersetzung gefunden');
+  }
+  const meaning = cleanTranslation(data.responseData.translatedText);
+  if (!meaning || meaning.toLocaleLowerCase('de') === word.toLocaleLowerCase('de')) {
+    throw new Error('Für dieses Wort wurde keine passende Übersetzung gefunden');
+  }
+  return meaning;
+}
+
+export function InteractiveSentence({
+  text,
+  translation,
+  saved,
+  onSave,
+  vocabulary
+}: {
+  text: string;
+  translation?: string;
+  saved: string[];
+  onSave: (w: string) => void;
+  vocabulary?: readonly ArticleVocabularyItem[];
+}) {
+  const [active, setActive] = useState<string | null>(null);
+  const [showTranslation, setShowTranslation] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [onlineMeaning, setOnlineMeaning] = useState<string | null>(null);
+  const [isLookingUp, setIsLookingUp] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+
+  const localEntry = active ? (findArticleEntry(active, vocabulary) || fallback(active)) : null;
+  const entry = localEntry && onlineMeaning
+    ? {
+        ...localEntry,
+        type: localEntry.type === 'Noch nicht eindeutig bestimmt' || localEntry.type.startsWith('Vermutlich')
+          ? 'Automatische Übersetzung · Wortart noch nicht geprüft'
+          : localEntry.type,
+        meaning: onlineMeaning,
+        note: 'ترجمة آلية للكلمة منفردة؛ اختَر معنى الكلمة وفق سياق الجملة.'
+      }
+    : localEntry;
+
+  useEffect(() => {
+    if (!active || !localEntry || !needsOnlineTranslation(localEntry)) {
+      setOnlineMeaning(null);
+      setIsLookingUp(false);
+      setLookupError(null);
+      return;
+    }
+
+    const cacheKey = active.toLocaleLowerCase('de');
+    const cached = readTranslationCache()[cacheKey];
+    if (cached?.meaning) {
+      setOnlineMeaning(cached.meaning);
+      setIsLookingUp(false);
+      setLookupError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    let cancelled = false;
+    setOnlineMeaning(null);
+    setIsLookingUp(true);
+    setLookupError(null);
+
+    translateWordOnline(active, controller.signal)
+      .then(meaning => {
+        if (cancelled) return;
+        const cache = readTranslationCache();
+        cache[cacheKey] = { meaning, savedAt: Date.now() };
+        // Keep the most recent 2,000 lookups in local storage.
+        const entries = Object.entries(cache).sort((a, b) => b[1].savedAt - a[1].savedAt).slice(0, 2000);
+        try { localStorage.setItem(WORD_TRANSLATION_CACHE_KEY, JSON.stringify(Object.fromEntries(entries))); } catch { /* cache is optional */ }
+        setOnlineMeaning(meaning);
+        setIsLookingUp(false);
+      })
+      .catch(error => {
+        if (cancelled || error?.name === 'AbortError') return;
+        setLookupError('لم نتمكن من جلب الترجمة الآن. جرّب مرة أخرى بعد قليل.');
+        setIsLookingUp(false);
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [active, localEntry?.meaning, localEntry?.type]);
+
+  const tokens = text.split(/([\\p{L}ÄÖÜäöüß]+(?:[-'][\\p{L}ÄÖÜäöüß]+)*)/gu);
+
+  return (
+    <div className="interactive-sentence">
+      <p className="interactive-text">
+        {tokens.map((part, index) =>
+          /^[\\p{L}ÄÖÜäöüß]+(?:[-'][\\p{L}ÄÖÜäöüß]+)*$/u.test(part)
+            ? <button
+                key={index}
+                className={'word-token ' + (saved.includes(part) ? 'word-saved' : '')}
+                onClick={() => {
+                  if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+                  setIsSpeaking(false);
+                  setActive(part);
+                }}
+              >{part}</button>
+            : <span key={index}>{part}</span>
+        )}
+      </p>
+      {translation && <>
+        <button className="translation-toggle" onClick={() => setShowTranslation(value => !value)}>
+          {showTranslation ? 'إخفاء الترجمة' : 'ترجمة الجملة'}
+        </button>
+        {showTranslation && <p className="sentence-translation" dir="rtl">{translation}</p>}
+      </>}
+      {active && entry && <div className="word-popover">
+        <button className="word-close" onClick={() => setActive(null)}><X /></button>
+        <small>WORTANALYSE</small>
+        <div className="word-title-row">
+          <h3>{active}</h3>
+          <button
+            type="button"
+            className={'speak-word ' + (isSpeaking ? 'speaking' : '')}
+            aria-label={isSpeaking ? 'إيقاف نطق الكلمة' : 'استمع إلى نطق الكلمة بالألمانية'}
+            title={isSpeaking ? 'إيقاف' : 'استمع إلى الكلمة بالألمانية'}
+            onClick={() => {
+              if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+              if (isSpeaking) {
+                window.speechSynthesis.cancel();
+                setIsSpeaking(false);
+                return;
+              }
+              window.speechSynthesis.cancel();
+              const utterance = new SpeechSynthesisUtterance(active);
+              utterance.lang = 'de-DE';
+              utterance.rate = 0.85;
+              const germanVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith('de'));
+              if (germanVoice) utterance.voice = germanVoice;
+              utterance.onstart = () => setIsSpeaking(true);
+              utterance.onend = () => setIsSpeaking(false);
+              utterance.onerror = () => setIsSpeaking(false);
+              window.speechSynthesis.speak(utterance);
+            }}
+          ><Volume2 /></button>
+        </div>
+        <div className="word-detail"><b>Grundform</b><span>{entry.lemma}</span></div>
+        <div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div>
+        <div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>
+        {isLookingUp && <p className="word-note">جارٍ جلب الترجمة العربية…</p>}
+        {lookupError && <p className="word-note">{lookupError}</p>}
+        {entry.gender && <div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}
+        {entry.plural && <div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}
+        {entry.infinitive && <div className="verb-forms">
+          <b>Verbformen</b>
+          <span>Infinitiv: {entry.infinitive}</span>
+          <span>Präteritum: {entry.praeteritum}</span>
+          <span>Perfekt: {entry.perfekt}</span>
+          <span>Partizip II: {entry.partizip}</span>
+        </div>}
+        {entry.example && <div className="word-example">
+          <b>Beispiel</b><span>{entry.example}</span>
+          <small dir="rtl">{entry.exampleTranslation}</small>
+        </div>}
+        {entry.note && <p className="word-note">{entry.note}</p>}
+        <button className="save-word" onClick={() => onSave(active)}>
+          <Bookmark /> {saved.includes(active) ? 'Gespeichert' : 'Wort speichern'}
+        </button>
+      </div>}
+    </div>
+  );
 }
