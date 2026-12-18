@@ -1069,7 +1069,7 @@ function fallback(word:string):Entry{
  if(caseInsensitiveKey)return lexicon[caseInsensitiveKey];
  if(/ismus$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, maskulin',meaning:'اسم غالبًا يدل على مذهب أو تيار فكري؛ يجب تأكيد المعنى بحسب السياق.',gender:'der'};
  if(/(ung|heit|keit|schaft|tion|tät)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, feminin',meaning:'اسم مؤنث غالبًا يدل على عملية أو حالة أو مفهوم؛ الترجمة الدقيقة تُجلب بحسب الكلمة.',gender:'die'};
- if(/(chen|lein|ment|um)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, neutrum',meaning:'اسم محايد غالبًا؛ المعنى الدقيق يُحدد بحسب الكلمة والسياق.',gender:'das'};
+ if(/(chen|lein|ment)$/.test(low))return{lemma:low,type:'Vermutlich Substantiv, neutrum',meaning:'اسم محايد غالبًا؛ المعنى الدقيق يُحدد بحسب الكلمة والسياق.',gender:'das'};
  if(/(lich|ig|isch|bar|sam|los|voll)$/.test(low))return{lemma:low,type:'Vermutlich Adjektiv',meaning:'صفة غالبًا؛ معناها الدقيق يتحدد بحسب سياق الجملة.'};
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
@@ -1127,10 +1127,38 @@ function getDictionaryForm(word: string): string {
   return irregularVerbForms[lower] || word;
 }
 
+
+const noPluralNouns = new Set([
+ 'der Datenschutz','das Urteilsvermögen','das Ermessen','das Hintertreffen','die Vorsicht',
+ 'die Öffentlichkeit','die Quellenkritik','die Software','der Anpassungsdruck','die Selbstbestimmung',
+ 'der Nutzen','die Anwesenheit','die Kreativität','die Produktivität','der Arbeitsdruck',
+ 'die Verhältnismäßigkeit','die Mitbestimmung','die Teilhabe','das Internet','das Wissen',
+ 'das Miteinander','die Gesundheit','die Altersarmut','die Angehörigenpflege','der Artenschutz',
+ 'die Kaufkraft','die Wertschöpfung','das kulturelle Erbe'
+]);
+function getNounPlural(lemma: string, type: string): string {
+  const core = lemma.replace(/^(der|die|das)\\s+/i, '');
+  if (noPluralNouns.has(lemma)) return 'kein üblicher Plural';
+  if (/Plural/.test(type)) return 'Pluralform: siehe Wortform';
+  if (/(ung|heit|keit|schaft|tion|tät|ik|enz|anz|ität)$/i.test(core)) return 'die ' + core + 'en';
+  if (/(e)$/i.test(core)) return 'die ' + core + 'n';
+  if (/profil$/i.test(core)) return 'die ' + core + 'e';
+  if (/platz$/i.test(core)) return 'die ' + core.replace(/a(?=tz$)/i, 'ä') + 'e';
+  if (/zeit$/i.test(core)) return 'die ' + core + 'en';
+  if (/nis$/i.test(core)) return 'die ' + core.replace(/nis$/i, 'nisse');
+  if (/(tum|um)$/i.test(core)) return 'Pluralform зависит عن الكلمة؛ لا تُشتق آليًا';
+  return 'Pluralform im Einzelfall prüfen';
+}
+
 function enrichEntry(entry: Entry, activeWord: string): Entry {
   const completed = { ...entry };
-  if (completed.type.includes('Substantiv') && !completed.plural) {
-    completed.plural = nounPluralInfo[completed.lemma] || 'Pluralform im Einzelfall prüfen';
+  if (completed.type.includes('Substantiv')) {
+    if (!completed.gender) {
+      if (completed.type.includes('maskulin')) completed.gender = 'der';
+      else if (completed.type.includes('feminin')) completed.gender = 'die';
+      else if (completed.type.includes('neutrum')) completed.gender = 'das';
+    }
+    if (!completed.plural) completed.plural = getNounPlural(completed.lemma, completed.type);
   }
   const infinitive = completed.infinitive || (completed.type.startsWith('Verb') ? completed.lemma : '');
   if (infinitive) {
