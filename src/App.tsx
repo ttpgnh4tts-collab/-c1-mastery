@@ -363,7 +363,7 @@ export default function App() {
           <div className="progress-orbit" style={{ background: `conic-gradient(var(--accent) ${completion * 3.6}deg, var(--line) 0deg)` }}><span>{completion}%</span></div>
           <div><strong>Dein Lernziel</strong><p>Schritt für Schritt zu sicherem C1-Deutsch.</p></div>
           <div className="progress-track"><i style={{ width: completion + '%' }} /></div>
-          <small>{done.length} von {plannedArticles} Artikeln abgeschlossen</small>
+          <small>{completedAvailableArticles} von {availableArticles} verfügbaren Artikeln abgeschlossen</small>
         </div>
 
         <div className="sidebar-footer">
@@ -415,7 +415,7 @@ export default function App() {
 
               <section className="stats-grid" aria-label="Lernstatistik">
                 <StatCard icon={<Library />} value={topics.length} label="Themenbereiche" detail={plannedArticles + ' Artikel geplant'} />
-                <StatCard icon={<BookOpen />} value={done.length + ' / ' + plannedArticles} label="Artikel abgeschlossen" detail="Dein Lesefortschritt" />
+                <StatCard icon={<BookOpen />} value={completedAvailableArticles + ' / ' + availableArticles} label="Artikel abgeschlossen" detail="Verfügbare Leseeinheiten" />
                 <StatCard icon={<Bookmark />} value={words.length} label="Gespeicherte Wörter" detail="Dein persönliches Lexikon" />
                 <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
               </section>
