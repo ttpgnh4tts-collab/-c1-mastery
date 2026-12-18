@@ -912,8 +912,7 @@ type ArticleVocabularyItem={word:string;type:string;meaning:string;example?:stri
 function findArticleEntry(word:string,vocabulary?:ArticleVocabularyItem[]):Entry|null{
  const target=word.toLocaleLowerCase('de');
  const match=vocabulary?.find(item=>{
-  const clean=item.word.replace(/^(der|die|das)\\s+/i,'');
-  const parts=clean.match(/[\\p{L}ÄÖÜäöüß-]+/gu)||[];
+  const parts=item.word.split(' ').filter(part=>!['der','die','das'].includes(part.toLocaleLowerCase('de')));
   return parts.some(part=>{
    const key=part.toLocaleLowerCase('de');
    return target===key||(key.length>=7&&target.startsWith(key)&&['e','en','n','s','r'].includes(target.slice(key.length)));
