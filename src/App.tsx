@@ -8,6 +8,7 @@ import { topics, type Topic } from './topics';
 import { digitalArticle } from './articles/digitalisierung-01';
 import { digitalArticle2 } from './articles/digitalisierung-02';
 import { digitalArticle3 } from './articles/digitalisierung-03';
+import { generatedArticles } from './articles/generated';
 import { InteractiveSentence } from './components/InteractiveSentence';
 
 type View = 'home' | 'library' | 'topic' | 'article' | 'words';
@@ -28,7 +29,8 @@ function routeFromUrl(fallback: AppRoute): AppRoute {
   if (view === 'article') {
     const topicId = params.get('topic') || 'digital';
     const articleIndex = Number(params.get('article'));
-    if (topicId === 'digital' && Number.isInteger(articleIndex) && articleIndex >= 0 && articleIndex <= 2) {
+    const topic = topics.find(item => item.id === topicId);
+    if (topic && Number.isInteger(articleIndex) && articleIndex >= 0 && articleIndex < topic.articles.length) {
       return { view: 'article', topicId, articleIndex };
     }
   }
@@ -84,10 +86,13 @@ function loadProgress(): ProgressData {
       }
     }
     const last = value.lastOpenedArticle;
-    const validLast = last && last.topicId === 'digital' && Number.isInteger(last.articleIndex)
-      && last.articleIndex >= 0 && last.articleIndex <= 2
-      && last.articleId === ['digital-0', 'digital-1', 'digital-2'][last.articleIndex]
-      ? { topicId: 'digital', articleIndex: last.articleIndex, articleId: last.articleId }
+    const lastTopic = last && typeof last.topicId === 'string'
+      ? topics.find(topic => topic.id === last.topicId)
+      : undefined;
+    const validLast = lastTopic && Number.isInteger(last.articleIndex)
+      && last.articleIndex >= 0 && last.articleIndex < lastTopic.articles.length
+      && last.articleId === lastTopic.id + '-' + last.articleIndex
+      ? { topicId: lastTopic.id, articleIndex: last.articleIndex, articleId: last.articleId }
       : null;
     return { completedArticles: [...new Set(completedArticles)], quizResults, lastOpenedArticle: validLast };
   } catch {
@@ -158,7 +163,7 @@ export default function App() {
   );
   const currentArticle = active.id === 'digital'
     ? (articleIndex === 1 ? digitalArticle2 : articleIndex === 2 ? digitalArticle3 : digitalArticle)
-    : digitalArticle;
+    : (generatedArticles[active.id]?.[articleIndex] || digitalArticle);
 
   useEffect(() => {
     try { localStorage.setItem('c1-mastery-words', JSON.stringify(words)); } catch { /* storage may be unavailable */ }
@@ -267,7 +272,10 @@ export default function App() {
   const openTopic = (topic: Topic) => navigateTo({ view: 'topic', topicId: topic.id });
 
   const openArticle = (topic: Topic, index: number) => {
-    if (topic.id !== 'digital' || index > 2) return;
+    const isAvailable = topic.id === 'digital'
+      ? index >= 0 && index <= 2
+      : Boolean(generatedArticles[topic.id]?.[index]);
+    if (!isAvailable) return;
     const articleId = `${topic.id}-${index}`;
     setProgress(previous => ({
       ...previous,
@@ -307,7 +315,7 @@ export default function App() {
             <LayoutDashboard /><span>Dashboard</span>
           </button>
           <button className={view === 'library' || view === 'topic' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'library' })}>
-            <Library /><span>Themenbibliothek</span><em>20</em>
+            <Library /><span>Themenbibliothek</span><em>{topics.length}</em>
           </button>
           <button className={view === 'words' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'words' })}>
             <Bookmark /><span>Mein Wortschatz</span><em>{words.length}</em>
@@ -419,11 +427,11 @@ export default function App() {
                 {active.articles.map((title, index) => {
                   const id = active.id + '-' + index;
                   const isDone = done.includes(id);
-                  const available = active.id === 'digital';
+                  const available = active.id === 'digital' || Boolean(generatedArticles[active.id]?.[index]);
                   return (
                     <article className={available ? 'article-row available' : 'article-row unavailable'} key={id}>
                       <div className="article-number">0{index + 1}</div>
-                      <div className="article-row-content"><span className="eyebrow">{isDone ? 'ABGESCHLOSSEN' : 'ARTIKEL ' + (index + 1) + ' · C1'}</span><h3>{title}</h3><p>{['Gesellschaftliche und persönliche Perspektive','Chancen, Risiken und kritische Einordnung','Zukunftsszenarien und strukturelle Veränderungen'][index]}</p><div className="article-tags"><span><Clock3 /> {available ? [18, 18, 18][index] : 'Demnächst verfügbar'}{available ? ' Min.' : ''}</span>{isDone && <span className="done-tag"><Check /> Abgeschlossen</span>}</div></div>
+                      <div className="article-row-content"><span className="eyebrow">{isDone ? 'ABGESCHLOSSEN' : 'ARTIKEL ' + (index + 1) + (active.id === 'digital' ? ' · C1' : ' · C2-WORTSCHATZ')}</span><h3>{title}</h3><p>{['Gesellschaftliche und persönliche Perspektive','Chancen, Risiken und kritische Einordnung','Zukunftsszenarien und strukturelle Veränderungen'][index]}</p><div className="article-tags"><span><Clock3 /> {available ? [18, 18, 18][index] : 'Demnächst verfügbar'}{available ? ' Min.' : ''}</span>{isDone && <span className="done-tag"><Check /> Abgeschlossen</span>}</div></div>
                       <button className="round-arrow" disabled={!available} aria-label={available ? 'Artikel öffnen' : 'Demnächst verfügbar'} onClick={() => openArticle(active, index)}><ArrowRight /></button>
                     </article>
                   );
@@ -437,13 +445,13 @@ export default function App() {
             <>
               <button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu {active.title}</button>
               <section className="article-heading">
-                <div><span className="eyebrow">LESEVERSTEHEN / DIGITALISIERUNG / C1</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
+                <div><span className="eyebrow">LESEVERSTEHEN / {active.title.toUpperCase()} / {currentArticle.level === 'C2' ? 'C2-WORTSCHATZ' : 'C1'}</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
                 <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
               </section>
-              <div className="article-meta-line"><span><GraduationCap /> C1-Niveau</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von 03</span></div>
+              <div className="article-meta-line"><span><GraduationCap /> {currentArticle.level === 'C2' ? 'C2-Wortschatz' : 'C1-Niveau'}</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von {active.articles.length}</span></div>
               <div className="reading-layout">
                 <article className="reading-card">
-                  <div className="reading-card-top"><span>DER LESETEXT</span><span>0{articleIndex + 1} / 03</span></div>
+                  <div className="reading-card-top"><span>DER LESETEXT</span><span>0{articleIndex + 1} / {String(active.articles.length).padStart(2, '0')}</span></div>
                   {currentArticle.sections.map((section, index) => (
                     <section className="reading-section" key={section.heading}>
                       <h2>{section.heading}</h2>
