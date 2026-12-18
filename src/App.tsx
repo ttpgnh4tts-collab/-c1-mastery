@@ -110,7 +110,9 @@ function topicIcon(topic: Topic) {
     gesund: <Target />, sport: <ArrowUpRight />, psyche: <Brain />, familie: <Bookmark />,
     gesellschaft: <Library />, migration: <ArrowRight />, politik: <Target />,
     wirtschaft: <BriefcaseBusiness />, medien: <BookOpen />, forschung: <Sparkles />,
-    kultur: <Bookmark />, mobil: <ArrowUpRight />, wohnen: <Library />
+    kultur: <Bookmark />, mobil: <ArrowUpRight />, wohnen: <Library />,
+    werbung: <Sparkles />, senioren: <Target />, sprache: <BookOpen />,
+    reisen: <ArrowUpRight />, tiere: <Bookmark />
   };
   return icons[topic.id] || <BookOpen />;
 }
@@ -148,7 +150,8 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(loadTheme);
 
   const done = progress.completedArticles;
-  const completion = Math.round(done.length / 60 * 100);
+  const plannedArticles = topics.reduce((total, topic) => total + topic.articles.length, 0);
+  const completion = Math.round(Math.min(done.length, plannedArticles) / plannedArticles * 100);
   const filteredTopics = useMemo(
     () => topics.filter(topic => (topic.title + topic.ar + topic.desc).toLowerCase().includes(query.toLowerCase())),
     [query]
@@ -315,7 +318,7 @@ export default function App() {
           <div className="progress-orbit" style={{ background: `conic-gradient(var(--accent) ${completion * 3.6}deg, var(--line) 0deg)` }}><span>{completion}%</span></div>
           <div><strong>Dein Lernziel</strong><p>Schritt für Schritt zu sicherem C1-Deutsch.</p></div>
           <div className="progress-track"><i style={{ width: completion + '%' }} /></div>
-          <small>{done.length} von 60 Artikeln abgeschlossen</small>
+          <small>{done.length} von {plannedArticles} Artikeln abgeschlossen</small>
         </div>
 
         <div className="sidebar-footer">
@@ -366,14 +369,14 @@ export default function App() {
               </section>
 
               <section className="stats-grid" aria-label="Lernstatistik">
-                <StatCard icon={<Library />} value="20" label="Themenbereiche" detail="60 Artikel geplant" />
-                <StatCard icon={<BookOpen />} value={done.length + ' / 60'} label="Artikel abgeschlossen" detail="Dein Lesefortschritt" />
+                <StatCard icon={<Library />} value={topics.length} label="Themenbereiche" detail={plannedArticles + ' Artikel geplant'} />
+                <StatCard icon={<BookOpen />} value={done.length + ' / ' + plannedArticles} label="Artikel abgeschlossen" detail="Dein Lesefortschritt" />
                 <StatCard icon={<Bookmark />} value={words.length} label="Gespeicherte Wörter" detail="Dein persönliches Lexikon" />
                 <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
               </section>
 
               <section className="section-heading">
-                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>20 Themen · 3 Perspektiven · ein klares Lernziel</p></div>
+                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>{topics.length} Themen · drei Perspektiven je Thema · ein klares Lernziel</p></div>
                 <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen <ArrowRight /></button>
               </section>
               <section className="topic-grid">
@@ -386,7 +389,8 @@ export default function App() {
 
           {view === 'library' && (
             <>
-              <section className="page-intro"><span className="eyebrow">WISSEN SYSTEMATISCH AUFBAUEN</span><h1>Themenbibliothek</h1><p>Entdecke 20 Themen aus Gesellschaft, Wissenschaft, Alltag und Arbeitswelt – jeweils aus drei Perspektiven.</p></section>
+              <section className="page-intro"><span className="eyebrow">WISSEN SYSTEMATISCH AUFBAUEN</span><h1>Themenbibliothek</h1><p>Entdecke {topics.length} Themenfelder, geordnet nach ihrer beobachteten Relevanz in geteilten telc-C1-Allgemein-Erfahrungen.</p></section>
+              <div className="priority-disclaimer"><strong>So ist die Priorität gemeint:</strong> Die Einstufung beruht auf öffentlich geteilten Prüfungserfahrungen und wiederkehrenden Themenfeldern. Sie ist keine offizielle telc-Statistik und keine Garantie für kommende Prüfungen.</div>
               <div className="library-toolbar">
                 <label className="search-field"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Thema oder Stichwort suchen …" /><kbd>{filteredTopics.length} / 20</kbd></label>
                 <span className="toolbar-note">ALLE TEXTE AUF C1-NIVEAU</span>
@@ -405,8 +409,9 @@ export default function App() {
                 <div className="topic-hero-icon">{topicIcon(active)}</div>
                 <span className="eyebrow">THEMENBEREICH / C1</span>
                 <h1>{active.title}</h1><p>{active.desc}</p>
-                <div className="topic-meta"><span><BookOpen /> 3 Artikel</span><span><GraduationCap /> Niveau C1</span><span><Clock3 /> ca. 30–50 Min.</span></div>
-                <div className="topic-progress-line"><span style={{ width: Math.min(100, done.filter(id => id.startsWith(active.id)).length / 3 * 100) + '%' }} /></div>
+                <div className={'topic-priority-panel ' + (active.priority === 'Sehr hoch' ? 'priority-very-high' : active.priority === 'Hoch' ? 'priority-high' : 'priority-medium')}><strong>{active.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : active.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität'}</strong><span>{active.priorityNote}</span></div>
+                <div className="topic-meta"><span><BookOpen /> {active.articles.length} Artikel</span><span><GraduationCap /> Niveau C1</span><span><Clock3 /> ca. 30–50 Min.</span></div>
+                <div className="topic-progress-line"><span style={{ width: Math.min(100, done.filter(id => id.startsWith(active.id)).length / active.articles.length * 100) + '%' }} /></div>
               </section>
 
               <section className="section-heading article-list-heading"><div><span className="eyebrow">DREI PERSPEKTIVEN</span><h2>Artikel in diesem Thema</h2></div></section>
@@ -492,12 +497,19 @@ function StatCard({ icon, value, label, detail }: { icon: ReactNode; value: stri
 }
 
 function TopicCard({ topic, done, onClick }: { topic: Topic; done: number; onClick: () => void }) {
-  const percentage = Math.min(100, done / 3 * 100);
+  const articleTotal = topic.articles.length;
+  const percentage = Math.min(100, done / articleTotal * 100);
+  const priorityClass = topic.priority === 'Sehr hoch' ? 'priority-very-high' : topic.priority === 'Hoch' ? 'priority-high' : 'priority-medium';
+  const priorityLabel = topic.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : topic.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität';
   return (
     <button className="topic-card" onClick={onClick}>
-      <div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/3 <span>Artikel</span></span></div>
-      <h3>{topic.title}</h3><div className="topic-arabic">{topic.ar}</div><p>{topic.desc}</p>
-      <div className="topic-card-bottom"><span>{done === 3 ? 'Abgeschlossen' : done ? 'In Bearbeitung' : '3 Artikel · C1'}</span><span className="topic-card-arrow"><ArrowUpRight /></span></div>
+      <div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div>
+      <h3>{topic.title}</h3>
+      <div className="topic-arabic">{topic.ar}</div>
+      <div className={'topic-priority-badge ' + priorityClass}>{priorityLabel}</div>
+      <p>{topic.desc}</p>
+      <small className="topic-priority-note">{topic.priorityNote}</small>
+      <div className="topic-card-bottom"><span>{done === articleTotal ? 'Abgeschlossen' : done ? 'In Bearbeitung' : articleTotal + ' Artikel · C1'}</span><span className="topic-card-arrow"><ArrowUpRight /></span></div>
       <div className="topic-progress"><i style={{ width: percentage + '%' }} /></div>
     </button>
   );
