@@ -12,6 +12,38 @@ import { InteractiveSentence } from './components/InteractiveSentence';
 
 type View = 'home' | 'library' | 'topic' | 'article' | 'words';
 type Theme = 'light' | 'dark';
+type AppRoute =
+  | { view: 'home' | 'library' | 'words' }
+  | { view: 'topic'; topicId: string }
+  | { view: 'article'; topicId: string; articleIndex: number };
+
+function routeFromUrl(fallback: AppRoute): AppRoute {
+  const params = new URLSearchParams(window.location.search);
+  const view = params.get('view');
+  if (view === 'home' || view === 'library' || view === 'words') return { view };
+  if (view === 'topic') {
+    const topicId = params.get('topic') || '';
+    if (topics.some(topic => topic.id === topicId)) return { view: 'topic', topicId };
+  }
+  if (view === 'article') {
+    const topicId = params.get('topic') || 'digital';
+    const articleIndex = Number(params.get('article'));
+    if (topicId === 'digital' && Number.isInteger(articleIndex) && articleIndex >= 0 && articleIndex <= 2) {
+      return { view: 'article', topicId, articleIndex };
+    }
+  }
+  return fallback;
+}
+
+function routeUrl(route: AppRoute): string {
+  const url = new URL(window.location.href);
+  ['view', 'topic', 'article'].forEach(key => url.searchParams.delete(key));
+  url.searchParams.set('view', route.view);
+  if (route.view === 'topic' || route.view === 'article') url.searchParams.set('topic', route.topicId);
+  if (route.view === 'article') url.searchParams.set('article', String(route.articleIndex));
+  url.hash = '';
+  return url.pathname + url.search;
+}
 type QuizResult = { answers: Record<number, number>; score: number; total: number; completedAt: string };
 type ProgressData = {
   completedArticles: string[];
@@ -85,10 +117,20 @@ function topicIcon(topic: Topic) {
 
 export default function App() {
   const initialProgress = loadProgress();
+  const savedRoute: AppRoute = initialProgress.lastOpenedArticle
+    ? { view: 'article', topicId: initialProgress.lastOpenedArticle.topicId, articleIndex: initialProgress.lastOpenedArticle.articleIndex }
+    : { view: 'home' };
+  const initialRoute = routeFromUrl(savedRoute);
+  const initialArticleId = initialRoute.view === 'article' ? `${initialRoute.topicId}-${initialRoute.articleIndex}` : null;
   const [progress, setProgress] = useState<ProgressData>(initialProgress);
-  const [view, setView] = useState<View>(initialProgress.lastOpenedArticle ? 'article' : 'home');
-  const [active, setActive] = useState<Topic>(topics.find(topic => topic.id === initialProgress.lastOpenedArticle?.topicId) || topics[0]);
-  const [articleIndex, setArticleIndex] = useState(initialProgress.lastOpenedArticle?.articleIndex ?? 0);
+  const [view, setView] = useState<View>(initialRoute.view);
+  const [active, setActive] = useState<Topic>(
+    topics.find(topic => topic.id === ('topicId' in initialRoute ? initialRoute.topicId : '')) ||
+    topics.find(topic => topic.id === initialProgress.lastOpenedArticle?.topicId) || topics[0]
+  );
+  const [articleIndex, setArticleIndex] = useState(initialRoute.view === 'article'
+    ? initialRoute.articleIndex
+    : initialProgress.lastOpenedArticle?.articleIndex ?? 0);
   const [query, setQuery] = useState('');
   const [words, setWords] = useState<string[]>(() => {
     try {
@@ -98,12 +140,10 @@ export default function App() {
   });
   const [mobileMenu, setMobileMenu] = useState(false);
   const [answers, setAnswers] = useState<Record<number, number>>(() =>
-    initialProgress.lastOpenedArticle
-      ? initialProgress.quizResults[initialProgress.lastOpenedArticle.articleId]?.answers || {}
-      : {}
+    initialArticleId ? initialProgress.quizResults[initialArticleId]?.answers || {} : {}
   );
   const [checked, setChecked] = useState(() =>
-    Boolean(initialProgress.lastOpenedArticle && initialProgress.quizResults[initialProgress.lastOpenedArticle.articleId])
+    Boolean(initialArticleId && initialProgress.quizResults[initialArticleId])
   );
   const [theme, setTheme] = useState<Theme>(loadTheme);
 
@@ -133,28 +173,103 @@ export default function App() {
     metaTheme?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f5f6fb');
   }, [theme]);
 
-  const openTopic = (topic: Topic) => {
-    setActive(topic);
-    setView('topic');
-    setMobileMenu(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const currentRoute = (): AppRoute => {
+    if (view === 'topic') return { view: 'topic', topicId: active.id };
+    if (view === 'article') return { view: 'article', topicId: active.id, articleIndex };
+    return { view };
   };
+
+  const applyRoute = (route: AppRoute, scrollToTop = true, restoreScrollY = 0, sourceProgress: ProgressData = progress) => {
+    setView(route.view);
+    setMobileMenu(false);
+    if (route.view === 'topic' || route.view === 'article') {
+      const topic = topics.find(item => item.id === route.topicId);
+      if (topic) setActive(topic);
+    }
+    if (route.view === 'article') {
+      const articleId = `${route.topicId}-${route.articleIndex}`;
+      const savedQuiz = sourceProgress.quizResults[articleId];
+      setArticleIndex(route.articleIndex);
+      setAnswers(savedQuiz?.answers || {});
+      setChecked(Boolean(savedQuiz));
+    }
+    window.requestAnimationFrame(() => {
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      else window.scrollTo({ top: restoreScrollY, behavior: 'auto' });
+    });
+  };
+
+  const navigateTo = (route: AppRoute, replace = false) => {
+    const current = currentRoute();
+    const currentUrl = routeUrl(current);
+    const nextUrl = routeUrl(route);
+    if (currentUrl === nextUrl) {
+      applyRoute(route);
+      return;
+    }
+    if (replace) {
+      const previousUrl = window.history.state?.previousUrl ?? null;
+      window.history.replaceState(
+        { c1Mastery: true, route, previousUrl, scrollY: 0 },
+        '',
+        nextUrl
+      );
+    } else {
+      window.history.replaceState(
+        { ...(window.history.state || {}), c1Mastery: true, route: current, scrollY: window.scrollY },
+        '',
+        currentUrl
+      );
+      window.history.pushState(
+        { c1Mastery: true, route, previousUrl: currentUrl, scrollY: 0 },
+        '',
+        nextUrl
+      );
+    }
+    applyRoute(route);
+  };
+
+  const goBack = (fallback: AppRoute) => {
+    if (window.history.state?.c1Mastery && window.history.state?.previousUrl) {
+      window.history.back();
+    } else {
+      navigateTo(fallback, true);
+    }
+  };
+
+  useEffect(() => {
+    const initialUrl = routeUrl(initialRoute);
+    window.history.replaceState(
+      { ...(window.history.state || {}), c1Mastery: true, route: initialRoute, previousUrl: null, scrollY: window.scrollY },
+      '',
+      initialUrl
+    );
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const latestProgress = loadProgress();
+      const fallback: AppRoute = latestProgress.lastOpenedArticle
+        ? { view: 'article', topicId: latestProgress.lastOpenedArticle.topicId, articleIndex: latestProgress.lastOpenedArticle.articleIndex }
+        : { view: 'home' };
+      const route = routeFromUrl(fallback);
+      const savedScrollY = typeof event.state?.scrollY === 'number' ? event.state.scrollY : 0;
+      applyRoute(route, false, savedScrollY, latestProgress);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [progress]);
+
+  const openTopic = (topic: Topic) => navigateTo({ view: 'topic', topicId: topic.id });
 
   const openArticle = (topic: Topic, index: number) => {
     if (topic.id !== 'digital' || index > 2) return;
     const articleId = `${topic.id}-${index}`;
-    const savedQuiz = progress.quizResults[articleId];
-    setActive(topic);
-    setArticleIndex(index);
-    setAnswers(savedQuiz?.answers || {});
-    setChecked(Boolean(savedQuiz));
     setProgress(previous => ({
       ...previous,
       lastOpenedArticle: { topicId: topic.id, articleIndex: index, articleId }
     }));
-    setView('article');
-    setMobileMenu(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateTo({ view: 'article', topicId: topic.id, articleIndex: index });
   };
 
   const resumeLearning = () => {
@@ -176,7 +291,7 @@ export default function App() {
   return (
     <div className="app-shell" data-theme={theme}>
       <aside className={mobileMenu ? 'sidebar sidebar-open' : 'sidebar'}>
-        <a className="brand" href="#" onClick={event => { event.preventDefault(); setView('home'); setMobileMenu(false); }}>
+        <a className="brand" href="#" onClick={event => { event.preventDefault(); navigateTo({ view: 'home' }); }}>
           <span className="brand-mark">C<span>1</span></span>
           <span className="brand-copy"><strong>C1 Mastery</strong><small>DEUTSCH · C1 LERNRAUM</small></span>
           <button className="mobile-close icon-button" aria-label="Menü schließen" onClick={event => { event.preventDefault(); setMobileMenu(false); }}><X /></button>
@@ -184,13 +299,13 @@ export default function App() {
 
         <div className="sidebar-label">LERNBEREICH</div>
         <nav className="main-nav" aria-label="Hauptnavigation">
-          <button className={view === 'home' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('home'); setMobileMenu(false); }}>
+          <button className={view === 'home' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'home' })}>
             <LayoutDashboard /><span>Dashboard</span>
           </button>
-          <button className={view === 'library' || view === 'topic' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('library'); setMobileMenu(false); }}>
+          <button className={view === 'library' || view === 'topic' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'library' })}>
             <Library /><span>Themenbibliothek</span><em>20</em>
           </button>
-          <button className={view === 'words' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('words'); setMobileMenu(false); }}>
+          <button className={view === 'words' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'words' })}>
             <Bookmark /><span>Mein Wortschatz</span><em>{words.length}</em>
           </button>
         </nav>
@@ -258,7 +373,7 @@ export default function App() {
 
               <section className="section-heading">
                 <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>20 Themen · 3 Perspektiven · ein klares Lernziel</p></div>
-                <button className="text-link" onClick={() => setView('library')}>Alle Themen <ArrowRight /></button>
+                <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen <ArrowRight /></button>
               </section>
               <section className="topic-grid">
                 {topics.slice(0, 6).map(topic => <TopicCard key={topic.id} topic={topic} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
@@ -284,7 +399,7 @@ export default function App() {
 
           {view === 'topic' && (
             <>
-              <button className="back-link" onClick={() => setView('library')}>← Zur Themenbibliothek</button>
+              <button className="back-link" onClick={() => goBack({ view: 'library' })}>← Zur Themenbibliothek</button>
               <section className="topic-hero">
                 <div className="topic-hero-icon">{topicIcon(active)}</div>
                 <span className="eyebrow">THEMENBEREICH / C1</span>
@@ -314,7 +429,7 @@ export default function App() {
 
           {view === 'article' && (
             <>
-              <button className="back-link" onClick={() => setView('topic')}>← Zurück zu {active.title}</button>
+              <button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu {active.title}</button>
               <section className="article-heading">
                 <div><span className="eyebrow">LESEVERSTEHEN / DIGITALISIERUNG / C1</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
                 <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
@@ -335,7 +450,7 @@ export default function App() {
                   ))}
                   <div className="reading-note"><Sparkles /><div><strong>Lese-Tipp</strong><p>Achte auf die Argumentationsstruktur: Problem → Folgen → mögliche Lösungen. Formuliere die Position des Autors in eigenen Worten.</p></div></div>
                 </article>
-                <aside className="reading-aside"><span className="eyebrow">IN DIESEM ARTIKEL</span><a href="#vocab">01 · Wortschatz</a><a href="#phrases">02 · Redemittel</a><a href="#structures">03 · Satzstrukturen</a><a href="#quiz">04 · Leseverständnis</a><a href="#discussion">05 · Diskussion</a><div className="aside-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{done.includes(currentArticle.id) ? '100%' : 'Im Lernprozess'}</strong></div></aside>
+                <aside className="reading-aside"><span className="eyebrow">IN DIESEM ARTIKEL</span><button type="button" className="reading-anchor" onClick={() => document.getElementById('vocab')?.scrollIntoView({ behavior: 'smooth' })}>01 · Wortschatz</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('phrases')?.scrollIntoView({ behavior: 'smooth' })}>02 · Redemittel</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('structures')?.scrollIntoView({ behavior: 'smooth' })}>03 · Satzstrukturen</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('quiz')?.scrollIntoView({ behavior: 'smooth' })}>04 · Leseverständnis</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('discussion')?.scrollIntoView({ behavior: 'smooth' })}>05 · Diskussion</button><div className="aside-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{done.includes(currentArticle.id) ? '100%' : 'Im Lernprozess'}</strong></div></aside>
               </div>
 
               <section id="vocab" className="learning-section"><span className="eyebrow">01 / WORTSCHATZ</span><h2>C1-Wortschatz</h2><p className="section-description">Lerne neue Wörter im Kontext – mit Bedeutung und Beispielen.</p>
@@ -351,7 +466,7 @@ export default function App() {
                 {checked && <p className="quiz-score">Dein Ergebnis: {currentArticle.questions.filter((question, index) => answers[index] === question.answer).length} von {currentArticle.questions.length} richtig.</p>}
               </section>
 
-              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); setView('topic'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Artikel abschließen <Check /></button></section>
+              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); navigateTo({ view: 'topic', topicId: active.id }); }}>Artikel abschließen <Check /></button></section>
             </>
           )}
 
