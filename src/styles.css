@@ -1205,3 +1205,147 @@ button:focus-visible, a:focus-visible {
   .progress-dashboard { border-radius: 17px; }
   .theme-toggle { flex: 0 0 auto; }
 }
+
+
+/* Mobile reading experience — focused, touch-friendly and consistent in both themes. */
+.reading-card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.reading-card-top {
+  color: var(--muted-strong);
+  letter-spacing: .13em;
+}
+.reading-section h2 {
+  color: var(--text);
+  font-family: Fraunces, Georgia, serif;
+  letter-spacing: -.025em;
+}
+.interactive-text {
+  color: var(--text-soft);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.reading-note {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.reading-aside {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.reading-anchor {
+  flex: 0 0 auto;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--text-soft);
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.reading-anchor:hover,
+.reading-anchor:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
+  color: var(--accent-strong);
+}
+.learning-section {
+  scroll-margin-top: 116px;
+}
+.learning-section > h2 {
+  font-family: Fraunces, Georgia, serif;
+  letter-spacing: -.025em;
+}
+.vocabulary-row {
+  background: var(--surface);
+}
+.vocab-definition p,
+.vocab-definition small { overflow-wrap: anywhere; }
+.discussion-panel textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  padding: 14px 15px;
+  line-height: 1.8;
+}
+.discussion-panel textarea::placeholder { color: var(--muted); }
+
+@media (max-width: 850px) {
+  .reading-aside {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reading-aside > button { scroll-snap-align: start; }
+  .aside-mini-progress { flex: 0 0 auto; min-width: 125px; }
+}
+@media (max-width: 620px) {
+  .article-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+  }
+  .article-heading h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: clamp(27px, 8vw, 35px);
+    line-height: 1.13;
+    overflow-wrap: anywhere;
+  }
+  .article-reading-chip {
+    padding: 9px;
+    border-radius: 12px;
+  }
+  .article-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+  .reading-layout { gap: 13px; }
+  .reading-aside {
+    top: 60px;
+    margin: 0;
+    padding: 7px;
+    border-radius: 13px;
+  }
+  .reading-aside > button {
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+  .reading-card {
+    padding: 21px 17px;
+    border-radius: 16px;
+  }
+  .reading-section { margin-bottom: 30px; }
+  .reading-section h2 { font-size: 21px; line-height: 1.3; }
+  .interactive-text { font-size: 15px; line-height: 2; }
+  .sentence-stack { gap: 13px; }
+  .learning-section { scroll-margin-top: 116px; }
+  .vocabulary-row {
+    grid-template-columns: 25px minmax(0, 1fr) 34px;
+    gap: 9px;
+    padding: 13px 10px;
+  }
+  .vocab-definition {
+    grid-column: 2 / 3;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .vocabulary-row .bookmark-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .discussion-panel textarea { min-height: 135px; }
+}
+@media (max-width: 380px) {
+  .article-heading { grid-template-columns: minmax(0, 1fr); }
+  .article-reading-chip { justify-self: start; }
+  .reading-card { padding: 18px 14px; }
+  .interactive-text { font-size: 14px; }
+}
