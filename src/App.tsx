@@ -10,18 +10,19 @@ import { digitalArticle2 } from './articles/digitalisierung-02';
 import { digitalArticle3 } from './articles/digitalisierung-03';
 import { generatedArticles } from './articles/generated';
 import { InteractiveSentence } from './components/InteractiveSentence';
+import { languageItems } from './data/languageItems';
 
-type View = 'home' | 'library' | 'topic' | 'article' | 'words';
+type View = 'home' | 'library' | 'topic' | 'article' | 'words' | 'language';
 type Theme = 'light' | 'dark';
 type AppRoute =
-  | { view: 'home' | 'library' | 'words' }
+  | { view: 'home' | 'library' | 'words' | 'language' }
   | { view: 'topic'; topicId: string }
   | { view: 'article'; topicId: string; articleIndex: number };
 
 function routeFromUrl(fallback: AppRoute): AppRoute {
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
-  if (view === 'home' || view === 'library' || view === 'words') return { view };
+  if (view === 'home' || view === 'library' || view === 'words' || view === 'language') return { view };
   if (view === 'topic') {
     const topicId = params.get('topic') || '';
     if (topics.some(topic => topic.id === topicId)) return { view: 'topic', topicId };
@@ -163,6 +164,9 @@ export default function App() {
     : initialProgress.lastOpenedArticle?.articleIndex ?? 0);
   const [query, setQuery] = useState('');
   const [wordQuery, setWordQuery] = useState('');
+  const [languageQuery, setLanguageQuery] = useState('');
+  const [languageCategory, setLanguageCategory] = useState('Alle');
+
   const [wordReviews, setWordReviews] = useState<Record<string, WordReview>>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('c1-mastery-word-reviews-v1') || '{}');
@@ -361,6 +365,7 @@ export default function App() {
   const pageTitle = view === 'home' ? 'Übersicht'
     : view === 'library' ? 'Themenbibliothek'
     : view === 'words' ? 'Mein Wortschatz'
+    : view === 'language' ? 'Redemittel & Grammatik'
     : view === 'article' ? 'Leseeinheit'
     : active.title;
 
@@ -383,6 +388,9 @@ export default function App() {
           </button>
           <button className={view === 'words' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'words' })}>
             <Bookmark /><span>Mein Wortschatz</span><em>{words.length}</em>
+          </button>
+          <button className={view === 'language' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'language' })}>
+            <Brain /><span>Redemittel & Grammatik</span><em>{languageItems.length}</em>
           </button>
         </nav>
 
@@ -575,6 +583,33 @@ export default function App() {
               </section>
 
               <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea value={progress.discussionAnswers[currentArticle.id] || ''} onChange={event => setProgress(previous => ({ ...previous, discussionAnswers: { ...previous.discussionAnswers, [currentArticle.id]: event.target.value } }))} placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); const nextIndex = articleIndex + 1; const hasNext = active.id === 'digital' ? nextIndex < 3 : Boolean(generatedArticles[active.id]?.[nextIndex]); if (hasNext) openArticle(active, nextIndex); else navigateTo({ view: 'topic', topicId: active.id }); }}>{done.includes(currentArticle.id) ? 'Weiterlernen' : 'Artikel abschließen'} <Check /></button></section>
+            </>
+          )}
+
+
+          {view === 'language' && (
+            <>
+              <section className="page-intro language-intro"><span className="eyebrow">SPRACHLICHE PRÄZISION AUF C1</span><h1>Redemittel & Grammatik</h1><p>Formuliere differenzierter, verknüpfe Argumente präzise und erkenne anspruchsvolle Satzmuster.</p></section>
+              <section className="language-overview">
+                <div><strong>{languageItems.length}</strong><span>Lernbausteine</span></div>
+                <div><strong>{languageItems.filter(item => item.category === 'Grammatik').length}</strong><span>Grammatikmuster</span></div>
+                <div><strong>{new Set(languageItems.map(item => item.category)).size}</strong><span>Lernbereiche</span></div>
+              </section>
+              <label className="search-field language-search"><Search /><input value={languageQuery} onChange={event => setLanguageQuery(event.target.value)} placeholder="Redemittel, Bedeutung oder Anwendung suchen …" /><kbd>{languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).length}</kbd></label>
+              <div className="language-filters" aria-label="Lernbereiche filtern">
+                {['Alle','Argumentation','Abwägung','Ursache & Folge','Schlussfolgerung','Grammatik'].map(category => <button key={category} className={languageCategory === category ? 'active' : ''} onClick={() => setLanguageCategory(category)}>{category}</button>)}
+              </div>
+              <section className="language-card-grid">
+                {languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).map((item,index) => <article className="language-card" key={item.phrase}>
+                  <div className="language-card-top"><span>{item.category}</span><small>{String(index+1).padStart(2,'0')}</small></div>
+                  <h2>{item.phrase}</h2>
+                  <p className="language-meaning" dir="rtl">{item.meaning}</p>
+                  <div className="language-function"><strong>Wann verwendet man das?</strong><p>{item.function}</p></div>
+                  <div className="language-example"><strong>Beispiel auf C1-Niveau</strong><p>{item.example}</p><small dir="rtl">{item.translation}</small></div>
+                  {item.pattern && <div className="language-pattern"><strong>Satzbau</strong><code>{item.pattern}</code></div>}
+                </article>)}
+              </section>
+              {languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).length === 0 && <div className="empty-state"><Search /><strong>Keine passenden Lernbausteine</strong><p>Ändere den Suchbegriff oder wähle einen anderen Bereich.</p></div>}
             </>
           )}
 
