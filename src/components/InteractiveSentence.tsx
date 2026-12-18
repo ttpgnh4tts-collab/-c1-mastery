@@ -552,7 +552,19 @@ const articleEntries:Record<string,Entry>={
 'Würde':{lemma:'die Würde',type:'Substantiv, feminin',meaning:'الكرامة',gender:'die'},
 'arbeitenden':{lemma:'arbeitend',type:'Partizip I, flektiert',meaning:'العاملون؛ الذين يعملون'},
 'Anforderungsprofil':{lemma:'das Anforderungsprofil',type:'Substantiv, neutrum',meaning:'متطلبات الوظيفة؛ ملف الكفاءات المطلوبة',gender:'das'},
-'standardisiert':{lemma:'standardisieren',type:'Partizip II/Adjektiv',meaning:'موحّد؛ قياسي',infinitive:'standardisieren',praeteritum:'standardisierte',perfekt:'hat standardisiert',partizip:'standardisiert'}
+'standardisiert':{lemma:'standardisieren',type:'Partizip II/Adjektiv',meaning:'موحّد؛ قياسي',infinitive:'standardisieren',praeteritum:'standardisierte',perfekt:'hat standardisiert',partizip:'standardisiert'},
+'Voreinstellungen':{lemma:'die Voreinstellung',type:'Substantiv, feminin (Plural)',meaning:'الإعدادات الافتراضية',gender:'die',plural:'die Voreinstellungen'},
+'Anlaufstelle':{lemma:'die Anlaufstelle',type:'Substantiv, feminin',meaning:'جهة اتصال أو مركز يمكن اللجوء إليه',gender:'die',plural:'die Anlaufstellen'},
+'Schnittstellen':{lemma:'die Schnittstelle',type:'Substantiv, feminin (Plural)',meaning:'واجهات ربط بين الأنظمة',gender:'die',plural:'die Schnittstellen'},
+'Meinungsbildung':{lemma:'die Meinungsbildung',type:'Substantiv, feminin',meaning:'تشكيل الرأي العام أو تكوين الرأي',gender:'die'},
+'Tatsachengrundlage':{lemma:'die Tatsachengrundlage',type:'Substantiv, feminin',meaning:'القاعدة المشتركة القائمة على الحقائق',gender:'die'},
+'Verhältnismäßigkeit':{lemma:'die Verhältnismäßigkeit',type:'Substantiv, feminin',meaning:'التناسب وعدم الإفراط',gender:'die'},
+'Beschwerdewege':{lemma:'der Beschwerdeweg',type:'Substantiv, maskulin (Plural)',meaning:'قنوات تقديم الشكاوى والتظلّم',gender:'der',plural:'die Beschwerdewege'},
+'Interessenvertretungen':{lemma:'die Interessenvertretung',type:'Substantiv, feminin (Plural)',meaning:'الجهات الممثلة لمصالح العاملين',gender:'die',plural:'die Interessenvertretungen'},
+'Kennzahlen':{lemma:'die Kennzahl',type:'Substantiv, feminin (Plural)',meaning:'المؤشرات الرقمية أو مقاييس الأداء',gender:'die',plural:'die Kennzahlen'},
+'Arbeitsverdichtung':{lemma:'die Arbeitsverdichtung',type:'Substantiv, feminin',meaning:'تكثيف العمل وزيادة عبئه ضمن الوقت نفسه',gender:'die'},
+'Produktivitätsgewinne':{lemma:'der Produktivitätsgewinn',type:'Substantiv, maskulin (Plural)',meaning:'مكاسب أو زيادات في الإنتاجية',gender:'der',plural:'die Produktivitätsgewinne'},
+'Mitbestimmung':{lemma:'die Mitbestimmung',type:'Substantiv, feminin',meaning:'المشاركة في اتخاذ القرار',gender:'die'}
 };
 
 
