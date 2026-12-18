@@ -1,4 +1,388 @@
-import{useEffect,useMemo,useState}from'react';import{ArrowRight,BookOpen,Bookmark,Check,Clock3,GraduationCap,LayoutDashboard,Library,Menu,Search,Sparkles,Target,X}from'lucide-react';import{topics,type Topic}from'./topics';import{digitalArticle}from'./articles/digitalisierung-01';import{digitalArticle2}from'./articles/digitalisierung-02';import{digitalArticle3}from'./articles/digitalisierung-03';import{InteractiveSentence}from'./components/InteractiveSentence';
-type View='home'|'library'|'topic'|'article'|'words';type QuizResult={answers:Record<number,number>;score:number;total:number;completedAt:string};type ProgressData={completedArticles:string[];quizResults:Record<string,QuizResult>;lastOpenedArticle:{topicId:string;articleIndex:number;articleId:string}|null};const PROGRESS_KEY='c1-mastery-progress-v1';const emptyProgress=():ProgressData=>({completedArticles:[],quizResults:{},lastOpenedArticle:null});function loadProgress():ProgressData{try{const raw=localStorage.getItem(PROGRESS_KEY);if(!raw)return emptyProgress();const value=JSON.parse(raw);if(!value||typeof value!=='object')return emptyProgress();const completedArticles:string[]=Array.isArray(value.completedArticles)?(value.completedArticles as unknown[]).filter((x:unknown):x is string=>typeof x==='string'):[];const quizResults:Record<string,QuizResult>={};if(value.quizResults&&typeof value.quizResults==='object'&&!Array.isArray(value.quizResults)){for(const [id,result] of Object.entries(value.quizResults)){if(!result||typeof result!=='object')continue;const r=result as any;if(!r.answers||typeof r.answers!=='object'||!Number.isFinite(r.score)||!Number.isFinite(r.total))continue;const savedAnswers:Record<number,number>={};for(const [k,v] of Object.entries(r.answers)){const qi=Number(k);if(Number.isInteger(qi)&&Number.isInteger(v))savedAnswers[qi]=v as number;}quizResults[id]={answers:savedAnswers,score:r.score,total:r.total,completedAt:typeof r.completedAt==='string'?r.completedAt:''};}}let lastOpenedArticle:ProgressData['lastOpenedArticle']=null;const last=value.lastOpenedArticle;if(last&&last.topicId==='digital'&&Number.isInteger(last.articleIndex)&&last.articleIndex>=0&&last.articleIndex<=2&&last.articleId===['digital-0','digital-1','digital-2'][last.articleIndex])lastOpenedArticle={topicId:last.topicId,articleIndex:last.articleIndex,articleId:last.articleId};return{completedArticles:[...new Set(completedArticles)],quizResults,lastOpenedArticle};}catch{return emptyProgress();}}export default function App(){const initialProgress=loadProgress();const[progress,P]=useState<ProgressData>(initialProgress),[view,V]=useState<View>(initialProgress.lastOpenedArticle?.topicId==='digital'?'article':'home'),[active,A]=useState<Topic>(topics.find(t=>t.id===initialProgress.lastOpenedArticle?.topicId)||topics[0]),[articleIndex,AI]=useState(initialProgress.lastOpenedArticle?.articleIndex??0),[q,Q]=useState(''),[words,W]=useState<string[]>(()=>{try{const value=JSON.parse(localStorage.getItem('c1-mastery-words')||'[]');return Array.isArray(value)?value.filter((x:unknown):x is string=>typeof x==='string'):[]}catch{return []}}),[mobile,M]=useState(false),[answers,SA]=useState<Record<number,number>>(()=>initialProgress.lastOpenedArticle?initialProgress.quizResults[initialProgress.lastOpenedArticle.articleId]?.answers||{}:{}),[checked,SC]=useState(()=>Boolean(initialProgress.lastOpenedArticle&&initialProgress.quizResults[initialProgress.lastOpenedArticle.articleId]));const done=progress.completedArticles;const list=useMemo(()=>topics.filter(t=>(t.title+t.ar).toLowerCase().includes(q.toLowerCase())),[q]);const open=(t:Topic)=>{A(t);V('topic');M(false)};const pct=Math.round(done.length/60*100),currentArticle=active.id==='digital'?(articleIndex===1?digitalArticle2:articleIndex===2?digitalArticle3:digitalArticle):digitalArticle;useEffect(()=>{try{localStorage.setItem('c1-mastery-words',JSON.stringify(words))}catch{}},[words]);useEffect(()=>{try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}catch{}},[progress]);return <div className="shell"><aside className={mobile?'sidebar show':'sidebar'}><div className="brand"><div className="brand-icon">C1</div><div><b>C1 Mastery</b><small>DEIN LERNRAUM</small></div><button className="close" onClick={()=>M(false)}><X/></button></div><label>LERNBEREICH</label><button className={view==='home'?'nav active':'nav'} onClick={()=>V('home')}><LayoutDashboard/>Dashboard</button><button className={view==='library'||view==='topic'?'nav active':'nav'} onClick={()=>V('library')}><Library/>Themenbibliothek <span>20</span></button><button className={view==='words'?'nav active':'nav'} onClick={()=>V('words')}><Bookmark/>Mein Wortschatz <span>{words.length}</span></button><div className="side-bottom"><div className="goal"><Target/><b>Dein Ziel: Goethe C1</b><p>Jeder gelesene Text bringt dich deinem Ziel näher.</p><div className="bar"><i style={{width:pct+'%'}}/></div><small>{pct}% abgeschlossen</small></div><div className="profile"><div>E</div><span><b>Mein Lernprofil</b><small>B2 → C1 Journey</small></span></div></div></aside>{mobile&&<div className="scrim" onClick={()=>M(false)}/>}<main><header><button className="hamb" onClick={()=>M(true)}><Menu/></button><div>Lernplattform <i>/</i> <b>{view==='home'?'Dashboard':view==='library'?'Themenbibliothek':view==='words'?'Mein Wortschatz':view==='article'?'Artikel lesen':active.title}</b></div><span className="pill"><Sparkles/> C1 TRACK</span></header><section className="content">{view==='home'&&<><div className="hero"><div><small className="eyebrow">DEIN PERSÖNLICHER LERNFORTSCHRITT</small><h1>Auf dem Weg zu<br/><em>Exzellenz.</em></h1><p>Lies anspruchsvolle Texte, erweitere deinen Wortschatz und entwickle ein sicheres Sprachgefühl auf C1-Niveau.</p><button className="primary" onClick={()=>{const last=progress.lastOpenedArticle;if(last&&last.topicId==='digital'){const topic=topics.find(t=>t.id===last.topicId);if(topic){A(topic);AI(last.articleIndex);const savedQuiz=progress.quizResults[last.articleId];SA(savedQuiz?.answers||{});SC(Boolean(savedQuiz));V('article');M(false);return}}open(topics[0])}}>Weiterlernen <ArrowRight/></button></div><div className="hero-art"><BookOpen/><span>DE</span></div></div><div className="stats"><Stat icon={<Library/>}n="20"label="Themenbereiche"sub="60 Artikel geplant"/><Stat icon={<BookOpen/>}n={done.length+'/60'}label="Artikel abgeschlossen"sub="Bleib konsequent"/><Stat icon={<Bookmark/>}n={words.length}label="Gespeicherte Wörter"sub="Dein persönliches Lexikon"/><Stat icon={<GraduationCap/>}n={pct+'%'}label="Gesamtfortschritt"sub="Schritt für Schritt"/></div><div className="section-title"><div><small className="eyebrow">DEIN LERNPFAD</small><h2>Entdecke deine Themen</h2><p>20 Themen · 3 Perspektiven pro Thema · 1 Ziel</p></div><button onClick={()=>V('library')}>Alle Themen <ArrowRight/></button></div><div className="grid">{topics.slice(0,6).map((t,i)=><Card key={t.id}t={t}i={i}done={done.filter(x=>x.startsWith(t.id)).length}onClick={()=>open(t)}/>)}</div><div className="banner"><Sparkles/><div><b>Mehr als nur Vokabeln lernen.</b><p>Verstehe komplexe Satzstrukturen und erkenne Argumentationsmuster wie in echten C1-Prüfungstexten.</p></div></div></>}{view==='library'&&<><small className="eyebrow">DEIN WISSEN, SYSTEMATISCH AUFGEBAUT</small><h1>Themenbibliothek</h1><p className="muted">Jedes Thema aus drei unterschiedlichen Perspektiven – mit anspruchsvollen Texten auf C1-Niveau.</p><div className="search"><Search/><input placeholder="Thema suchen …" value={q}onChange={e=>Q(e.target.value)}/><small>{list.length} Themen</small></div><div className="grid">{list.map((t,i)=><Card key={t.id}t={t}i={i}done={done.filter(x=>x.startsWith(t.id)).length}onClick={()=>open(t)}/>)}</div></>}{view==='topic'&&<><button className="back" onClick={()=>V('library')}>← Zur Themenbibliothek</button><small className="eyebrow">THEMENBEREICH / {active.title.toUpperCase()}</small><h1>{active.title}</h1><p className="muted">{active.desc}</p><div className="meta"><span><BookOpen/> 3 Artikel</span><span><GraduationCap/> Niveau C1</span><span><Clock3/> ca. 30 Min.</span></div><div className="articles">{active.articles.map((a,i)=>{const id=active.id+'-'+i,checked=done.includes(id);return <article key={id}><strong>0{i+1}</strong><div><small>ARTIKEL {i+1} · C1</small><h3>{a}</h3><p>{['Eine gesellschaftliche und persönliche Perspektive','Chancen, Risiken und kritische Einordnung','Zukunftsszenarien und strukturelle Veränderungen'][i]}</p><small>{active.id==='digital'?'': 'Demnächst verfügbar'}{active.id==='digital'&&<><Clock3/> {[9,11,10][i]} Min. Lesezeit</>}</small></div><button className="circle" disabled={active.id!=='digital'} aria-label={active.id==='digital'?'Artikel öffnen':'Demnächst verfügbar'} onClick={()=>{if(active.id==='digital'&&i<3){AI(i);const articleId=['digital-0','digital-1','digital-2'][i];const savedQuiz=progress.quizResults[articleId];SA(savedQuiz?.answers||{});SC(Boolean(savedQuiz));P(old=>({...old,lastOpenedArticle:{topicId:active.id,articleIndex:i,articleId}}));V('article')}}}><ArrowRight/></button></article>})}</div><div className="callout"><Sparkles/><div><b>Unser Lernprinzip</b><p>Die drei Texte eines Themas beleuchten unterschiedliche Aspekte. So lernst du, komplexe Inhalte aus mehreren Perspektiven zu verstehen und darüber zu argumentieren.</p></div></div></>}{view==='article'&&<><button className="back" onClick={()=>V('topic')}>← Zurück zum Thema</button><small className="eyebrow">LESEVERSTEHEN / DIGITALISIERUNG / C1</small><h1 className="lesson-title">{currentArticle.title}</h1><p className="muted">{currentArticle.lead}</p><div className="meta"><span><GraduationCap/> Niveau C1</span><span><Clock3/> {currentArticle.readingMinutes} Min.</span><span><BookOpen/> Leseartikel 0{articleIndex+1}</span></div><div className="lesson-layout"><div className="reading">{currentArticle.sections.map((sec,i)=><section className="reading-section"><h2>{sec.heading}</h2><div className="sentence-stack">{(sec.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[sec.text]).map((sentence,j)=><InteractiveSentence key={i+'-'+j} text={sentence.trim()} translation={sec.translations?.[j]} saved={words} onSave={w=>W(old=>old.includes(w)?old:[...old,w])}/>)}</div></section>)}<div className="callout"><Sparkles/><div><b>Lese-Tipp</b><p>Achte beim Lesen auf die Argumentationsstruktur: Problem → Folgen → mögliche Lösungen. Markiere gedanklich die Position des Autors.</p></div></div></div><aside className="lesson-side"><b>In diesem Artikel</b><a href="#vocab">C1-Wortschatz</a><a href="#phrases">Redemittel</a><a href="#structures">Satzstrukturen</a><a href="#quiz">Leseverständnis</a><a href="#discussion">Diskussion</a></aside></div><section id="vocab" className="lesson-block"><small className="eyebrow">01 / WORTSCHATZ</small><h2>C1-Wortschatz</h2><p className="muted">Lerne die Wörter im Kontext – nicht isoliert.</p><div className="vocab-list">{currentArticle.vocabulary.map(v=><div className="vocab-row"><div><b>{v.word}</b><small>{v.type}</small></div><div><span>{v.meaning}</span><p>{v.example}</p><small className="translation">{v.translation}</small></div><button title="Wort speichern" onClick={()=>W(old=>old.includes(v.word)?old.filter(x=>x!==v.word):[...old,v.word])}><Bookmark fill={words.includes(v.word)?'currentColor':'none'}/></button></div>)}</div></section><section id="phrases" className="lesson-block"><small className="eyebrow">02 / AUSDRUCK</small><h2>Redemittel & C1-Ausdrücke</h2><div className="phrase-grid">{currentArticle.phrases.map(p=><div className="phrase-card"><b>{p.phrase}</b><span>{p.meaning}</span><p>{p.use}</p></div>)}</div></section><section id="structures" className="lesson-block"><small className="eyebrow">03 / GRAMMATIK IM KONTEXT</small><h2>Komplexe Satzstrukturen</h2>{currentArticle.structures.map((st,i)=><div className="structure"><b>0{i+1}</b><div><strong>{st.sentence}</strong><p>{st.explain}</p></div></div>)}</section><section id="quiz" className="lesson-block"><small className="eyebrow">04 / LESEVERSTÄNDNIS</small><h2>Prüfe dein Verständnis</h2>{currentArticle.questions.map((question,i)=><div className="question"><b>{i+1}. {question.q}</b>{question.options.map((o,j)=><label className={checked?(j===question.answer?'correct':answers[i]===j?'wrong':''):(answers[i]===j?'selected':'')}><input type="radio" name={'q'+i} checked={answers[i]===j} disabled={checked} onChange={()=>SA(old=>({...old,[i]:j}))}/>{o}</label>)}{checked&&<p className="explanation">{answers[i]===question.answer?'Richtig!':'Noch nicht ganz.'} {question.why}</p>}</div>)}<button className="primary" onClick={()=>{const score=currentArticle.questions.filter((question,i)=>answers[i]===question.answer).length;SC(true);P(old=>({...old,quizResults:{...old.quizResults,[currentArticle.id]:{answers,score,total:currentArticle.questions.length,completedAt:new Date().toISOString()}}}))}} disabled={Object.keys(answers).length!==currentArticle.questions.length||checked}>Antworten überprüfen <Check/></button>{checked&&<p className="score">Dein Ergebnis: {currentArticle.questions.filter((q,i)=>answers[i]===q.answer).length} von {currentArticle.questions.length} richtig.</p>}</section><section id="discussion" className="lesson-block discussion"><small className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</small><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6}/><button className="primary" onClick={()=>{P(old=>({...old,completedArticles:old.completedArticles.includes(currentArticle.id)?old.completedArticles:[...old.completedArticles,currentArticle.id]}));V('topic')}}>Artikel als abgeschlossen markieren <Check/></button></section></>}{view==='words'&&<><small className="eyebrow">DEIN PERSÖNLICHES LEXIKON</small><h1>Mein Wortschatz</h1><p className="muted">Gespeicherte C1-Ausdrücke und Wörter, die du aktiv beherrschen möchtest.</p><div className="wordlist">{['maßgeblich','die Herausforderung','etwas in Frage stellen',...words].filter((x,i,a)=>a.indexOf(x)===i).map(w=><div><b>{w}</b><span>{w==='maßgeblich'?'جوهري / حاسم':w==='die Herausforderung'?'التحدي':'يشكك في شيء'}</span><button onClick={()=>W(old=>old.includes(w)?old.filter(x=>x!==w):[...old,w])}><Bookmark fill={words.includes(w)?'currentColor':'none'}/></button></div>)}</div></>}</section></main></div>}
-function Stat({icon,n,label,sub}:{icon:React.ReactNode,n:string|number,label:string,sub:string}){return <div className="stat"><div>{icon}</div><strong>{n}</strong><span>{label}</span><small>{sub}</small></div>}
-function Card({t,i,done,onClick}:{t:Topic,i:number,done:number,onClick:()=>void}){return <button className="card" onClick={onClick}><div className="card-top"><span className={'icon i'+i%6}>{t.icon}</span><small>{done}/3 Artikel</small></div><h3>{t.title}</h3><label>{t.ar}</label><p>{t.desc}</p><footer>3 Artikel · C1 <b><ArrowRight/></b></footer></button>}
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  ArrowRight, ArrowUpRight, BookOpen, Bookmark, Brain, BriefcaseBusiness,
+  Check, ChevronRight, Clock3, GraduationCap, LayoutDashboard, Library,
+  Menu, Moon, Search, Sparkles, Sun, Target, X
+} from 'lucide-react';
+import { topics, type Topic } from './topics';
+import { digitalArticle } from './articles/digitalisierung-01';
+import { digitalArticle2 } from './articles/digitalisierung-02';
+import { digitalArticle3 } from './articles/digitalisierung-03';
+import { InteractiveSentence } from './components/InteractiveSentence';
+
+type View = 'home' | 'library' | 'topic' | 'article' | 'words';
+type Theme = 'light' | 'dark';
+type QuizResult = { answers: Record<number, number>; score: number; total: number; completedAt: string };
+type ProgressData = {
+  completedArticles: string[];
+  quizResults: Record<string, QuizResult>;
+  lastOpenedArticle: { topicId: string; articleIndex: number; articleId: string } | null;
+};
+
+const PROGRESS_KEY = 'c1-mastery-progress-v1';
+const THEME_KEY = 'c1-mastery-theme';
+const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, lastOpenedArticle: null });
+
+function loadProgress(): ProgressData {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return emptyProgress();
+    const value = JSON.parse(raw);
+    if (!value || typeof value !== 'object') return emptyProgress();
+    const completedArticles = Array.isArray(value.completedArticles)
+      ? value.completedArticles.filter((item: unknown): item is string => typeof item === 'string')
+      : [];
+    const quizResults: Record<string, QuizResult> = {};
+    if (value.quizResults && typeof value.quizResults === 'object' && !Array.isArray(value.quizResults)) {
+      for (const [id, result] of Object.entries(value.quizResults)) {
+        if (!result || typeof result !== 'object') continue;
+        const item = result as Record<string, unknown>;
+        if (!item.answers || typeof item.answers !== 'object' || !Number.isFinite(item.score) || !Number.isFinite(item.total)) continue;
+        const answers: Record<number, number> = {};
+        for (const [key, answer] of Object.entries(item.answers as Record<string, unknown>)) {
+          const index = Number(key);
+          if (Number.isInteger(index) && Number.isInteger(answer)) answers[index] = answer as number;
+        }
+        quizResults[id] = {
+          answers,
+          score: item.score as number,
+          total: item.total as number,
+          completedAt: typeof item.completedAt === 'string' ? item.completedAt : ''
+        };
+      }
+    }
+    const last = value.lastOpenedArticle;
+    const validLast = last && last.topicId === 'digital' && Number.isInteger(last.articleIndex)
+      && last.articleIndex >= 0 && last.articleIndex <= 2
+      && last.articleId === ['digital-0', 'digital-1', 'digital-2'][last.articleIndex]
+      ? { topicId: 'digital', articleIndex: last.articleIndex, articleId: last.articleId }
+      : null;
+    return { completedArticles: [...new Set(completedArticles)], quizResults, lastOpenedArticle: validLast };
+  } catch {
+    return emptyProgress();
+  }
+}
+
+function loadTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch { /* use the system preference */ }
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function topicIcon(topic: Topic) {
+  const icons: Record<string, ReactNode> = {
+    digital: <BookOpen />, ki: <Brain />, klima: <Sparkles />, bildung: <GraduationCap />,
+    arbeit: <BriefcaseBusiness />, arbeitslos: <Target />, global: <ArrowUpRight />,
+    gesund: <Target />, sport: <ArrowUpRight />, psyche: <Brain />, familie: <Bookmark />,
+    gesellschaft: <Library />, migration: <ArrowRight />, politik: <Target />,
+    wirtschaft: <BriefcaseBusiness />, medien: <BookOpen />, forschung: <Sparkles />,
+    kultur: <Bookmark />, mobil: <ArrowUpRight />, wohnen: <Library />
+  };
+  return icons[topic.id] || <BookOpen />;
+}
+
+export default function App() {
+  const initialProgress = loadProgress();
+  const [progress, setProgress] = useState<ProgressData>(initialProgress);
+  const [view, setView] = useState<View>(initialProgress.lastOpenedArticle ? 'article' : 'home');
+  const [active, setActive] = useState<Topic>(topics.find(topic => topic.id === initialProgress.lastOpenedArticle?.topicId) || topics[0]);
+  const [articleIndex, setArticleIndex] = useState(initialProgress.lastOpenedArticle?.articleIndex ?? 0);
+  const [query, setQuery] = useState('');
+  const [words, setWords] = useState<string[]>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('c1-mastery-words') || '[]');
+      return Array.isArray(value) ? value.filter((item: unknown): item is string => typeof item === 'string') : [];
+    } catch { return []; }
+  });
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [answers, setAnswers] = useState<Record<number, number>>(() =>
+    initialProgress.lastOpenedArticle
+      ? initialProgress.quizResults[initialProgress.lastOpenedArticle.articleId]?.answers || {}
+      : {}
+  );
+  const [checked, setChecked] = useState(() =>
+    Boolean(initialProgress.lastOpenedArticle && initialProgress.quizResults[initialProgress.lastOpenedArticle.articleId])
+  );
+  const [theme, setTheme] = useState<Theme>(loadTheme);
+
+  const done = progress.completedArticles;
+  const completion = Math.round(done.length / 60 * 100);
+  const filteredTopics = useMemo(
+    () => topics.filter(topic => (topic.title + topic.ar + topic.desc).toLowerCase().includes(query.toLowerCase())),
+    [query]
+  );
+  const currentArticle = active.id === 'digital'
+    ? (articleIndex === 1 ? digitalArticle2 : articleIndex === 2 ? digitalArticle3 : digitalArticle)
+    : digitalArticle;
+
+  useEffect(() => {
+    try { localStorage.setItem('c1-mastery-words', JSON.stringify(words)); } catch { /* storage may be unavailable */ }
+  }, [words]);
+
+  useEffect(() => {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* storage may be unavailable */ }
+  }, [progress]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage may be unavailable */ }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    metaTheme?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f5f6fb');
+  }, [theme]);
+
+  const openTopic = (topic: Topic) => {
+    setActive(topic);
+    setView('topic');
+    setMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openArticle = (topic: Topic, index: number) => {
+    if (topic.id !== 'digital' || index > 2) return;
+    const articleId = `${topic.id}-${index}`;
+    const savedQuiz = progress.quizResults[articleId];
+    setActive(topic);
+    setArticleIndex(index);
+    setAnswers(savedQuiz?.answers || {});
+    setChecked(Boolean(savedQuiz));
+    setProgress(previous => ({
+      ...previous,
+      lastOpenedArticle: { topicId: topic.id, articleIndex: index, articleId }
+    }));
+    setView('article');
+    setMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const resumeLearning = () => {
+    const last = progress.lastOpenedArticle;
+    if (last) {
+      const topic = topics.find(item => item.id === last.topicId);
+      if (topic) { openArticle(topic, last.articleIndex); return; }
+    }
+    openTopic(topics[0]);
+  };
+
+  const toggleTheme = () => setTheme(previous => previous === 'light' ? 'dark' : 'light');
+  const pageTitle = view === 'home' ? 'Übersicht'
+    : view === 'library' ? 'Themenbibliothek'
+    : view === 'words' ? 'Mein Wortschatz'
+    : view === 'article' ? 'Leseeinheit'
+    : active.title;
+
+  return (
+    <div className="app-shell" data-theme={theme}>
+      <aside className={mobileMenu ? 'sidebar sidebar-open' : 'sidebar'}>
+        <a className="brand" href="#" onClick={event => { event.preventDefault(); setView('home'); setMobileMenu(false); }}>
+          <span className="brand-mark">C<span>1</span></span>
+          <span className="brand-copy"><strong>C1 Mastery</strong><small>DEUTSCH · C1 LERNRAUM</small></span>
+          <button className="mobile-close icon-button" aria-label="Menü schließen" onClick={event => { event.preventDefault(); setMobileMenu(false); }}><X /></button>
+        </a>
+
+        <div className="sidebar-label">LERNBEREICH</div>
+        <nav className="main-nav" aria-label="Hauptnavigation">
+          <button className={view === 'home' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('home'); setMobileMenu(false); }}>
+            <LayoutDashboard /><span>Dashboard</span>
+          </button>
+          <button className={view === 'library' || view === 'topic' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('library'); setMobileMenu(false); }}>
+            <Library /><span>Themenbibliothek</span><em>20</em>
+          </button>
+          <button className={view === 'words' ? 'nav-item active' : 'nav-item'} onClick={() => { setView('words'); setMobileMenu(false); }}>
+            <Bookmark /><span>Mein Wortschatz</span><em>{words.length}</em>
+          </button>
+        </nav>
+
+        <div className="sidebar-progress">
+          <div className="progress-orbit"><span>{completion}%</span></div>
+          <div><strong>Dein Lernziel</strong><p>Schritt für Schritt zu sicherem C1-Deutsch.</p></div>
+          <div className="progress-track"><i style={{ width: completion + '%' }} /></div>
+          <small>{done.length} von 60 Artikeln abgeschlossen</small>
+        </div>
+
+        <div className="sidebar-footer">
+          <div className="profile-avatar">E</div>
+          <div className="profile-copy"><strong>Mein Lernprofil</strong><small>B2 → C1 Journey</small></div>
+          <span className="status-dot" />
+        </div>
+      </aside>
+
+      {mobileMenu && <button className="sidebar-scrim" aria-label="Menü schließen" onClick={() => setMobileMenu(false)} />}
+
+      <div className="main-column">
+        <header className="topbar">
+          <div className="topbar-left">
+            <button className="icon-button menu-button" aria-label="Menü öffnen" onClick={() => setMobileMenu(true)}><Menu /></button>
+            <div className="breadcrumbs"><span>C1 MASTERY</span><ChevronRight /><strong>{pageTitle}</strong></div>
+          </div>
+          <div className="topbar-actions">
+            <span className="level-chip"><Sparkles /> C1 TRACK</span>
+            <button className="theme-toggle icon-button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln'} title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}>
+              {theme === 'dark' ? <Sun /> : <Moon />}
+            </button>
+          </div>
+        </header>
+
+        <main className="page-content">
+          {view === 'home' && (
+            <>
+              <section className="welcome-row">
+                <div><span className="eyebrow">DEIN PERSÖNLICHER LERNRAUM</span><h1>Willkommen zurück.</h1><p>Heute ist ein guter Tag, um deinem C1-Ziel ein Stück näherzukommen.</p></div>
+                <div className="date-badge"><span className="date-dot" /> DEIN LERNFORTSCHRITT</div>
+              </section>
+
+              <section className="hero-panel">
+                <div className="hero-copy">
+                  <span className="hero-kicker"><Sparkles /> DEUTSCH AUF C1-NIVEAU</span>
+                  <h2>Sprache verstehen.<br /><em>Nuancen erkennen.</em></h2>
+                  <p>Lies anspruchsvolle Texte, entdecke präzise Formulierungen und entwickle ein sicheres Sprachgefühl – Schritt für Schritt.</p>
+                  <button className="button-primary" onClick={resumeLearning}>Weiterlernen <ArrowRight /></button>
+                </div>
+                <div className="hero-visual" aria-hidden="true">
+                  <div className="hero-ring ring-one" /><div className="hero-ring ring-two" />
+                  <div className="hero-book"><BookOpen /><span>DE</span></div>
+                  <div className="floating-note note-top"><strong>Wortschatz</strong><small>präzise · lebendig</small></div>
+                  <div className="floating-note note-bottom"><span>01</span><strong>Lesen mit Tiefgang</strong></div>
+                </div>
+                <div className="hero-index">C1 / 01</div>
+              </section>
+
+              <section className="stats-grid" aria-label="Lernstatistik">
+                <StatCard icon={<Library />} value="20" label="Themenbereiche" detail="60 Artikel geplant" />
+                <StatCard icon={<BookOpen />} value={done.length + ' / 60'} label="Artikel abgeschlossen" detail="Dein Lesefortschritt" />
+                <StatCard icon={<Bookmark />} value={words.length} label="Gespeicherte Wörter" detail="Dein persönliches Lexikon" />
+                <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
+              </section>
+
+              <section className="section-heading">
+                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>20 Themen · 3 Perspektiven · ein klares Lernziel</p></div>
+                <button className="text-link" onClick={() => setView('library')}>Alle Themen <ArrowRight /></button>
+              </section>
+              <section className="topic-grid">
+                {topics.slice(0, 6).map(topic => <TopicCard key={topic.id} topic={topic} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
+              </section>
+
+              <section className="bottom-callout"><span className="callout-icon"><Target /></span><div><strong>Lernen mit System</strong><p>Verstehe Argumentationsmuster, erkenne komplexe Satzstrukturen und baue deinen aktiven C1-Wortschatz aus.</p></div><ArrowUpRight /></section>
+            </>
+          )}
+
+          {view === 'library' && (
+            <>
+              <section className="page-intro"><span className="eyebrow">WISSEN SYSTEMATISCH AUFBAUEN</span><h1>Themenbibliothek</h1><p>Entdecke 20 Themen aus Gesellschaft, Wissenschaft, Alltag und Arbeitswelt – jeweils aus drei Perspektiven.</p></section>
+              <div className="library-toolbar">
+                <label className="search-field"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Thema oder Stichwort suchen …" /><kbd>{filteredTopics.length} / 20</kbd></label>
+                <span className="toolbar-note">ALLE TEXTE AUF C1-NIVEAU</span>
+              </div>
+              <section className="topic-grid library-grid">
+                {filteredTopics.map(topic => <TopicCard key={topic.id} topic={topic} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
+                {filteredTopics.length === 0 && <div className="empty-state"><Search /><strong>Keine Themen gefunden</strong><p>Versuche einen anderen Suchbegriff.</p></div>}
+              </section>
+            </>
+          )}
+
+          {view === 'topic' && (
+            <>
+              <button className="back-link" onClick={() => setView('library')}>← Zur Themenbibliothek</button>
+              <section className="topic-hero">
+                <div className="topic-hero-icon">{topicIcon(active)}</div>
+                <span className="eyebrow">THEMENBEREICH / C1</span>
+                <h1>{active.title}</h1><p>{active.desc}</p>
+                <div className="topic-meta"><span><BookOpen /> 3 Artikel</span><span><GraduationCap /> Niveau C1</span><span><Clock3 /> ca. 30–50 Min.</span></div>
+                <div className="topic-progress-line"><span style={{ width: Math.min(100, done.filter(id => id.startsWith(active.id)).length / 3 * 100) + '%' }} /></div>
+              </section>
+
+              <section className="section-heading article-list-heading"><div><span className="eyebrow">DREI PERSPEKTIVEN</span><h2>Artikel in diesem Thema</h2></div></section>
+              <section className="article-list">
+                {active.articles.map((title, index) => {
+                  const id = active.id + '-' + index;
+                  const isDone = done.includes(id);
+                  const available = active.id === 'digital';
+                  return (
+                    <article className={available ? 'article-row available' : 'article-row unavailable'} key={id}>
+                      <div className="article-number">0{index + 1}</div>
+                      <div className="article-row-content"><span className="eyebrow">{isDone ? 'ABGESCHLOSSEN' : 'ARTIKEL ' + (index + 1) + ' · C1'}</span><h3>{title}</h3><p>{['Gesellschaftliche und persönliche Perspektive','Chancen, Risiken und kritische Einordnung','Zukunftsszenarien und strukturelle Veränderungen'][index]}</p><div className="article-tags"><span><Clock3 /> {available ? [18, 18, 18][index] : 'Demnächst verfügbar'}{available ? ' Min.' : ''}</span>{isDone && <span className="done-tag"><Check /> Abgeschlossen</span>}</div></div>
+                      <button className="round-arrow" disabled={!available} aria-label={available ? 'Artikel öffnen' : 'Demnächst verfügbar'} onClick={() => openArticle(active, index)}><ArrowRight /></button>
+                    </article>
+                  );
+                })}
+              </section>
+              <div className="bottom-callout"><span className="callout-icon"><Sparkles /></span><div><strong>Unser Lernprinzip</strong><p>Drei unterschiedliche Perspektiven helfen dir, komplexe Inhalte zu verstehen und differenziert darüber zu argumentieren.</p></div></div>
+            </>
+          )}
+
+          {view === 'article' && (
+            <>
+              <button className="back-link" onClick={() => setView('topic')}>← Zurück zu {active.title}</button>
+              <section className="article-heading">
+                <div><span className="eyebrow">LESEVERSTEHEN / DIGITALISIERUNG / C1</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
+                <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
+              </section>
+              <div className="article-meta-line"><span><GraduationCap /> C1-Niveau</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von 03</span></div>
+              <div className="reading-layout">
+                <article className="reading-card">
+                  <div className="reading-card-top"><span>DER LESETEXT</span><span>0{articleIndex + 1} / 03</span></div>
+                  {currentArticle.sections.map((section, index) => (
+                    <section className="reading-section" key={section.heading}>
+                      <h2>{section.heading}</h2>
+                      <div className="sentence-stack">
+                        {(section.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [section.text]).map((sentence, sentenceIndex) => (
+                          <InteractiveSentence key={index + '-' + sentenceIndex} text={sentence.trim()} translation={section.translations?.[sentenceIndex]} saved={words} onSave={word => setWords(previous => previous.includes(word) ? previous : [...previous, word])} />
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                  <div className="reading-note"><Sparkles /><div><strong>Lese-Tipp</strong><p>Achte auf die Argumentationsstruktur: Problem → Folgen → mögliche Lösungen. Formuliere die Position des Autors in eigenen Worten.</p></div></div>
+                </article>
+                <aside className="reading-aside"><span className="eyebrow">IN DIESEM ARTIKEL</span><a href="#vocab">01 · Wortschatz</a><a href="#phrases">02 · Redemittel</a><a href="#structures">03 · Satzstrukturen</a><a href="#quiz">04 · Leseverständnis</a><a href="#discussion">05 · Diskussion</a><div className="aside-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{done.includes(currentArticle.id) ? '100%' : 'Im Lernprozess'}</strong></div></aside>
+              </div>
+
+              <section id="vocab" className="learning-section"><span className="eyebrow">01 / WORTSCHATZ</span><h2>C1-Wortschatz</h2><p className="section-description">Lerne neue Wörter im Kontext – mit Bedeutung und Beispielen.</p>
+                <div className="vocabulary-table">{currentArticle.vocabulary.map((item, index) => <div className="vocabulary-row" key={item.word}><div className="vocab-number">{String(index + 1).padStart(2, '0')}</div><div className="vocab-main"><strong>{item.word}</strong><small>{item.type}</small></div><div className="vocab-definition"><span>{item.meaning}</span><p>{item.example}</p><small>{item.translation}</small></div><button className={words.includes(item.word) ? 'bookmark-button saved' : 'bookmark-button'} aria-label="Wort speichern" onClick={() => setWords(previous => previous.includes(item.word) ? previous.filter(word => word !== item.word) : [...previous, item.word])}><Bookmark fill={words.includes(item.word) ? 'currentColor' : 'none'} /></button></div>)}</div>
+              </section>
+
+              <section id="phrases" className="learning-section"><span className="eyebrow">02 / AUSDRUCK</span><h2>Redemittel & C1-Ausdrücke</h2><div className="phrase-grid">{currentArticle.phrases.map((phrase, index) => <div className="phrase-card" key={phrase.phrase}><span>0{index + 1}</span><strong>{phrase.phrase}</strong><p>{phrase.meaning}</p><small>{phrase.use}</small></div>)}</div></section>
+
+              <section id="structures" className="learning-section"><span className="eyebrow">03 / GRAMMATIK IM KONTEXT</span><h2>Komplexe Satzstrukturen</h2>{currentArticle.structures.map((structure, index) => <div className="structure-row" key={structure.sentence}><span>0{index + 1}</span><div><strong>{structure.sentence}</strong><p>{structure.explain}</p></div></div>)}</section>
+
+              <section id="quiz" className="learning-section"><span className="eyebrow">04 / LESEVERSTÄNDNIS</span><h2>Prüfe dein Verständnis</h2>{currentArticle.questions.map((question, index) => <div className="quiz-card" key={question.q}><strong>{index + 1}. {question.q}</strong>{question.options.map((option, optionIndex) => <label className={checked ? (optionIndex === question.answer ? 'correct' : answers[index] === optionIndex ? 'incorrect' : '') : answers[index] === optionIndex ? 'selected' : ''} key={option}><input type="radio" name={'q' + index} checked={answers[index] === optionIndex} disabled={checked} onChange={() => setAnswers(previous => ({ ...previous, [index]: optionIndex }))} /><span>{option}</span></label>)}{checked && <p className="quiz-explanation">{answers[index] === question.answer ? 'Richtig!' : 'Noch nicht ganz.'} {question.why}</p>}</div>)}
+                <button className="button-primary" onClick={() => { const score = currentArticle.questions.filter((question, index) => answers[index] === question.answer).length; setChecked(true); setProgress(previous => ({ ...previous, quizResults: { ...previous.quizResults, [currentArticle.id]: { answers, score, total: currentArticle.questions.length, completedAt: new Date().toISOString() } } })); }} disabled={Object.keys(answers).length !== currentArticle.questions.length || checked}>Antworten überprüfen <Check /></button>
+                {checked && <p className="quiz-score">Dein Ergebnis: {currentArticle.questions.filter((question, index) => answers[index] === question.answer).length} von {currentArticle.questions.length} richtig.</p>}
+              </section>
+
+              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); setView('topic'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Artikel abschließen <Check /></button></section>
+            </>
+          )}
+
+          {view === 'words' && (
+            <>
+              <section className="page-intro"><span className="eyebrow">DEIN PERSÖNLICHES LEXIKON</span><h1>Mein Wortschatz</h1><p>Deine gespeicherten C1-Wörter und Ausdrücke – gesammelt beim Lesen.</p></section>
+              <div className="word-summary"><div><strong>{words.length}</strong><span>Gespeicherte Wörter</span></div><div><strong>Deutsch</strong><span>Deine Zielsprache</span></div><div><strong>C1</strong><span>Aktuelles Lernniveau</span></div></div>
+              <div className="word-collection">{(words.length ? words : ['maßgeblich', 'die Herausforderung', 'etwas in Frage stellen']).map((word, index) => <div className="saved-word-row" key={word}><span>{String(index + 1).padStart(2, '0')}</span><strong>{word}</strong><button className="bookmark-button saved" onClick={() => setWords(previous => previous.filter(item => item !== word))} aria-label="Wort entfernen"><Bookmark fill="currentColor" /></button></div>)}</div>
+              {!words.length && <p className="empty-hint">Deine gespeicherten Wörter erscheinen hier, sobald du sie in einem Artikel markierst.</p>}
+            </>
+          )}
+        </main>
+
+        <footer className="app-footer"><span>© 2026 C1 MASTERY</span><span>MIT SYSTEM ZU SICHEREM C1-DEUTSCH</span></footer>
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ icon, value, label, detail }: { icon: ReactNode; value: string | number; label: string; detail: string }) {
+  return <div className="stat-card"><span className="stat-icon">{icon}</span><strong>{value}</strong><span className="stat-label">{label}</span><small>{detail}</small></div>;
+}
+
+function TopicCard({ topic, done, onClick }: { topic: Topic; done: number; onClick: () => void }) {
+  const percentage = Math.min(100, done / 3 * 100);
+  return (
+    <button className="topic-card" onClick={onClick}>
+      <div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/3 <span>Artikel</span></span></div>
+      <h3>{topic.title}</h3><div className="topic-arabic">{topic.ar}</div><p>{topic.desc}</p>
+      <div className="topic-card-bottom"><span>{done === 3 ? 'Abgeschlossen' : done ? 'In Bearbeitung' : '3 Artikel · C1'}</span><span className="topic-card-arrow"><ArrowUpRight /></span></div>
+      <div className="topic-progress"><i style={{ width: percentage + '%' }} /></div>
+    </button>
+  );
+}
