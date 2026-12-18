@@ -1899,11 +1899,31 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
   {sentence:'Je genauer die Folgen abgeschätzt werden, desto tragfähiger lassen sich politische und individuelle Entscheidungen begründen.',explain:'Korrelativer Komparativ „je … desto …“ beschreibt eine proportionale Beziehung.'}
  ];
  const questions = [
-  {q:'Welche übergeordnete Perspektive prägt den Text?',options:['Eine ausschließlich individuelle Erklärung des Problems.','Eine Abwägung zwischen Nutzen, Risiken und strukturellen Rahmenbedingungen.','Die Forderung, jede Veränderung grundsätzlich abzulehnen.','Die Annahme, wirtschaftliche Kennzahlen seien allein entscheidend.'],answer:1,why:'Der Text verbindet mögliche Vorteile mit Nebenwirkungen und fragt nach den institutionellen Bedingungen.'},
-  {q:'Worin liegt laut Text eine zentrale Gefahr?',options:['Dass alle Beteiligten dieselben Interessen verfolgen.','Dass strukturelle Probleme individualisiert und ihre Verteilungswirkungen übersehen werden.','Dass langfristige Perspektiven grundsätzlich irrelevant sind.','Dass öffentliche Debatten zu viele unterschiedliche Stimmen enthalten.'],answer:1,why:'Die Analyse kritisiert, dass Verantwortung einzelnen Personen zugeschrieben werden kann, obwohl Rahmenbedingungen entscheidend sind.'},
-  {q:'Welche Voraussetzung wird für eine tragfähige Lösung betont?',options:['Der Verzicht auf nachvollziehbare Kriterien.','Die ausschließliche Orientierung an kurzfristigen Erfolgen.','Transparenz, Beteiligung und die Überprüfung tatsächlicher Folgen.','Die Übertragung sämtlicher Verantwortung auf Einzelne.'],answer:2,why:'Im Schlussabschnitt werden klare Zuständigkeiten, nachvollziehbare Kriterien und Wirkungskontrolle hervorgehoben.'},
-  {q:'Welche Funktion hat das konkrete Beispiel im Text?',options:['Es ersetzt die Analyse durch eine persönliche Anekdote.','Es verdeutlicht, wie abstrakte Leitbilder unter realen Bedingungen unterschiedlich wirken.','Es beweist, dass alle Einzelfälle gleich verlaufen.','Es dient ausschließlich der emotionalen Zuspitzung.'],answer:1,why:'Das Beispiel zeigt, dass dieselbe Maßnahme je nach Lebenslage unterschiedliche Folgen haben kann.'}
- ];
+  {
+   q:'Welche Aussage beschreibt den thematischen Schwerpunkt des Artikels am treffendsten?',
+   options:[spec.focus, spec.benefit, spec.risk, spec.outlook],
+   answer:0,
+   why:'Diese Aussage formuliert den Schwerpunkt, der im ersten Abschnitt eingeführt und im weiteren Verlauf eingeordnet wird.'
+  },
+  {
+   q:'Welche mögliche positive Entwicklung wird im Text ausdrücklich genannt?',
+   options:[spec.risk, spec.mechanism, spec.benefit, spec.outlook],
+   answer:2,
+   why:'Der Abschnitt zu den Chancen erläutert diesen möglichen Nutzen und nennt zugleich Bedingungen für seine Verwirklichung.'
+  },
+  {
+   q:'Welches Risiko beziehungsweise welcher Zielkonflikt wird im Artikel hervorgehoben?',
+   options:[spec.benefit, spec.outlook, spec.response, spec.risk],
+   answer:3,
+   why:'Der Abschnitt zu Grenzen und Risiken beschreibt diesen Einwand und ordnet seine möglichen Folgen ein.'
+  },
+  {
+   q:'Welcher Lösungsansatz wird im Artikel vorgeschlagen?',
+   options:[spec.mechanism, spec.risk, spec.response, spec.focus],
+   answer:2,
+   why:'Der Lösungsabschnitt nennt diesen Ansatz und erläutert, welche Zuständigkeiten und Voraussetzungen für die Umsetzung wichtig sind.'
+  }
+ ];;
  return {
   id:theme.id+'-'+index,title:spec.title,level:'C1',readingMinutes:10,
   lead:'Eine differenzierte Analyse von ' + spec.focus.charAt(0).toLowerCase()+spec.focus.slice(1) + ' und den damit verbundenen gesellschaftlichen Zielkonflikten.',
