@@ -1,0 +1,1768 @@
+const themes = [
+  {
+    "id": "bildung",
+    "words": [
+      [
+        "die Chancengerechtigkeit",
+        "Substantiv, feminin",
+        "الإنصاف في تكافؤ الفرص",
+        "Chancengerechtigkeit setzt faire Lernbedingungen voraus.",
+        "يتطلب الإنصاف في الفرص ظروف تعلم عادلة."
+      ],
+      [
+        "die Bildungsbenachteiligung",
+        "Substantiv, feminin",
+        "الحرمان التعليمي",
+        "Frühe Förderung kann Bildungsbenachteiligung abmildern.",
+        "يمكن للدعم المبكر أن يخفف الحرمان التعليمي."
+      ],
+      [
+        "die Durchlässigkeit",
+        "Substantiv, feminin",
+        "مرونة الانتقال بين المسارات التعليمية",
+        "Die Durchlässigkeit des Systems eröffnet zweite Bildungswege.",
+        "تتيح مرونة النظام مسارات تعليمية بديلة."
+      ],
+      [
+        "die Selektionsfunktion",
+        "Substantiv, feminin",
+        "وظيفة الفرز والانتقاء",
+        "Noten erfüllen neben der Bewertung eine Selektionsfunktion.",
+        "تؤدي الدرجات، إلى جانب التقييم، وظيفة الفرز."
+      ],
+      [
+        "das Leistungsgefälle",
+        "Substantiv, neutrum",
+        "التفاوت في مستوى الأداء",
+        "Das Leistungsgefälle verweist oft auf ungleiche Ausgangsbedingungen.",
+        "يشير تفاوت الأداء غالبًا إلى عدم تكافؤ نقطة البداية."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Bildung als Schlüssel gesellschaftlicher Teilhabe",
+        "focus": "Bildung entscheidet nicht allein über berufliche Perspektiven, sondern auch darüber, in welchem Umfang Menschen gesellschaftliche Prozesse verstehen und mitgestalten können",
+        "benefit": "Eine zugängliche Bildungslandschaft eröffnet individuelle Entwicklungsspielräume und stärkt demokratische Urteilsfähigkeit",
+        "risk": "Formale Gleichbehandlung garantiert noch keine Chancengerechtigkeit, solange Lernbedingungen von Einkommen, Wohnort und familiären Ressourcen abhängen",
+        "example": "Ein Kind ohne ruhigen Lernort und ohne sprachlich sichere Unterstützung im Elternhaus muss dieselben Anforderungen bewältigen wie Gleichaltrige mit umfangreicher Förderung",
+        "mechanism": "Ungleichheiten verfestigen sich häufig schleichend: Frühe Lernrückstände beeinflussen Übergangsempfehlungen, Bildungsentscheidungen und später den Zugang zu qualifizierten Tätigkeiten",
+        "response": "Frühkindliche Förderung, multiprofessionelle Teams und verlässliche Ganztagsangebote sollten dort ausgebaut werden, wo Bildungsbenachteiligung besonders ausgeprägt ist",
+        "outlook": "Bildung wird erst dann zum Schlüssel gesellschaftlicher Teilhabe, wenn institutionelle Qualität nicht vom sozialen Status der Lernenden abhängt"
+      },
+      {
+        "title": "Soziale Herkunft und Bildungschancen: Wie gerecht ist unser Schulsystem?",
+        "focus": "Der Zusammenhang zwischen sozialer Herkunft und Bildungserfolg gehört zu den hartnäckigsten Strukturproblemen moderner Bildungssysteme",
+        "benefit": "Leistungsbezogene Auswahl kann Orientierung geben und unterschiedliche Begabungen sichtbar machen",
+        "risk": "Wenn schulische Leistungen mit häuslicher Unterstützung, finanzieller Sicherheit und kulturellem Kapital verwechselt werden, reproduziert das System bestehende Privilegien",
+        "example": "Nachhilfe, digitale Ausstattung und Eltern, die mit Bildungsinstitutionen vertraut sind, verschaffen Kindern Vorteile, die später als individuelle Leistung erscheinen",
+        "mechanism": "Die Selektionsfunktion von Noten wird problematisch, wenn soziale Voraussetzungen unsichtbar bleiben und Entscheidungen als ausschließlich meritokratisch dargestellt werden",
+        "response": "Sozialindexbasierte Ressourcenverteilung, kostenfreie Lernförderung und transparente Übergangsverfahren können ungleiche Ausgangsbedingungen teilweise ausgleichen",
+        "outlook": "Ein gerechtes Schulsystem muss Leistung anerkennen, ohne die Bedingungen auszublenden, unter denen Leistung überhaupt entstehen kann"
+      },
+      {
+        "title": "Handyverbot an Schulen: Schutz oder Einschränkung?",
+        "focus": "Die Debatte um Smartphones im Unterricht berührt Fragen der Konzentration, Medienkompetenz und schulischen Selbstbestimmung",
+        "benefit": "Klare Nutzungsregeln können Ablenkungen reduzieren und Unterrichtsphasen verlässlicher strukturieren",
+        "risk": "Ein pauschales Verbot greift zu kurz, wenn es digitale Mündigkeit lediglich vertagt und den reflektierten Umgang mit Geräten nicht einübt",
+        "example": "Während einer Projektarbeit kann ein Smartphone als Recherchewerkzeug sinnvoll sein, in einer Prüfung oder Konfliktsituation jedoch den Lernprozess beeinträchtigen",
+        "mechanism": "Entscheidend ist weniger das Gerät an sich als die Fähigkeit, Nutzungssituationen zu beurteilen und Aufmerksamkeit bewusst zu steuern",
+        "response": "Altersgerechte Regeln sollten handyfreie Phasen mit pädagogisch begründeten Nutzungsmöglichkeiten und konsequenter Medienbildung verbinden",
+        "outlook": "Schulen sollten weder Technikgläubigkeit noch Technikverzicht fördern, sondern einen urteilsfähigen Umgang ermöglichen"
+      }
+    ]
+  },
+  {
+    "id": "medien",
+    "words": [
+      [
+        "die Deutungshoheit",
+        "Substantiv, feminin",
+        "القدرة على فرض تفسير معين",
+        "Plattformen gewinnen Einfluss auf die Deutungshoheit öffentlicher Debatten.",
+        "تكتسب المنصات نفوذًا في توجيه تفسير النقاشات العامة."
+      ],
+      [
+        "die Aufmerksamkeitsökonomie",
+        "Substantiv, feminin",
+        "اقتصاد جذب الانتباه",
+        "Die Aufmerksamkeitsökonomie belohnt häufig zugespitzte Inhalte.",
+        "غالبًا ما يكافئ اقتصاد جذب الانتباه المحتويات المثيرة."
+      ],
+      [
+        "die Quellenkritik",
+        "Substantiv, feminin",
+        "النقد والتحقق من المصادر",
+        "Quellenkritik ist eine grundlegende Medienkompetenz.",
+        "يُعد نقد المصادر والتحقق منها كفاءة إعلامية أساسية."
+      ],
+      [
+        "der Echokammereffekt",
+        "Substantiv, maskulin",
+        "تأثير غرفة الصدى",
+        "Der Echokammereffekt kann widersprechende Positionen unsichtbar machen.",
+        "قد يجعل تأثير غرفة الصدى المواقف المخالفة غير مرئية."
+      ],
+      [
+        "die Desinformationskampagne",
+        "Substantiv, feminin",
+        "حملة تضليل معلوماتي",
+        "Eine Desinformationskampagne nutzt oft emotionale Erzählungen.",
+        "غالبًا ما تستغل حملات التضليل روايات عاطفية."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Medienkompetenz als Schlüsselqualifikation",
+        "focus": "Medienkompetenz erschöpft sich längst nicht mehr darin, Nachrichten zu lesen oder digitale Geräte bedienen zu können",
+        "benefit": "Ein reflektierter Umgang mit Quellen erweitert den Zugang zu Wissen und ermöglicht eine differenzierte Teilnahme an öffentlichen Debatten",
+        "risk": "Die Fülle verfügbarer Informationen kann trügerische Sicherheit erzeugen, wenn Reichweite mit Verlässlichkeit und Wiederholung mit Belegkraft verwechselt wird",
+        "example": "Eine emotional formulierte Meldung wird in einer Messenger-Gruppe vielfach geteilt, obwohl weder Urheber noch ursprünglicher Kontext überprüft wurden",
+        "mechanism": "Algorithmen und soziale Bestätigung verstärken häufig Inhalte, die vorhandene Überzeugungen bedienen, während widersprechende Informationen weniger sichtbar bleiben",
+        "response": "Medienbildung sollte Quellenkritik, Bildprüfung, Kontextrecherche und den bewussten Umgang mit eigenen Vorannahmen systematisch verbinden",
+        "outlook": "Medienmündigkeit ist eine fortlaufende Praxis: Sie verlangt Neugier, Skepsis und die Bereitschaft, die eigene Einschätzung zu korrigieren"
+      },
+      {
+        "title": "Desinformation und Plattformverantwortung",
+        "focus": "Desinformation ist nicht bloß eine Ansammlung falscher Behauptungen, sondern kann gezielt darauf ausgerichtet sein, Vertrauen und gesellschaftliche Verständigung zu unterminieren",
+        "benefit": "Offene Plattformen erleichtern die Verbreitung vielfältiger Perspektiven und können bislang überhörten Stimmen Öffentlichkeit verschaffen",
+        "risk": "Dieselbe Infrastruktur ermöglicht koordinierte Täuschung, künstliche Reichweiten und die strategische Ausnutzung emotionaler Empörung",
+        "example": "Ein manipuliertes Video wird kurz vor einer wichtigen Abstimmung verbreitet und erreicht Millionen Nutzer, bevor eine sachliche Einordnung verfügbar ist",
+        "mechanism": "Geschwindigkeit, Personalisierung und mangelnde Transparenz erschweren es, Urheberschaft, Verbreitungsabsicht und algorithmische Verstärkung auseinanderzuhalten",
+        "response": "Plattformen sollten nachvollziehbare Moderationsregeln, unabhängige Forschungsschnittstellen und wirksame Beschwerdewege etablieren, ohne legitime Kritik pauschal zu unterdrücken",
+        "outlook": "Der Schutz öffentlicher Kommunikation verlangt eine verhältnismäßige Verantwortungsverteilung zwischen Plattformen, Staat, Journalismus und Nutzenden"
+      },
+      {
+        "title": "Digitale Überwachung: Sicherheit oder Verlust der Privatsphäre?",
+        "focus": "Die Ausweitung digitaler Überwachung verspricht mehr Sicherheit, verschiebt jedoch zugleich die Grenzen zwischen legitimer Gefahrenabwehr und umfassender Beobachtung",
+        "benefit": "Gezielte Datenauswertung kann bei klar umrissenen Gefahrenlagen Ermittlungen unterstützen und Abläufe effizienter machen",
+        "risk": "Werden Erhebungszwecke ausgeweitet oder Speicherfristen unklar gehalten, entsteht ein Überwachungsdruck, der auch rechtmäßiges Verhalten beeinflussen kann",
+        "example": "Eine Kommune setzt Kameras mit automatisierter Erkennung ein, ohne transparent offenzulegen, welche Daten gespeichert und an wen sie übermittelt werden",
+        "mechanism": "Das Machtgefälle zwischen datenverarbeitenden Institutionen und betroffenen Personen wächst, wenn Entscheidungen technisch schwer nachvollziehbar und kaum anfechtbar sind",
+        "response": "Erforderlich sind Zweckbindung, Datenminimierung, unabhängige Kontrolle, nachvollziehbare Löschfristen und wirksamer Rechtsschutz",
+        "outlook": "Sicherheit und Privatsphäre sind keine absoluten Gegensätze; entscheidend sind überprüfbare Grenzen und eine belastbare Verhältnismäßigkeitsprüfung"
+      }
+    ]
+  },
+  {
+    "id": "gesellschaft",
+    "words": [
+      [
+        "die Entsolidarisierung",
+        "Substantiv, feminin",
+        "تراجع التضامن والتكافل",
+        "Wachsende Unsicherheit kann Entsolidarisierung begünstigen.",
+        "قد يشجع انعدام الأمان المتزايد على تراجع التضامن."
+      ],
+      [
+        "die Teilhabegerechtigkeit",
+        "Substantiv, feminin",
+        "العدالة في المشاركة المجتمعية",
+        "Teilhabe muss unabhängig vom Einkommen möglich sein.",
+        "يجب أن تكون المشاركة ممكنة بغض النظر عن الدخل."
+      ],
+      [
+        "die soziale Kohäsion",
+        "Substantiv, feminin",
+        "التماسك الاجتماعي",
+        "Gemeinsame öffentliche Räume fördern soziale Kohäsion.",
+        "تعزز المساحات العامة المشتركة التماسك الاجتماعي."
+      ],
+      [
+        "die Vereinsamung",
+        "Substantiv, feminin",
+        "العزلة الاجتماعية والشعور بالوحدة",
+        "Vereinsamung bleibt auch in dicht besiedelten Städten ein Problem.",
+        "تظل العزلة مشكلة حتى في المدن المكتظة."
+      ],
+      [
+        "die Gemeinwohlorientierung",
+        "Substantiv, feminin",
+        "التوجه نحو الصالح العام",
+        "Kommunale Entscheidungen benötigen Gemeinwohlorientierung.",
+        "تحتاج القرارات البلدية إلى التوجه نحو الصالح العام."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Soziale Ungleichheit und ihre Folgen",
+        "focus": "Soziale Ungleichheit betrifft nicht nur die Verteilung von Einkommen, sondern auch Gesundheit, Wohnraum, Bildung und politische Einflussmöglichkeiten",
+        "benefit": "Eine Gesellschaft kann unterschiedliche Lebensentwürfe zulassen und individuelle Leistung anerkennen, ohne daraus zwangsläufig starre Rangordnungen abzuleiten",
+        "risk": "Wenn Vermögen, Herkunft und Zugang zu Netzwerken dauerhaft über Lebenschancen entscheiden, wird soziale Mobilität zur Ausnahme",
+        "example": "Zwei Menschen mit vergleichbarer Qualifikation bewerben sich auf dieselbe Stelle, verfügen aber über höchst unterschiedliche finanzielle Rücklagen, Kontakte und Möglichkeiten unbezahlter Praktika",
+        "mechanism": "Ungleichheit reproduziert sich häufig über mehrere Lebensbereiche hinweg: Nachteile in der Kindheit wirken auf Bildungswege, Erwerbsverläufe und spätere Absicherung zurück",
+        "response": "Eine wirksame Politik muss früh ansetzen und Bildung, bezahlbares Wohnen, Gesundheit und faire Erwerbsbedingungen zusammendenken",
+        "outlook": "Nicht jede Differenz ist ungerecht; problematisch wird sie dort, wo sie sich verfestigt und die reale Möglichkeit zur Teilhabe untergräbt"
+      },
+      {
+        "title": "Was hält eine Gesellschaft zusammen?",
+        "focus": "Gesellschaftlicher Zusammenhalt entsteht weder automatisch aus gemeinsamer Sprache noch allein aus dem Bekenntnis zu abstrakten Werten",
+        "benefit": "Verlässliche Institutionen, Begegnungsräume und faire Verfahren schaffen Vertrauen zwischen Menschen mit unterschiedlichen Lebensgeschichten",
+        "risk": "Wenn politische Entscheidungen als willkürlich wahrgenommen werden oder Gruppen dauerhaft kaum Gehör finden, wächst die Bereitschaft zum Rückzug und zur Abgrenzung",
+        "example": "Ein Stadtteil verfügt über einen Park, eine Bibliothek und Vereine, doch fehlende Zugänglichkeit und ungleiche Mitsprache verhindern, dass diese Orte tatsächlich gemeinschaftsstiftend wirken",
+        "mechanism": "Vertrauen entsteht durch wiederholte Erfahrungen von Fairness; es lässt sich nicht durch Appelle ersetzen, wenn alltägliche Verfahren als ungerecht erlebt werden",
+        "response": "Kommunale Beteiligung, transparente Entscheidungswege und langfristig finanzierte Begegnungsorte sollten als Infrastruktur des Gemeinwohls verstanden werden",
+        "outlook": "Zusammenhalt bedeutet nicht Konfliktfreiheit, sondern die Fähigkeit, Interessengegensätze ohne Entmenschlichung und Ausgrenzung auszutragen"
+      },
+      {
+        "title": "Nachbarschaft im Wandel: Zwischen Anonymität und Solidarität",
+        "focus": "Nachbarschaftliche Beziehungen bewegen sich zwischen dem Wunsch nach Privatsphäre und dem Bedürfnis nach gegenseitiger Unterstützung",
+        "benefit": "Lokale Netzwerke können praktische Hilfe leisten, Einsamkeit verringern und in Krisen schnell auf konkrete Bedürfnisse reagieren",
+        "risk": "Romantisierte Vorstellungen von Nachbarschaft übersehen, dass unbezahlte Sorgearbeit häufig ungleich verteilt wird und private Grenzen verletzt werden können",
+        "example": "Eine Hausgemeinschaft organisiert Einkaufshilfen für ältere Bewohner, während einzelne Personen dauerhaft die Koordination übernehmen und dadurch überlastet werden",
+        "mechanism": "Solidarität bleibt fragil, wenn Verantwortung informell bleibt, Zuständigkeiten unklar sind oder Hilfe als selbstverständlich vorausgesetzt wird",
+        "response": "Niedrigschwellige Treffpunkte, klare Absprachen und Kooperationen mit professionellen Beratungsstellen können freiwilliges Engagement nachhaltig flankieren",
+        "outlook": "Gute Nachbarschaft braucht weder ständige Nähe noch völlige Unabhängigkeit, sondern verlässliche Möglichkeiten zur Kontaktaufnahme"
+      }
+    ]
+  },
+  {
+    "id": "familie",
+    "words": [
+      [
+        "die Erziehungsverantwortung",
+        "Substantiv, feminin",
+        "مسؤولية التربية",
+        "Erziehungsverantwortung lässt sich nicht vollständig an Institutionen delegieren.",
+        "لا يمكن تفويض مسؤولية التربية بالكامل إلى المؤسسات."
+      ],
+      [
+        "die Selbstwirksamkeit",
+        "Substantiv, feminin",
+        "الإحساس بالقدرة على التأثير والإنجاز",
+        "Kinder entwickeln Selbstwirksamkeit durch eigene Erfahrungen.",
+        "يطور الأطفال الإحساس بقدرتهم على الإنجاز من خلال تجاربهم."
+      ],
+      [
+        "die Fürsorgepflicht",
+        "Substantiv, feminin",
+        "واجب الرعاية والحماية",
+        "Eltern nehmen eine besondere Fürsorgepflicht wahr.",
+        "يتحمل الآباء واجبًا خاصًا في الرعاية."
+      ],
+      [
+        "die Überbehütung",
+        "Substantiv, feminin",
+        "الحماية المفرطة",
+        "Überbehütung kann eigenständige Entwicklung hemmen.",
+        "قد تعيق الحماية المفرطة التطور المستقل."
+      ],
+      [
+        "die Aushandlung",
+        "Substantiv, feminin",
+        "التفاوض والتوصل إلى اتفاق",
+        "Familienregeln sind Ergebnis gemeinsamer Aushandlung.",
+        "تكون القواعد الأسرية نتيجة تفاوض مشترك."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Eltern heute: Zwischen Förderung und Überforderung",
+        "focus": "Elternschaft ist heute von hohen Erwartungen geprägt, die sich aus schulischen Anforderungen, Erwerbsarbeit und einem nahezu grenzenlosen Ratgeberangebot speisen",
+        "benefit": "Bewusste Begleitung kann Kindern Orientierung geben und ihre Selbstwirksamkeit stärken",
+        "risk": "Der Anspruch, jede Entwicklung optimal zu fördern, kann in permanente Kontrolle umschlagen und die Eigenständigkeit des Kindes beeinträchtigen",
+        "example": "Ein dicht getakteter Wochenplan aus Nachhilfe, Sport und Musikunterricht lässt kaum Raum für selbstbestimmtes Spiel oder Langeweile",
+        "mechanism": "Soziale Vergleichsprozesse und unsichere Zukunftserwartungen verstärken den Druck, während verfügbare Zeit und finanzielle Ressourcen zwischen Familien stark variieren",
+        "response": "Familien benötigen verlässliche Betreuungsangebote, Beratung ohne Schuldzuweisung und eine Arbeitswelt, die Sorgearbeit realistisch berücksichtigt",
+        "outlook": "Gelingende Erziehung bemisst sich nicht an maximaler Förderung, sondern an einer tragfähigen Balance aus Schutz, Zutrauen und Freiräumen"
+      },
+      {
+        "title": "Kinderschutz und Privatsphäre im digitalen Zeitalter",
+        "focus": "Die digitale Lebenswelt von Kindern stellt Eltern und Institutionen vor die Aufgabe, Schutzbedürfnisse mit wachsenden Autonomieansprüchen auszubalancieren",
+        "benefit": "Altersgerechte Begleitung kann Risiken sichtbar machen und Kindern helfen, digitale Räume zunehmend eigenständig zu beurteilen",
+        "risk": "Lückenlose Kontrolle kann Vertrauen unterminieren und dazu führen, dass Kinder problematische Erfahrungen verheimlichen",
+        "example": "Eine Überwachungs-App dokumentiert jeden Standort und jede Bildschirmminute, ohne zwischen einer konkreten Gefährdung und normaler Erprobung zu unterscheiden",
+        "mechanism": "Technische Kontrollmöglichkeiten verleiten dazu, pädagogische Beziehung durch Datensammlung zu ersetzen, obwohl Vertrauen und Gesprächsbereitschaft zentrale Schutzfaktoren bleiben",
+        "response": "Sinnvoller Kinderschutz verbindet klare Altersregeln, verständliche Absprachen, datensparsame Einstellungen und erreichbare Ansprechpersonen",
+        "outlook": "Schutz darf die Entwicklung von Urteilskraft nicht ersetzen; er sollte sie schrittweise ermöglichen"
+      },
+      {
+        "title": "Wie viel Einfluss sollten Eltern auf die Zukunft ihrer Kinder nehmen?",
+        "focus": "Die Frage elterlicher Einflussnahme berührt das Spannungsverhältnis zwischen Fürsorge, sozialer Prägung und dem Recht junger Menschen auf eigene Lebensentwürfe",
+        "benefit": "Erfahrung und Unterstützung der Eltern können Entscheidungen erleichtern und vor vermeidbaren Risiken schützen",
+        "risk": "Übermäßige Steuerung kann Begabungen übersehen, Abhängigkeit verstetigen und Entscheidungen an elterliche Statusinteressen binden",
+        "example": "Ein Jugendlicher soll ein bestimmtes Studium aufnehmen, obwohl seine Interessen und Fähigkeiten eher in einem handwerklichen oder künstlerischen Beruf liegen",
+        "mechanism": "Häufig werden eigene biografische Erwartungen unbewusst auf Kinder übertragen und als objektiv vernünftige Zukunftsplanung ausgegeben",
+        "response": "Beratung sollte Optionen eröffnen, statt Lebenswege festzuschreiben; dazu gehören echte Mitsprache und die Anerkennung unterschiedlicher Talente",
+        "outlook": "Elterliche Verantwortung zeigt sich auch darin, rechtzeitig Einfluss abzugeben und Selbstständigkeit zuzulassen"
+      }
+    ]
+  },
+  {
+    "id": "politik",
+    "words": [
+      [
+        "die Rechenschaftspflicht",
+        "Substantiv, feminin",
+        "واجب المساءلة وتقديم الحساب",
+        "Demokratische Macht ist an Rechenschaftspflicht gebunden.",
+        "ترتبط السلطة الديمقراطية بواجب المساءلة."
+      ],
+      [
+        "die Verhältnismäßigkeit",
+        "Substantiv, feminin",
+        "مبدأ التناسب",
+        "Politische Eingriffe müssen dem Gebot der Verhältnismäßigkeit genügen.",
+        "يجب أن تلتزم التدخلات السياسية بمبدأ التناسب."
+      ],
+      [
+        "die Interessenabwägung",
+        "Substantiv, feminin",
+        "الموازنة بين المصالح",
+        "Eine Interessenabwägung muss transparent begründet werden.",
+        "يجب تبرير الموازنة بين المصالح بشفافية."
+      ],
+      [
+        "die Legitimität",
+        "Substantiv, feminin",
+        "الشرعية والمشروعية",
+        "Politische Legitimität beruht auch auf nachvollziehbaren Verfahren.",
+        "تستند الشرعية السياسية أيضًا إلى إجراءات يمكن فهمها."
+      ],
+      [
+        "die Daseinsvorsorge",
+        "Substantiv, feminin",
+        "الخدمات الأساسية العامة",
+        "Mobilität gehört zur kommunalen Daseinsvorsorge.",
+        "تُعد المواصلات جزءًا من الخدمات الأساسية البلدية."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Demokratie lebt von Beteiligung",
+        "focus": "Demokratische Beteiligung erschöpft sich nicht im Wahlakt, sondern umfasst die fortlaufende Möglichkeit, Entscheidungen zu verstehen, zu kritisieren und zu beeinflussen",
+        "benefit": "Bürgerbeteiligung kann lokale Kenntnisse erschließen und die Akzeptanz politischer Maßnahmen erhöhen",
+        "risk": "Beteiligungsformate verlieren ihre Legitimität, wenn sie nur bereits gut organisierte und ressourcenstarke Gruppen erreichen",
+        "example": "Bei einer kommunalen Verkehrsplanung nehmen vor allem Eigentümer und Geschäftsleute teil, während Jugendliche, Menschen mit Behinderung und Schichtarbeitende kaum vertreten sind",
+        "mechanism": "Zeitliche Hürden, komplizierte Verfahren und ungleiche Informationszugänge verzerren die Zusammensetzung öffentlicher Beteiligung",
+        "response": "Zufallsauswahl, barrierearme Formate, verständliche Unterlagen und eine nachvollziehbare Rückmeldung zu Vorschlägen können Beteiligung breiter verankern",
+        "outlook": "Demokratie gewinnt nicht durch möglichst viele Veranstaltungen, sondern durch Verfahren, in denen unterschiedliche Stimmen wirksam berücksichtigt werden"
+      },
+      {
+        "title": "Wie sollten Politiker mit Macht und öffentlicher Verantwortung umgehen?",
+        "focus": "Öffentliche Ämter verleihen Entscheidungsmacht, die durch Transparenz, Integrität und Rechenschaftspflicht begrenzt werden muss",
+        "benefit": "Sichtbare politische Führung kann Orientierung geben und in Krisen handlungsfähige Entscheidungen ermöglichen",
+        "risk": "Personenkult, symbolischer Luxus und intransparente Nähe zu Interessengruppen können den Eindruck verstärken, politische Macht diene vornehmlich dem eigenen Status",
+        "example": "Ein Mandatsträger rechtfertigt kostspielige Repräsentationsausgaben, ohne nachvollziehbar zu erläutern, welchen öffentlichen Nutzen sie erfüllen",
+        "mechanism": "Vertrauen hängt nicht allein von persönlichen Absichten ab, sondern von Regeln, Offenlegungspflichten und unabhängigen Kontrollmöglichkeiten",
+        "response": "Klare Verhaltensregeln, transparente Nebentätigkeiten, wirksame Aufsicht und eine sachliche politische Kultur sind unverzichtbar",
+        "outlook": "Demokratische Autorität entsteht nicht durch demonstrativen Rang, sondern durch begründbare Entscheidungen und überprüfbare Verantwortung"
+      },
+      {
+        "title": "Kostenloser öffentlicher Nahverkehr: Recht auf Mobilität oder teure Utopie?",
+        "focus": "Die Forderung nach kostenlosem Nahverkehr verbindet soziale Teilhabe mit klimapolitischen Zielen und stellt die Finanzierung öffentlicher Infrastruktur infrage",
+        "benefit": "Ein ticketfreier Zugang kann Haushalte entlasten und die Nutzung öffentlicher Verkehrsmittel für Menschen mit geringem Einkommen erleichtern",
+        "risk": "Ohne zusätzliche Kapazitäten drohen überfüllte Fahrzeuge, Qualitätsverluste und eine Kostenverlagerung auf Steuerzahlende",
+        "example": "Eine Stadt schafft Fahrpreise ab, investiert jedoch nicht in Taktverdichtung, Barrierefreiheit oder Personal, sodass die Attraktivität des Angebots sinkt",
+        "mechanism": "Der Preis ist nur ein Faktor der Verkehrsmittelwahl; Zuverlässigkeit, Erreichbarkeit und Reisezeit beeinflussen Entscheidungen ebenso stark",
+        "response": "Eine belastbare Reform muss Tarifpolitik mit Investitionen, sozial gestaffelter Finanzierung und regionaler Verkehrsplanung verbinden",
+        "outlook": "Entscheidend ist nicht die Kostenfreiheit als Symbol, sondern ein leistungsfähiges Angebot, das Mobilität tatsächlich zugänglich macht"
+      }
+    ]
+  },
+  {
+    "id": "werbung",
+    "words": [
+      [
+        "die Schleichwerbung",
+        "Substantiv, feminin",
+        "الإعلان المموه أو غير المعلن",
+        "Schleichwerbung erschwert die Unterscheidung zwischen Inhalt und Reklame.",
+        "يصعّب الإعلان المموه التمييز بين المحتوى والدعاية."
+      ],
+      [
+        "die Bedürfnisinszenierung",
+        "Substantiv, feminin",
+        "صناعة الاحتياجات أو استعراضها",
+        "Werbung betreibt häufig eine gezielte Bedürfnisinszenierung.",
+        "غالبًا ما يصنع الإعلان الاحتياجات أو يستعرضها عمدًا."
+      ],
+      [
+        "die Verhaltenslenkung",
+        "Substantiv, feminin",
+        "توجيه السلوك والتأثير فيه",
+        "Personalisierte Werbung kann zur Verhaltenslenkung beitragen.",
+        "قد يسهم الإعلان المخصص في توجيه السلوك."
+      ],
+      [
+        "die Kennzeichnungspflicht",
+        "Substantiv, feminin",
+        "واجب وضع علامات توضيحية",
+        "Eine Kennzeichnungspflicht schafft Transparenz bei Kooperationen.",
+        "يوفر واجب الإفصاح الشفافية في الشراكات."
+      ],
+      [
+        "die Konsumkompetenz",
+        "Substantiv, feminin",
+        "الكفاءة والوعي الاستهلاكي",
+        "Konsumkompetenz umfasst Preis-, Quellen- und Werbekritik.",
+        "تشمل الكفاءة الاستهلاكية نقد الأسعار والمصادر والإعلانات."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Wie Werbung unsere Entscheidungen beeinflusst",
+        "focus": "Werbung informiert nicht nur über Produkte, sondern strukturiert Aufmerksamkeit und erzeugt Bedeutungen, an denen sich Konsumentscheidungen orientieren",
+        "benefit": "Transparente Produktkommunikation kann Informationskosten senken und Innovationen sichtbar machen",
+        "risk": "Personalisierte Ansprache nutzt Verhaltensdaten und emotionale Auslöser, wodurch die Grenze zwischen Information und gezielter Verhaltenslenkung verschwimmt",
+        "example": "Ein Online-Shop zeigt vermeintlich individuelle Empfehlungen und zeitlich begrenzte Rabatte, obwohl die Knappheit künstlich erzeugt wird",
+        "mechanism": "Algorithmen kombinieren Interessenprofile mit Gestaltungstechniken, die Impulskäufe begünstigen und die bewusste Prüfung von Alternativen erschweren",
+        "response": "Transparente Kennzeichnung, datensparsame Werbung und Verbraucherbildung sollten miteinander verzahnt werden",
+        "outlook": "Werbung ist nicht grundsätzlich manipulativ; problematisch wird sie, wenn ihre Einflussmechanismen verborgen und Entscheidungen systematisch verengt werden"
+      },
+      {
+        "title": "Kinder als Zielgruppe: Wo liegen die Grenzen der Werbung?",
+        "focus": "Kinder verfügen noch nicht über dieselbe Fähigkeit wie Erwachsene, kommerzielle Absichten zuverlässig zu erkennen und persuasive Gestaltung einzuordnen",
+        "benefit": "Altersgerechte Produktinformationen können Orientierung geben und Kindern helfen, Bedürfnisse und Wünsche sprachlich zu unterscheiden",
+        "risk": "Influencer-Marketing, Spielmechaniken und Sammelanreize können Konsumdruck erzeugen, ohne als klassische Werbung erkennbar zu sein",
+        "example": "In einem kostenlosen Spiel werden Figuren und Zusatzfunktionen so platziert, dass Kinder wiederholt zu kleinen In-App-Käufen verleitet werden",
+        "mechanism": "Die persuasive Wirkung entsteht aus der Verbindung von sozialer Anerkennung, Belohnungssystemen und einer unklaren Trennung von Unterhaltung und Absatzinteresse",
+        "response": "Klare Werbekennzeichnung, altersgerechte Datenschutzregeln und unabhängige Aufsicht müssen mit Medienbildung in Familie und Schule zusammenwirken",
+        "outlook": "Der Schutz junger Zielgruppen sollte nicht auf Verbote reduziert werden, sondern ihre Fähigkeit stärken, kommerzielle Strategien zu durchschauen"
+      },
+      {
+        "title": "Konsum zwischen Bedürfnissen, Status und Selbstinszenierung",
+        "focus": "Konsum erfüllt praktische Bedürfnisse, dient aber zugleich als Ausdruck von Zugehörigkeit, Abgrenzung und sozialem Status",
+        "benefit": "Märkte ermöglichen individuelle Wahlmöglichkeiten und können unterschiedliche Lebensstile sichtbar machen",
+        "risk": "Wenn Anerkennung zunehmend an Marken, Besitz und Inszenierung gekoppelt wird, geraten finanzielle Vernunft und ökologische Folgen aus dem Blick",
+        "example": "Eine Person kauft ein technisch kaum überlegenes Gerät, weil dessen Marke im beruflichen Umfeld als Statussignal gilt",
+        "mechanism": "Soziale Vergleichsprozesse erzeugen Bedürfnisse, die nicht aus dem Gebrauchswert eines Produkts hervorgehen, sondern aus erwarteten Reaktionen anderer",
+        "response": "Reparierbarkeit, transparente Lieferketten und eine reflektierte Auseinandersetzung mit Werbung können Konsumentscheidungen entdramatisieren",
+        "outlook": "Mündiger Konsum bedeutet nicht Verzicht um jeden Preis, sondern die Fähigkeit, Gebrauchswert, Symbolwert und Folgekosten auseinanderzuhalten"
+      }
+    ]
+  },
+  {
+    "id": "arbeit",
+    "words": [
+      [
+        "die Entgrenzung",
+        "Substantiv, feminin",
+        "تلاشي الحدود بين المجالات",
+        "Digitale Arbeit kann zur Entgrenzung von Arbeits- und Privatleben führen.",
+        "قد يؤدي العمل الرقمي إلى تلاشي الحدود بين العمل والحياة الخاصة."
+      ],
+      [
+        "die Arbeitsverdichtung",
+        "Substantiv, feminin",
+        "تكثيف أعباء العمل",
+        "Arbeitsverdichtung erhöht den Zeitdruck in vielen Teams.",
+        "يزيد تكثيف العمل ضغط الوقت في فرق كثيرة."
+      ],
+      [
+        "die Mitbestimmung",
+        "Substantiv, feminin",
+        "المشاركة في اتخاذ القرار",
+        "Mitbestimmung stärkt die Akzeptanz betrieblicher Veränderungen.",
+        "تعزز المشاركة في القرار قبول التغييرات داخل المؤسسة."
+      ],
+      [
+        "die Prekarisierung",
+        "Substantiv, feminin",
+        "تزايد هشاشة ظروف العمل",
+        "Befristungen können zur Prekarisierung von Erwerbsbiografien beitragen.",
+        "قد تسهم العقود المؤقتة في هشاشة المسارات المهنية."
+      ],
+      [
+        "die Qualifikationsanpassung",
+        "Substantiv, feminin",
+        "مواءمة المؤهلات مع المتطلبات",
+        "Technologischer Wandel verlangt kontinuierliche Qualifikationsanpassung.",
+        "يتطلب التغير التكنولوجي مواءمة مستمرة للمؤهلات."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Die Zukunft der Arbeit: flexibel oder prekär?",
+        "focus": "Flexible Arbeitsmodelle versprechen Selbstbestimmung, verlagern jedoch einen Teil des unternehmerischen Risikos auf Beschäftigte",
+        "benefit": "Orts- und zeitunabhängiges Arbeiten kann Betreuungspflichten erleichtern und bislang ausgeschlossene Personengruppen besser einbinden",
+        "risk": "Unklare Erreichbarkeit, schwankende Auftragslagen und fehlende soziale Sicherung können Flexibilität in Prekarisierung verwandeln",
+        "example": "Eine selbstständige Plattformkraft kann Arbeitszeiten scheinbar frei wählen, trägt aber Ausfallzeiten, Versicherungsfragen und Einkommensschwankungen weitgehend allein",
+        "mechanism": "Die formale Freiheit der Zeitgestaltung sagt wenig darüber aus, wie groß die tatsächliche Verhandlungsmacht gegenüber Auftraggebern ist",
+        "response": "Sozialversicherung, transparente Vertragsbedingungen und kollektive Mitbestimmung müssen mit neuen Arbeitsformen Schritt halten",
+        "outlook": "Zukunftsfähige Flexibilität braucht verlässliche Rechte; andernfalls wird Autonomie zur bloßen Verschiebung von Risiken"
+      },
+      {
+        "title": "Kontrolle am Arbeitsplatz: Qualitätssicherung oder Eingriff?",
+        "focus": "Digitale Systeme können Arbeitsabläufe dokumentieren und Qualität sichern, zugleich aber eine permanente Leistungskontrolle ermöglichen",
+        "benefit": "Sachgerecht eingesetzte Kennzahlen können Engpässe sichtbar machen und Mitarbeitenden nachvollziehbare Rückmeldungen geben",
+        "risk": "Lückenlose Datenerfassung erzeugt Anpassungsdruck, verengt komplexe Arbeit auf messbare Kennziffern und beeinträchtigt das Vertrauensverhältnis",
+        "example": "Ein Betrieb bewertet Beschäftigte anhand von Tastaturaktivität und Bearbeitungszeit, obwohl Beratung, Kreativität und Problemlösung nicht linear messbar sind",
+        "mechanism": "Was gemessen wird, erhält organisatorisch Vorrang; nicht erfasste Tätigkeiten drohen dadurch an Bedeutung zu verlieren",
+        "response": "Betriebsvereinbarungen sollten Zweckbindung, Datenminimierung, Einsichtsrechte und menschliche Überprüfung algorithmischer Bewertungen garantieren",
+        "outlook": "Leistungskontrolle ist nur dann legitim, wenn sie verhältnismäßig bleibt und Beschäftigte an den Regeln ihrer Anwendung beteiligt werden"
+      },
+      {
+        "title": "Work-Life-Balance im Wandel",
+        "focus": "Die Vereinbarkeit von Beruf und Privatleben hängt nicht allein von persönlichem Zeitmanagement, sondern wesentlich von Arbeitsorganisation und gesellschaftlicher Infrastruktur ab",
+        "benefit": "Planbare Arbeitszeiten und echte Flexibilität können Erholung, Sorgearbeit und berufliche Entwicklung besser miteinander vereinbaren",
+        "risk": "Wenn Erreichbarkeit stillschweigend zur Norm wird, verlagert sich die Verantwortung für strukturelle Überlastung auf den Einzelnen",
+        "example": "Eine Beschäftigte beantwortet abends regelmäßig dienstliche Nachrichten, weil Reaktionsgeschwindigkeit informell als Engagement bewertet wird",
+        "mechanism": "Entgrenzung entsteht häufig nicht durch ausdrückliche Anweisung, sondern durch unausgesprochene Erwartungen und unklare Zuständigkeiten",
+        "response": "Verbindliche Ruhezeiten, ausreichende Personalplanung und eine Führungskultur mit realistischen Erwartungen schaffen belastbare Grenzen",
+        "outlook": "Eine ausgewogene Lebensgestaltung ist keine private Optimierungsaufgabe, sondern ein Qualitätsmerkmal guter Arbeitsorganisation"
+      }
+    ]
+  },
+  {
+    "id": "klima",
+    "words": [
+      [
+        "die Externalisierung",
+        "Substantiv, feminin",
+        "تحميل أطراف أخرى التكاليف أو الآثار الخارجية",
+        "Niedrige Preise beruhen mitunter auf der Externalisierung ökologischer Kosten.",
+        "تستند الأسعار المنخفضة أحيانًا إلى تحميل الآخرين التكاليف البيئية."
+      ],
+      [
+        "die Kreislaufwirtschaft",
+        "Substantiv, feminin",
+        "الاقتصاد الدائري",
+        "Kreislaufwirtschaft verlängert die Nutzungsdauer von Rohstoffen.",
+        "يطيل الاقتصاد الدائري مدة الاستفادة من المواد الخام."
+      ],
+      [
+        "die Verursachergerechtigkeit",
+        "Substantiv, feminin",
+        "العدالة في تحميل المسؤولية للمتسبب",
+        "Verursachergerechtigkeit ist ein Leitprinzip der Umweltpolitik.",
+        "تُعد عدالة تحميل المسؤولية للمتسبب مبدأً للسياسة البيئية."
+      ],
+      [
+        "die Transformationslast",
+        "Substantiv, feminin",
+        "عبء التحول الاقتصادي والبيئي",
+        "Transformationslasten müssen sozial abgefedert werden.",
+        "يجب تخفيف أعباء التحول اجتماعيًا."
+      ],
+      [
+        "die Biodiversität",
+        "Substantiv, feminin",
+        "التنوع البيولوجي",
+        "Biodiversität stabilisiert die Widerstandsfähigkeit von Ökosystemen.",
+        "يعزز التنوع البيولوجي قدرة النظم البيئية على الصمود."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Klimaschutz zwischen Anspruch und Wirklichkeit",
+        "focus": "Klimaschutz verlangt tiefgreifende Veränderungen in Energieversorgung, Verkehr und Produktion, während politische Entscheidungen häufig an kurzfristigen Kosten gemessen werden",
+        "benefit": "Ein verbindlicher Transformationspfad kann Innovation fördern, Abhängigkeiten verringern und langfristige Schäden begrenzen",
+        "risk": "Symbolpolitik und wechselnde Förderbedingungen schaffen Unsicherheit, während sozial schwächere Haushalte einen überproportionalen Anteil der Anpassungskosten tragen können",
+        "example": "Eine energetische Sanierung senkt langfristig den Verbrauch, ist für Mietende aber wenig hilfreich, wenn die Kosten über höhere Mieten weitergegeben werden",
+        "mechanism": "Klimapolitik scheitert oft nicht am fehlenden Problembewusstsein, sondern an Verteilungsfragen, institutionellen Zielkonflikten und mangelnder Planungssicherheit",
+        "response": "Sozial gestaffelte Förderungen, verlässliche Infrastruktur und transparente Folgenabschätzungen sollten ökologischen Fortschritt mit sozialer Absicherung verbinden",
+        "outlook": "Wirksamer Klimaschutz muss ökologisch ambitioniert und gesellschaftlich tragfähig sein, statt die Kosten stillschweigend auf Einzelne abzuwälzen"
+      },
+      {
+        "title": "Nachhaltiger Konsum: mehr als ein Trend",
+        "focus": "Nachhaltiger Konsum wird häufig als individuelle Kaufentscheidung dargestellt, obwohl Produktionsbedingungen, Preise und Infrastruktur den Handlungsspielraum maßgeblich prägen",
+        "benefit": "Reparatur, Wiederverwendung und langlebige Produkte können Ressourcenverbrauch senken und neue Geschäftsmodelle stärken",
+        "risk": "Greenwashing vermittelt ökologische Verantwortung, ohne Lieferketten, Materialeinsatz oder Arbeitsbedingungen substanziell zu verändern",
+        "example": "Ein Produkt trägt ein grünes Werbeversprechen, während Verpackung, Transportwege und kurze Nutzungsdauer kaum transparent gemacht werden",
+        "mechanism": "Die Informationsasymmetrie zwischen Herstellern und Verbrauchern erschwert es, tatsächliche Umweltleistungen von bloßer Imagepflege zu unterscheiden",
+        "response": "Unabhängige Kennzeichnungen, ein Recht auf Reparatur und nachvollziehbare Lieferketten schaffen bessere Entscheidungsgrundlagen",
+        "outlook": "Nachhaltiger Konsum ist dort am wirksamsten, wo individuelle Verantwortung durch regulative und infrastrukturelle Rahmenbedingungen unterstützt wird"
+      },
+      {
+        "title": "Die soziale Frage der ökologischen Transformation",
+        "focus": "Der ökologische Umbau betrifft Einkommensgruppen und Regionen unterschiedlich und wird deshalb zwangsläufig auch zu einer Frage sozialer Gerechtigkeit",
+        "benefit": "Gezielte Investitionen können neue Beschäftigung schaffen, Energiearmut reduzieren und benachteiligte Regionen langfristig stärken",
+        "risk": "Steigende Energie- und Mobilitätskosten können Menschen besonders treffen, die weder auf Alternativen ausweichen noch kurzfristig investieren können",
+        "example": "Ein Haushalt auf dem Land ist auf ein Auto angewiesen und kann weder auf einen leistungsfähigen Nahverkehr noch auf eine sofort finanzierbare elektrische Alternative zurückgreifen",
+        "mechanism": "Einheitliche Maßnahmen berücksichtigen ungleiche Ausgangslagen nur unzureichend und können dadurch Akzeptanz und Wirksamkeit zugleich schwächen",
+        "response": "Rückverteilung von Einnahmen, kommunale Mobilitätsangebote und gezielte Unterstützung bei Gebäuden und Energieversorgung sind zentrale Ausgleichsinstrumente",
+        "outlook": "Eine gerechte Transformation bemisst sich daran, ob ökologische Ziele erreicht werden, ohne soziale Verwundbarkeit zu verschärfen"
+      }
+    ]
+  },
+  {
+    "id": "psyche",
+    "words": [
+      [
+        "die Bewältigungsstrategie",
+        "Substantiv, feminin",
+        "استراتيجية التعامل مع الصعوبات",
+        "Menschen entwickeln unterschiedliche Bewältigungsstrategien.",
+        "يطور الناس استراتيجيات مختلفة للتعامل مع الصعوبات."
+      ],
+      [
+        "die Ambiguitätstoleranz",
+        "Substantiv, feminin",
+        "القدرة على تحمل الغموض والتناقض",
+        "Ambiguitätstoleranz erleichtert den Umgang mit Unsicherheit.",
+        "تسهل القدرة على تحمل الغموض التعامل مع عدم اليقين."
+      ],
+      [
+        "die Selbstwirksamkeitserwartung",
+        "Substantiv, feminin",
+        "توقع الفرد لقدرته على التأثير والإنجاز",
+        "Selbstwirksamkeitserwartung beeinflusst den Umgang mit Rückschlägen.",
+        "يؤثر توقع القدرة الذاتية في التعامل مع الانتكاسات."
+      ],
+      [
+        "die Überlastungsreaktion",
+        "Substantiv, feminin",
+        "استجابة نفسية للإجهاد المفرط",
+        "Anhaltender Druck kann Überlastungsreaktionen auslösen.",
+        "قد يؤدي الضغط المستمر إلى استجابات للإجهاد المفرط."
+      ],
+      [
+        "die Selbstüberforderung",
+        "Substantiv, feminin",
+        "تحميل النفس فوق طاقتها",
+        "Selbstoptimierung kann in Selbstüberforderung umschlagen.",
+        "قد يتحول تحسين الذات إلى إرهاقها."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Lebenskrisen als Wendepunkte der persönlichen Entwicklung",
+        "focus": "Lebenskrisen erschüttern vertraute Routinen und Selbstbilder, eröffnen jedoch nicht automatisch einen geradlinigen Weg zu persönlichem Wachstum",
+        "benefit": "Eine reflektierte Auseinandersetzung kann Prioritäten klären und bislang ungenutzte Handlungsspielräume sichtbar machen",
+        "risk": "Die Erwartung, aus jeder Krise müsse eine Erfolgsgeschichte entstehen, setzt Betroffene zusätzlich unter Druck und blendet materielle Belastungen aus",
+        "example": "Nach einem Arbeitsplatzverlust muss eine Person gleichzeitig finanzielle Unsicherheit bewältigen, ihre berufliche Identität neu ordnen und familiäre Verpflichtungen erfüllen",
+        "mechanism": "Krisen verlaufen selten linear; Rückschritte sind nicht zwangsläufig Ausdruck mangelnder Stärke, sondern können Teil eines komplexen Anpassungsprozesses sein",
+        "response": "Soziale Unterstützung, professionelle Beratung und realistische Zwischenziele sollten Selbstwirksamkeit stärken, ohne individuelle Verantwortung absolut zu setzen",
+        "outlook": "Persönliche Entwicklung zeigt sich nicht darin, jede Erschütterung zu überwinden, sondern darin, unter veränderten Bedingungen neue Orientierung zu gewinnen"
+      },
+      {
+        "title": "Resilienz: Wie Menschen Krisen bewältigen",
+        "focus": "Resilienz bezeichnet keine angeborene Unverwundbarkeit, sondern die dynamische Fähigkeit, Belastungen mithilfe persönlicher und sozialer Ressourcen zu bewältigen",
+        "benefit": "Stabile Beziehungen, verlässliche Routinen und realistische Problemlösestrategien können die psychische Widerstandsfähigkeit stärken",
+        "risk": "Wird Resilienz ausschließlich als individuelle Pflicht verstanden, geraten belastende Arbeitsbedingungen, Armut oder fehlende Versorgung aus dem Blick",
+        "example": "Eine Pflegekraft soll mit Stress besser umgehen, obwohl Personalmangel und Schichtverdichtung dauerhaft unverändert bleiben",
+        "mechanism": "Die Individualisierung struktureller Probleme lässt Betroffene für Umstände verantwortlich erscheinen, auf die sie nur begrenzt Einfluss haben",
+        "response": "Resilienzförderung muss persönliche Kompetenzen mit gesundheitsgerechter Organisation, sozialer Absicherung und niedrigschwelliger Beratung verbinden",
+        "outlook": "Widerstandskraft ist sowohl persönliche Ressource als auch Ergebnis unterstützender Lebensbedingungen"
+      },
+      {
+        "title": "Stress und Leistungsdruck in der modernen Gesellschaft",
+        "focus": "Leistungsdruck entsteht aus konkreten Anforderungen, aber auch aus dem Vergleich mit idealisierten Lebensläufen und einer Kultur permanenter Selbstoptimierung",
+        "benefit": "Anspruchsvolle Ziele können Entwicklung anregen und das Gefühl vermitteln, das eigene Leben aktiv zu gestalten",
+        "risk": "Wenn Erholung als Zeitverlust gilt und Selbstwert an Produktivität gekoppelt wird, drohen chronische Überlastung und soziale Verarmung",
+        "example": "Beschäftigte beantworten nach Feierabend Nachrichten und absolvieren zusätzlich Fortbildungen, weil sie befürchten, andernfalls den Anschluss zu verlieren",
+        "mechanism": "Digitale Sichtbarkeit macht Leistung vergleichbar, während unsichtbare Faktoren wie Sorgearbeit, Krankheit oder ungleiche Startbedingungen selten berücksichtigt werden",
+        "response": "Realistische Zielvereinbarungen, Schutzzeiten und eine Anerkennung vielfältiger Lebensleistungen können den Leistungsbegriff erweitern",
+        "outlook": "Leistungsfähigkeit bleibt langfristig nur erhalten, wenn sie nicht auf Kosten von Gesundheit und sozialer Verbundenheit organisiert wird"
+      }
+    ]
+  },
+  {
+    "id": "mobil",
+    "words": [
+      [
+        "die Mobilitätsarmut",
+        "Substantiv, feminin",
+        "الحرمان من فرص التنقل",
+        "Mobilitätsarmut schränkt den Zugang zu Arbeit und Bildung ein.",
+        "يقيّد الحرمان من التنقل الوصول إلى العمل والتعليم."
+      ],
+      [
+        "die Flächenkonkurrenz",
+        "Substantiv, feminin",
+        "التنافس على استخدام المساحات",
+        "Flächenkonkurrenz prägt die Planung urbaner Räume.",
+        "يؤثر التنافس على المساحات في تخطيط المدن."
+      ],
+      [
+        "die Verkehrsverlagerung",
+        "Substantiv, feminin",
+        "تحويل حركة التنقل إلى وسائل أخرى",
+        "Verkehrsverlagerung setzt attraktive Angebote voraus.",
+        "يتطلب تحويل وسائل التنقل توفير عروض جذابة."
+      ],
+      [
+        "die Taktverdichtung",
+        "Substantiv, feminin",
+        "زيادة تواتر الرحلات وتقارب مواعيدها",
+        "Taktverdichtung macht den Nahverkehr verlässlicher.",
+        "تجعل زيادة تواتر الرحلات المواصلات المحلية أكثر موثوقية."
+      ],
+      [
+        "die Erreichbarkeit",
+        "Substantiv, feminin",
+        "سهولة الوصول إلى مكان أو خدمة",
+        "Erreichbarkeit ist ein zentraler Standortfaktor.",
+        "تُعد سهولة الوصول عاملًا أساسيًا في اختيار المواقع."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Die Verkehrswende zwischen Anspruch und Alltag",
+        "focus": "Die Verkehrswende soll Emissionen senken und Städte lebenswerter machen, muss jedoch die sehr unterschiedlichen Mobilitätsbedürfnisse der Bevölkerung berücksichtigen",
+        "benefit": "Ein verlässlicher Umweltverbund aus Bahn, Bus, Rad- und Fußverkehr kann Lärm mindern, Flächen freisetzen und soziale Teilhabe verbessern",
+        "risk": "Restriktionen für den Autoverkehr wirken ungerecht, wenn attraktive Alternativen fehlen oder ländliche Regionen unzureichend angebunden sind",
+        "example": "Eine Pendlerin mit Schichtdienst kann einen Arbeitsplatz am Stadtrand nicht erreichen, wenn der letzte Bus vor Ende ihrer Arbeitszeit fährt",
+        "mechanism": "Verkehrsmittelwahl ist häufig weniger Ausdruck individueller Einstellung als Folge von Infrastruktur, Zeitbudget und räumlicher Lage",
+        "response": "Taktverdichtung, sichere Radwege, barrierefreie Haltestellen und abgestimmte Anschlüsse müssen gemeinsam geplant werden",
+        "outlook": "Eine tragfähige Verkehrswende misst sich daran, ob nachhaltige Mobilität im Alltag tatsächlich praktikabler wird"
+      },
+      {
+        "title": "Wem gehört der öffentliche Raum?",
+        "focus": "Straßen, Plätze und Grünflächen sind begrenzte öffentliche Ressourcen, deren Nutzung unterschiedliche Interessen und Machtverhältnisse sichtbar macht",
+        "benefit": "Eine ausgewogene Gestaltung kann Begegnung fördern, lokale Wirtschaft unterstützen und Aufenthalt statt bloßer Durchfahrt ermöglichen",
+        "risk": "Wenn Parkplätze und kommerzielle Nutzungen dominieren, werden Kinder, ältere Menschen und Personen mit eingeschränkter Mobilität häufig an den Rand gedrängt",
+        "example": "Ein zentraler Platz bietet zahlreiche Stellflächen, aber kaum Sitzgelegenheiten, Schatten oder sichere Querungsmöglichkeiten",
+        "mechanism": "Planungsentscheidungen verteilen nicht nur Fläche, sondern auch Sicherheit, Sichtbarkeit und Zugang zu städtischen Angeboten",
+        "response": "Beteiligungsverfahren, Verkehrsberuhigung und barrierefreie Gestaltung sollten die tatsächlichen Nutzungsbedürfnisse verschiedener Gruppen berücksichtigen",
+        "outlook": "Öffentlicher Raum ist dann gerecht, wenn er nicht nur erreichbar, sondern für unterschiedliche Menschen nutzbar ist"
+      },
+      {
+        "title": "Mobilität als Frage sozialer Gerechtigkeit",
+        "focus": "Mobilität ermöglicht den Zugang zu Arbeit, Bildung, medizinischer Versorgung und sozialen Beziehungen und ist damit eine Voraussetzung gesellschaftlicher Teilhabe",
+        "benefit": "Bezahlbare und verlässliche Verkehrsangebote erweitern Handlungsspielräume und können regionale Nachteile ausgleichen",
+        "risk": "Hohe Ticketpreise, dünne Taktung und fehlende Barrierefreiheit erzeugen Mobilitätsarmut, die sich auf andere Lebensbereiche überträgt",
+        "example": "Eine Familie verzichtet auf Freizeitangebote und bestimmte Arzttermine, weil Verbindungen selten fahren und mehrere Umstiege erforderlich sind",
+        "mechanism": "Mobilitätskosten bestehen nicht nur aus Geld, sondern auch aus Zeit, Planungsaufwand und dem Risiko, Anschlüsse zu verpassen",
+        "response": "Sozialtarife, integrierte Verkehrsplanung und eine Grundversorgung auch außerhalb dichter Ballungsräume sind zentrale Stellschrauben",
+        "outlook": "Gerechte Mobilität bedeutet nicht identische Wege für alle, sondern einen realistischen Zugang zu wichtigen Lebensbereichen"
+      }
+    ]
+  },
+  {
+    "id": "migration",
+    "words": [
+      [
+        "die Anerkennungspraxis",
+        "Substantiv, feminin",
+        "ممارسات الاعتراف بالمؤهلات",
+        "Eine transparente Anerkennungspraxis erleichtert berufliche Integration.",
+        "تسهل ممارسات الاعتراف الشفافة الاندماج المهني."
+      ],
+      [
+        "die Zugehörigkeit",
+        "Substantiv, feminin",
+        "الانتماء",
+        "Zugehörigkeit entsteht durch Teilhabe und wechselseitige Anerkennung.",
+        "ينشأ الانتماء من المشاركة والاعتراف المتبادل."
+      ],
+      [
+        "die Fachkräfteabwanderung",
+        "Substantiv, feminin",
+        "هجرة الكفاءات إلى الخارج",
+        "Fachkräfteabwanderung kann Versorgungslücken verschärfen.",
+        "قد تؤدي هجرة الكفاءات إلى تفاقم نقص الخدمات."
+      ],
+      [
+        "die Zugangshürde",
+        "Substantiv, feminin",
+        "عائق أمام الوصول أو المشاركة",
+        "Komplexe Verfahren bilden eine erhebliche Zugangshürde.",
+        "تشكل الإجراءات المعقدة عائقًا كبيرًا أمام الوصول."
+      ],
+      [
+        "die Mehrfachzugehörigkeit",
+        "Substantiv, feminin",
+        "تعدد الانتماءات",
+        "Mehrfachzugehörigkeit ist in einer mobilen Gesellschaft normal.",
+        "تعدد الانتماءات أمر طبيعي في مجتمع كثير التنقل."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Integration als wechselseitiger Prozess",
+        "focus": "Integration wird häufig als Anpassungsleistung Zugewanderter beschrieben, obwohl gesellschaftliche Teilhabe ebenso von Institutionen und Aufnahmegesellschaft abhängt",
+        "benefit": "Sprachliche, berufliche und soziale Teilhabe eröffnet neue Perspektiven und kann gesellschaftliche Ressourcen besser erschließen",
+        "risk": "Einseitige Erwartungen verkennen strukturelle Zugangshürden und schreiben Verantwortung für misslingende Integration ausschließlich Einzelnen zu",
+        "example": "Eine qualifizierte Fachkraft findet trotz guter Deutschkenntnisse keine Beschäftigung, weil Abschlüsse nicht anerkannt und berufliche Erfahrungen kaum berücksichtigt werden",
+        "mechanism": "Bürokratische Komplexität, Diskriminierung und fehlende Netzwerke können Potenziale entwerten, bevor individuelle Fähigkeiten sichtbar werden",
+        "response": "Transparente Anerkennungsverfahren, Begegnungsräume und diversitätssensible Institutionen sollten den Prozess auf beiden Seiten unterstützen",
+        "outlook": "Integration gelingt nachhaltiger, wenn Zugehörigkeit nicht an vollständige kulturelle Anpassung geknüpft wird"
+      },
+      {
+        "title": "Fachkräftemigration: Chancen und Folgen für Herkunfts- und Zielländer",
+        "focus": "Internationale Fachkräftemigration kann Engpässe in Zielländern lindern, wirft aber zugleich Fragen globaler Verteilungsgerechtigkeit auf",
+        "benefit": "Zuwandernde Fachkräfte stärken Versorgung, Innovation und wirtschaftliche Handlungsfähigkeit, während individuelle Lebensperspektiven erweitert werden",
+        "risk": "Wenn Herkunftsländer erhebliche Investitionen in Ausbildung verlieren, ohne dass Ausgleichsmechanismen bestehen, können bestehende Versorgungslücken wachsen",
+        "example": "Ein Gesundheitssystem bildet Ärztinnen und Ärzte aus, während ein anderes Land durch gezielte Anwerbung kurzfristig Personal gewinnt",
+        "mechanism": "Arbeitsmigration folgt ungleichen Lohn-, Sicherheits- und Karrierechancen und ist daher nicht als völlig freier Austausch zu betrachten",
+        "response": "Faire Rekrutierungsstandards, Ausbildungskooperationen und die Anerkennung ausländischer Qualifikationen können beiderseitigen Nutzen fördern",
+        "outlook": "Eine ethisch vertretbare Fachkräftepolitik muss individuelle Freizügigkeit respektieren und zugleich die Folgen für Herkunftsregionen berücksichtigen"
+      },
+      {
+        "title": "Zwischen Herkunft und Zugehörigkeit",
+        "focus": "Mehrfachzugehörigkeit ist für viele Menschen gelebte Realität und lässt sich nicht auf eine eindeutige nationale oder kulturelle Identität reduzieren",
+        "benefit": "Transnationale Bindungen können Sprachkenntnisse, Perspektivenvielfalt und kulturelle Vermittlung fördern",
+        "risk": "Erwartungen eindeutiger Loyalität setzen Menschen unter Rechtfertigungsdruck und verkennen die Wandelbarkeit persönlicher Identität",
+        "example": "Eine junge Erwachsene fühlt sich mehreren Ländern verbunden, wird aber in unterschiedlichen Situationen aufgefordert, sich für eine Seite zu entscheiden",
+        "mechanism": "Zugehörigkeit entsteht in Beziehungen und Alltagserfahrungen; sie lässt sich nicht verlässlich an Namen, Herkunft oder Pass ablesen",
+        "response": "Institutionen sollten Mehrfachzugehörigkeit anerkennen und Zugänge zu Bildung, Arbeit und politischer Beteiligung unabhängig von stereotypen Zuschreibungen gestalten",
+        "outlook": "Eine pluralistische Gesellschaft gewinnt, wenn Identität als biografisch vielschichtig und nicht als Entweder-oder verstanden wird"
+      }
+    ]
+  },
+  {
+    "id": "senioren",
+    "words": [
+      [
+        "der demografische Wandel",
+        "Substantiv, maskulin",
+        "التغير الديموغرافي والسكاني",
+        "Der demografische Wandel verändert die Pflegeinfrastruktur.",
+        "يغير التحول الديموغرافي بنية خدمات الرعاية."
+      ],
+      [
+        "die Versorgungslücke",
+        "Substantiv, feminin",
+        "فجوة في توفير الخدمات",
+        "In ländlichen Regionen drohen Versorgungslücken.",
+        "تهدد فجوات الخدمات المناطق الريفية."
+      ],
+      [
+        "die Angehörigenpflege",
+        "Substantiv, feminin",
+        "رعاية أفراد الأسرة لكبار السن",
+        "Angehörigenpflege braucht Entlastungsangebote.",
+        "تحتاج رعاية الأقارب إلى خدمات تخفيف العبء."
+      ],
+      [
+        "die Altersarmut",
+        "Substantiv, feminin",
+        "الفقر في سن الشيخوخة",
+        "Unterbrochene Erwerbsbiografien erhöhen das Risiko von Altersarmut.",
+        "تزيد المسارات المهنية المتقطعة خطر الفقر في الشيخوخة."
+      ],
+      [
+        "die Sorgeinfrastruktur",
+        "Substantiv, feminin",
+        "البنية التحتية لخدمات الرعاية",
+        "Eine tragfähige Sorgeinfrastruktur entlastet Familien.",
+        "تخفف بنية الرعاية المستدامة العبء عن الأسر."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Eine alternde Gesellschaft: Herausforderung oder Chance?",
+        "focus": "Die steigende Lebenserwartung verändert Altersstrukturen und stellt soziale Sicherung, Arbeitsmarkt und kommunale Infrastruktur vor neue Anforderungen",
+        "benefit": "Erfahrungswissen älterer Menschen kann gesellschaftlich nutzbar bleiben, wenn Teilhabe und altersgerechte Beschäftigung ermöglicht werden",
+        "risk": "Eine verkürzte Debatte, die ältere Menschen vor allem als Kostenfaktor betrachtet, übersieht ihre vielfältigen Beiträge und verschärft Generationenkonflikte",
+        "example": "Ein Betrieb verliert beim Renteneintritt langjähriger Beschäftigter Erfahrungswissen, weil Übergabe und generationenübergreifende Zusammenarbeit nicht organisiert wurden",
+        "mechanism": "Demografische Folgen entstehen nicht allein durch Alterszahlen, sondern durch die Art, wie Erwerbsarbeit, Pflege und soziale Sicherung institutionell gestaltet sind",
+        "response": "Flexible Übergänge in den Ruhestand, lebenslanges Lernen und barrierearme öffentliche Räume können Potenziale besser erschließen",
+        "outlook": "Eine alternde Gesellschaft ist gestaltbar, sofern sie Altersgruppen nicht gegeneinander ausspielt, sondern ihre wechselseitigen Ressourcen berücksichtigt"
+      },
+      {
+        "title": "Pflege zwischen familiärer Verantwortung und staatlicher Aufgabe",
+        "focus": "Pflegebedürftigkeit betrifft Familien unmittelbar, ist angesichts demografischer Veränderungen jedoch zugleich eine zentrale öffentliche Gestaltungsaufgabe",
+        "benefit": "Angehörigenpflege kann persönliche Bindungen erhalten und individuelle Wünsche berücksichtigen",
+        "risk": "Ohne professionelle Entlastung führt sie häufig zu Überlastung, Einkommensverlusten und einer ungleichen Verteilung unbezahlter Sorgearbeit",
+        "example": "Eine Tochter reduziert ihre Arbeitszeit, um einen Elternteil zu pflegen, während Beratungsangebote, Kurzzeitpflege und finanzielle Unterstützung schwer zugänglich sind",
+        "mechanism": "Die Verlagerung öffentlicher Aufgaben in private Haushalte macht Pflegekosten statistisch weniger sichtbar, beseitigt sie aber keineswegs",
+        "response": "Ausreichende Pflegedienste, flexible Freistellungen und niedrigschwellige Beratung müssen Angehörige unterstützen und professionelle Pflegeberufe aufwerten",
+        "outlook": "Pflege ist weder reine Privatsache noch ausschließlich staatliche Aufgabe; sie verlangt eine verlässliche Verantwortungsteilung"
+      },
+      {
+        "title": "Einsamkeit im Alter und Wege zu mehr gesellschaftlicher Teilhabe",
+        "focus": "Einsamkeit im Alter ist nicht zwangsläufig eine Folge des Lebensalters, sondern entsteht häufig aus dem Zusammenspiel von Mobilität, Gesundheit und sozialen Gelegenheiten",
+        "benefit": "Nachbarschaftsangebote, Begegnungsorte und digitale Zugänge können Beziehungen erhalten und neue Kontakte ermöglichen",
+        "risk": "Einzelne Freizeitangebote greifen zu kurz, wenn Menschen wegen Armut, eingeschränkter Beweglichkeit oder fehlender Barrierefreiheit nicht teilnehmen können",
+        "example": "Ein älterer Mensch lebt in einer Wohnung ohne Aufzug und verzichtet zunehmend auf Treffen, obwohl im Stadtteil ein vielfältiges Vereinsleben existiert",
+        "mechanism": "Soziale Isolation wird oft erst sichtbar, wenn alltägliche Kontaktmöglichkeiten bereits über längere Zeit weggebrochen sind",
+        "response": "Aufsuchende Arbeit, barrierefreie Mobilität und generationenübergreifende Projekte sollten an vorhandene Lebenswelten anknüpfen",
+        "outlook": "Teilhabe entsteht nicht durch Angebote allein, sondern durch erreichbare und sozial anschlussfähige Gelegenheiten"
+      }
+    ]
+  },
+  {
+    "id": "sprache",
+    "words": [
+      [
+        "der Sprachwandel",
+        "Substantiv, maskulin",
+        "التغير اللغوي",
+        "Sprachwandel ist ein normaler Bestandteil lebendiger Sprachen.",
+        "التغير اللغوي جزء طبيعي من اللغات الحية."
+      ],
+      [
+        "die Sprachvarietät",
+        "Substantiv, feminin",
+        "تنوع أو شكل من أشكال اللغة",
+        "Dialekte sind eigenständige Sprachvarietäten.",
+        "اللهجات أشكال لغوية مستقلة."
+      ],
+      [
+        "die Registerkompetenz",
+        "Substantiv, feminin",
+        "القدرة على اختيار المستوى اللغوي المناسب",
+        "Registerkompetenz ermöglicht situationsgerechte Kommunikation.",
+        "تتيح كفاءة السجل اللغوي التواصل المناسب للموقف."
+      ],
+      [
+        "die Sprachprestigehierarchie",
+        "Substantiv, feminin",
+        "تراتب المكانة الاجتماعية للغات",
+        "Sprachprestigehierarchien beeinflussen Bildungswege.",
+        "تؤثر تراتبيات المكانة اللغوية في المسارات التعليمية."
+      ],
+      [
+        "die Mehrsprachigkeit",
+        "Substantiv, feminin",
+        "تعدد اللغات",
+        "Mehrsprachigkeit erweitert kommunikative Handlungsspielräume.",
+        "يوسع تعدد اللغات إمكانات التواصل."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Mehrsprachigkeit: Bereicherung oder Herausforderung?",
+        "focus": "Mehrsprachigkeit ist in vielen Familien und Gesellschaften alltäglich, wird institutionell aber noch immer uneinheitlich bewertet",
+        "benefit": "Der Wechsel zwischen Sprachen kann Perspektivenvielfalt fördern und den Zugang zu unterschiedlichen Wissens- und Erfahrungsräumen erleichtern",
+        "risk": "Wenn Bildungseinrichtungen Familiensprachen abwerten, können Ressourcen unsichtbar werden und Zugehörigkeitskonflikte entstehen",
+        "example": "Ein Kind verwendet zu Hause mehrere Sprachen, darf im Unterricht aber nur eine davon einsetzen, obwohl der Sprachvergleich das Verständnis unterstützen könnte",
+        "mechanism": "Sprachprestigehierarchien entscheiden häufig darüber, welche Mehrsprachigkeit als Bildungsvorteil und welche als Defizit interpretiert wird",
+        "response": "Durchgängige Sprachbildung, qualifizierte Diagnostik und eine wertschätzende Einbindung familiärer Sprachen können Kompetenzen sichtbar machen",
+        "outlook": "Mehrsprachigkeit wird zur Ressource, wenn sie gefördert und nicht nach gesellschaftlichem Prestige sortiert wird"
+      },
+      {
+        "title": "Wie verändert sich unsere Sprache im digitalen Zeitalter?",
+        "focus": "Digitale Kommunikation beschleunigt Sprachwandel und verändert Textsorten, Gesprächsregeln und Erwartungen an schriftliche Verständigung",
+        "benefit": "Neue Ausdrucksformen ermöglichen schnelle, kreative und situationsnahe Kommunikation über räumliche Distanzen hinweg",
+        "risk": "Die Gleichsetzung informeller Online-Sprache mit allgemeinem Sprachverfall übersieht funktionale Unterschiede zwischen Registern und Kommunikationssituationen",
+        "example": "Eine knappe Nachricht im Gruppenchat folgt anderen Konventionen als eine wissenschaftliche Stellungnahme oder ein behördliches Schreiben",
+        "mechanism": "Plattformen beeinflussen Sichtbarkeit und Verbreitung sprachlicher Formen, während Nutzer ihre Ausdrucksweise flexibel an Adressaten anpassen",
+        "response": "Sprachbildung sollte Registerkompetenz und Textsortenwissen vermitteln, statt einzelne digitale Formen pauschal zu verurteilen",
+        "outlook": "Sprachliche Qualität zeigt sich nicht in einer einzigen Norm, sondern in der Fähigkeit, präzise und adressatengerecht zu kommunizieren"
+      },
+      {
+        "title": "Akzent und Identität: Wie stark prägt Sprache unsere Wahrnehmung?",
+        "focus": "Akzente sind hörbare Hinweise auf Sprachbiografien, werden sozial jedoch häufig mit Kompetenz, Herkunft oder Zugehörigkeit verknüpft",
+        "benefit": "Akzentvielfalt kann kulturelle Erfahrungen sichtbar machen und Kommunikation um unterschiedliche Perspektiven bereichern",
+        "risk": "Vorurteile gegenüber bestimmten Sprechweisen können berufliche Chancen beeinträchtigen und Menschen zu unnötiger sprachlicher Selbstkorrektur drängen",
+        "example": "Eine fachlich hochqualifizierte Person wird in einem Bewerbungsgespräch wegen ihrer Aussprache kritischer beurteilt als eine Person mit vertrautem regionalem Akzent",
+        "mechanism": "Hörerurteile beruhen nicht ausschließlich auf Verständlichkeit, sondern auch auf erlernten Prestigevorstellungen und sozialen Stereotypen",
+        "response": "Bewertungen sollten Verständlichkeit und fachliche Leistung von bloßer Akzentnähe trennen und diskriminierungssensible Maßstäbe etablieren",
+        "outlook": "Ein Akzent ist kein zuverlässiger Maßstab für Intelligenz, Bildung oder berufliche Eignung"
+      }
+    ]
+  },
+  {
+    "id": "arbeitslos",
+    "words": [
+      [
+        "die Erwerbsbiografie",
+        "Substantiv, feminin",
+        "المسار المهني والوظيفي",
+        "Eine unterbrochene Erwerbsbiografie kann die Altersvorsorge beeinträchtigen.",
+        "قد يؤثر انقطاع المسار المهني في معاش التقاعد."
+      ],
+      [
+        "die Langzeitarbeitslosigkeit",
+        "Substantiv, feminin",
+        "البطالة طويلة الأمد",
+        "Langzeitarbeitslosigkeit kann soziale Isolation verstärken.",
+        "قد تعزز البطالة طويلة الأمد العزلة الاجتماعية."
+      ],
+      [
+        "die Beschäftigungsfähigkeit",
+        "Substantiv, feminin",
+        "القابلية للتوظيف",
+        "Weiterbildung kann die Beschäftigungsfähigkeit stärken.",
+        "قد يعزز التدريب المستمر القابلية للتوظيف."
+      ],
+      [
+        "die Wiedereingliederung",
+        "Substantiv, feminin",
+        "إعادة الإدماج في سوق العمل",
+        "Wiedereingliederung benötigt individuelle Begleitung.",
+        "تحتاج إعادة الإدماج إلى مرافقة فردية."
+      ],
+      [
+        "die Qualifikationsentwertung",
+        "Substantiv, feminin",
+        "تراجع قيمة المؤهلات بمرور الوقت",
+        "Lange Erwerbspausen können zur Qualifikationsentwertung führen.",
+        "قد تؤدي فترات الانقطاع الطويلة إلى تراجع قيمة المؤهلات."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Arbeitslosigkeit als strukturelle Herausforderung",
+        "focus": "Arbeitslosigkeit ist nicht ausschließlich das Ergebnis individueller Entscheidungen, sondern hängt eng mit Konjunktur, Qualifikationsstruktur und regionalen Bedingungen zusammen",
+        "benefit": "Gezielte Vermittlung und Weiterbildung können vorhandene Kompetenzen erschließen und den Übergang in Beschäftigung erleichtern",
+        "risk": "Einseitige Aktivierungspolitik kann strukturelle Engpässe individualisieren und Betroffene unter Druck setzen, kurzfristig jede beliebige Tätigkeit anzunehmen",
+        "example": "Eine Fachkraft findet in einer strukturschwachen Region keine passende Stelle, obwohl sie über aktuelle Qualifikationen und hohe Arbeitsbereitschaft verfügt",
+        "mechanism": "Wenn Stellenangebot, Qualifikationsprofil und Wohnort nicht zusammenpassen, lässt sich Arbeitslosigkeit nicht durch Motivation allein überwinden",
+        "response": "Regionale Förderprogramme, Mobilitätshilfen und passgenaue Weiterbildung sollten mit einer realistischen Arbeitsmarktanalyse verbunden werden",
+        "outlook": "Nachhaltige Beschäftigungspolitik muss sowohl individuelle Unterstützung als auch strukturelle Ursachen berücksichtigen"
+      },
+      {
+        "title": "Langzeitarbeitslosigkeit und gesellschaftliche Teilhabe",
+        "focus": "Langzeitarbeitslosigkeit wirkt über den Einkommensverlust hinaus und kann soziale Beziehungen, Selbstvertrauen und gesellschaftliche Sichtbarkeit beeinträchtigen",
+        "benefit": "Individuelle Beratung und stabile Beschäftigungsangebote können Tagesstruktur und berufliche Perspektiven wiederherstellen",
+        "risk": "Stigmatisierung und wiederholte erfolglose Bewerbungen verstärken Rückzug und erschweren den Zugang zu Netzwerken",
+        "example": "Nach mehreren Jahren ohne Beschäftigung wird eine Bewerberin trotz relevanter früherer Berufserfahrung kaum noch zu Gesprächen eingeladen",
+        "mechanism": "Qualifikationsentwertung, gesundheitliche Belastungen und negative Zuschreibungen können sich gegenseitig verstärken",
+        "response": "Längerfristige Begleitung, sozialversicherungspflichtige Übergangsangebote und psychosoziale Unterstützung sollten miteinander verzahnt werden",
+        "outlook": "Arbeitsmarktintegration gelingt nachhaltiger, wenn Menschen nicht auf eine Lücke im Lebenslauf reduziert werden"
+      },
+      {
+        "title": "Weiterbildung als Chance auf dem Arbeitsmarkt",
+        "focus": "Weiterbildung gilt als Antwort auf technologischen Wandel, doch ihr Nutzen hängt von Qualität, Zugänglichkeit und Anerkennung der erworbenen Kompetenzen ab",
+        "benefit": "Praxisnahe Qualifizierung kann berufliche Wechsel ermöglichen und Beschäftigungsfähigkeit langfristig sichern",
+        "risk": "Unübersichtliche Angebote und fehlende Freistellung erschweren besonders Beschäftigten mit niedrigen Einkommen die Teilnahme",
+        "example": "Ein Arbeitnehmer soll digitale Kompetenzen erwerben, kann aber wegen Schichtdienst und Betreuungspflichten keinen Kurs regelmäßig besuchen",
+        "mechanism": "Weiterbildungsentscheidungen sind eng mit Zeitressourcen, finanzieller Sicherheit und betrieblichen Aufstiegschancen verbunden",
+        "response": "Beratung, modulare Lernformate, finanzielle Förderung und anerkannte Abschlüsse müssen systematisch zusammenwirken",
+        "outlook": "Lebenslanges Lernen ist nur dann eine reale Chance, wenn es nicht zur privaten Zusatzbelastung wird"
+      }
+    ]
+  },
+  {
+    "id": "ki",
+    "words": [
+      [
+        "die Rechenschaftsfähigkeit",
+        "Substantiv, feminin",
+        "القابلية للمساءلة",
+        "Automatisierte Systeme benötigen klare Rechenschaftsstrukturen.",
+        "تحتاج الأنظمة الآلية إلى هياكل واضحة للمساءلة."
+      ],
+      [
+        "die Verzerrungsanfälligkeit",
+        "Substantiv, feminin",
+        "القابلية للتحيز والتشويه",
+        "Datensätze können eine erhebliche Verzerrungsanfälligkeit aufweisen.",
+        "قد تكون مجموعات البيانات عرضة للتحيز بدرجة كبيرة."
+      ],
+      [
+        "die Nachvollziehbarkeit",
+        "Substantiv, feminin",
+        "إمكانية تتبع القرار وفهم أسبابه",
+        "Nachvollziehbarkeit ist bei sensiblen Entscheidungen unerlässlich.",
+        "تُعد إمكانية فهم أسباب القرار ضرورية."
+      ],
+      [
+        "die Automatisierungsdividende",
+        "Substantiv, feminin",
+        "المكسب الناتج عن الأتمتة",
+        "Die Automatisierungsdividende sollte gesellschaftlich verteilt werden.",
+        "ينبغي توزيع مكاسب الأتمتة على المجتمع."
+      ],
+      [
+        "die Verantwortungsdiffusion",
+        "Substantiv, feminin",
+        "تشتت المسؤولية",
+        "Automatisierte Abläufe können Verantwortungsdiffusion begünstigen.",
+        "قد تؤدي العمليات الآلية إلى تشتت المسؤولية."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "KI als Motor des gesellschaftlichen Wandels",
+        "focus": "Künstliche Intelligenz verändert nicht nur einzelne Arbeitsabläufe, sondern zunehmend die Verteilung von Wissen, Entscheidungsmacht und wirtschaftlicher Wertschöpfung",
+        "benefit": "Mustererkennung und Automatisierung können Forschung beschleunigen, Ressourcen effizienter einsetzen und repetitive Tätigkeiten reduzieren",
+        "risk": "Produktivitätsgewinne verteilen sich nicht automatisch gerecht und können bestehende Machtkonzentrationen verstärken",
+        "example": "Ein Unternehmen führt ein KI-System ein, das Personalplanung optimiert, während Beschäftigte kaum Einfluss auf Kriterien und Folgen der Bewertung haben",
+        "mechanism": "Technische Leistungsfähigkeit wird häufig mit gesellschaftlicher Neutralität verwechselt, obwohl Trainingsdaten, Zielvorgaben und Einsatzkontexte menschliche Wertentscheidungen enthalten",
+        "response": "Transparenz, Beteiligung und eine Folgenabschätzung vor dem Einsatz sensibler Systeme sollten verbindliche Bestandteile der Einführung sein",
+        "outlook": "KI wird gesellschaftlich gestaltbar, wenn Effizienzgewinne mit Rechenschaft und fairer Verteilung verbunden werden"
+      },
+      {
+        "title": "Zwischen Effizienz und Kontrollverlust",
+        "focus": "Automatisierte Systeme versprechen präzise und schnelle Entscheidungen, können aber dort problematisch werden, wo ihre Funktionsweise kaum nachvollziehbar ist",
+        "benefit": "Unter klaren Bedingungen können algorithmische Verfahren große Datenmengen konsistent auswerten und menschliche Fehler reduzieren",
+        "risk": "Intransparente Modelle können Verzerrungen reproduzieren und Verantwortlichkeit zwischen Entwicklern, Betreibern und Nutzern auflösen",
+        "example": "Ein Bewerbungsfilter sortiert Kandidaturen aus, ohne dass Betroffene erfahren, welche Kriterien maßgeblich waren oder wie sie eine Entscheidung anfechten können",
+        "mechanism": "Die Verantwortungsdiffusion entsteht, wenn technische Empfehlungen als objektive Tatsachen behandelt und menschliche Prüfpflichten zurückgenommen werden",
+        "response": "Dokumentation, unabhängige Audits, menschliche Überprüfung und verständliche Beschwerdewege sind bei folgenreichen Entscheidungen unverzichtbar",
+        "outlook": "Effizienz ist kein hinreichendes Legitimitätskriterium; entscheidend bleibt, ob Entscheidungen begründet und korrigiert werden können"
+      },
+      {
+        "title": "Wem gehört die Zukunft der Arbeit?",
+        "focus": "Die Automatisierung verschiebt Tätigkeitsprofile und wirft die Frage auf, wer über Produktivitätsgewinne und berufliche Übergänge entscheidet",
+        "benefit": "KI kann Beschäftigte von Routinen entlasten und neue Tätigkeitsfelder in Analyse, Betreuung und Systemgestaltung eröffnen",
+        "risk": "Ohne Weiterbildung und Mitbestimmung können Qualifikationsanforderungen schneller steigen, als Beschäftigte sich anpassen können",
+        "example": "Ein Betrieb automatisiert die Auftragsbearbeitung und erwartet von bisherigen Sachbearbeitern kurzfristig komplexe Datenanalyse, ohne Lernzeit bereitzustellen",
+        "mechanism": "Die Automatisierungsdividende hängt nicht allein von Technologie ab, sondern von Eigentumsverhältnissen, Tarifstrukturen und betrieblicher Gestaltung",
+        "response": "Weiterbildungsrechte, Mitbestimmung und faire Übergangsmodelle sollten schon vor der Einführung neuer Systeme vereinbart werden",
+        "outlook": "Die Zukunft der Arbeit wird nicht von Algorithmen allein bestimmt, sondern von den institutionellen Entscheidungen rund um ihren Einsatz"
+      }
+    ]
+  },
+  {
+    "id": "global",
+    "words": [
+      [
+        "die Lieferkettenresilienz",
+        "Substantiv, feminin",
+        "مرونة سلاسل الإمداد",
+        "Lieferkettenresilienz verlangt alternative Bezugsquellen.",
+        "تتطلب مرونة سلاسل الإمداد مصادر توريد بديلة."
+      ],
+      [
+        "die Interdependenz",
+        "Substantiv, feminin",
+        "الاعتماد المتبادل",
+        "Globale Interdependenz erhöht die Reichweite lokaler Krisen.",
+        "يزيد الاعتماد العالمي المتبادل من تأثير الأزمات المحلية."
+      ],
+      [
+        "die Wertschöpfungskette",
+        "Substantiv, feminin",
+        "سلسلة خلق القيمة والإنتاج",
+        "Die Wertschöpfungskette umfasst zahlreiche Länder.",
+        "تشمل سلسلة خلق القيمة دولًا عديدة."
+      ],
+      [
+        "die Handelsverflechtung",
+        "Substantiv, feminin",
+        "التشابك التجاري",
+        "Handelsverflechtungen schaffen gegenseitige Abhängigkeiten.",
+        "تنشئ الروابط التجارية أوجه اعتماد متبادل."
+      ],
+      [
+        "die Standortkonkurrenz",
+        "Substantiv, feminin",
+        "المنافسة بين المواقع الاقتصادية",
+        "Standortkonkurrenz beeinflusst Löhne und Umweltstandards.",
+        "تؤثر المنافسة بين المواقع في الأجور والمعايير البيئية."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Eine vernetzte Welt mit ungleichen Chancen",
+        "focus": "Globalisierung verbindet Märkte, Wissensräume und Arbeitskräfte, verteilt ihre Erträge jedoch räumlich und sozial höchst ungleich",
+        "benefit": "Internationale Arbeitsteilung kann Preise senken, Spezialisierung fördern und Zugang zu Technologien erweitern",
+        "risk": "Machtasymmetrien entlang globaler Wertschöpfungsketten ermöglichen es wirtschaftlich starken Akteuren, Kosten auf schwächere Regionen abzuwälzen",
+        "example": "Ein Markenunternehmen erzielt hohe Margen, während Zulieferbetriebe unter engem Preisdruck und Beschäftigte unter unsicheren Arbeitsbedingungen stehen",
+        "mechanism": "Die Endpreise spiegeln ökologische und soziale Folgekosten häufig nicht wider, weil diese externalisiert oder entlang der Lieferkette unsichtbar gemacht werden",
+        "response": "Transparente Lieferketten, durchsetzbare Arbeitsstandards und faire Handelsbedingungen sollten wirtschaftliche Verflechtung flankieren",
+        "outlook": "Globale Vernetzung wird erst dann breit legitimierbar, wenn Chancen und Lasten nachvollziehbarer verteilt werden"
+      },
+      {
+        "title": "Globalisierung und lokale Identität",
+        "focus": "Globale kulturelle Einflüsse erweitern Lebenswelten, verändern aber zugleich lokale Traditionen und Vorstellungen von Zugehörigkeit",
+        "benefit": "Kultureller Austausch kann starre Deutungsmuster aufbrechen und neue Formen kreativer Zusammenarbeit hervorbringen",
+        "risk": "Eine rein kommerzielle Vereinheitlichung kann lokale Ausdrucksformen verdrängen und kulturelle Vielfalt auf vermarktbare Symbole reduzieren",
+        "example": "Ein historisches Stadtviertel wird touristisch aufgewertet, während alltägliche Geschäfte verschwinden und langjährige Bewohner die Mieten nicht mehr tragen können",
+        "mechanism": "Kulturelle Veränderung ist selten einseitig; entscheidend ist, wer über Sichtbarkeit, Räume und wirtschaftlichen Nutzen verfügt",
+        "response": "Kulturförderung, bezahlbare Räume und lokale Beteiligung können Austausch ermöglichen, ohne gewachsene Strukturen zu entwerten",
+        "outlook": "Lokale Identität bleibt lebendig, wenn sie offen für Veränderung ist und dennoch über eigene Gestaltungsräume verfügt"
+      },
+      {
+        "title": "Lieferketten zwischen Effizienz und Verantwortung",
+        "focus": "Globale Lieferketten optimieren Kosten und Verfügbarkeit, machen Unternehmen jedoch anfällig für Krisen und schwer kontrollierbare Produktionsbedingungen",
+        "benefit": "Internationale Beschaffung kann Spezialisierung ermöglichen und Produkte zu wettbewerbsfähigen Preisen verfügbar machen",
+        "risk": "Geografische Konzentration, mangelnde Transparenz und niedrige Standards erhöhen das Risiko von Ausfällen und Rechtsverletzungen",
+        "example": "Ein Engpass bei einem spezialisierten Bauteil legt die Produktion in mehreren Ländern lahm, obwohl Endhersteller ihre direkten Lieferanten gut kennen",
+        "mechanism": "Je länger die Lieferkette, desto schwieriger wird es, Vorlieferanten, Rohstoffherkunft und tatsächliche Arbeitsbedingungen zuverlässig nachzuvollziehen",
+        "response": "Diversifizierung, Sorgfaltspflichten und partnerschaftliche Lieferantenentwicklung können Resilienz und Verantwortung miteinander verbinden",
+        "outlook": "Effizienz darf nicht mit minimalen Lagerbeständen und maximaler Abhängigkeit verwechselt werden"
+      }
+    ]
+  },
+  {
+    "id": "gesund",
+    "words": [
+      [
+        "die Gesundheitskompetenz",
+        "Substantiv, feminin",
+        "الثقافة أو الكفاءة الصحية",
+        "Gesundheitskompetenz erleichtert informierte Entscheidungen.",
+        "تسهل الثقافة الصحية اتخاذ قرارات واعية."
+      ],
+      [
+        "die Präventionsorientierung",
+        "Substantiv, feminin",
+        "التوجه نحو الوقاية",
+        "Präventionsorientierung kann Folgekosten reduzieren.",
+        "قد يقلل التوجه الوقائي التكاليف اللاحقة."
+      ],
+      [
+        "die Risikowahrnehmung",
+        "Substantiv, feminin",
+        "إدراك المخاطر",
+        "Risikowahrnehmung hängt auch von medialer Darstellung ab.",
+        "يرتبط إدراك المخاطر أيضًا بالطريقة الإعلامية في العرض."
+      ],
+      [
+        "die Gesundheitsdeterminante",
+        "Substantiv, feminin",
+        "عامل محدد للصحة",
+        "Einkommen zählt zu den sozialen Gesundheitsdeterminanten.",
+        "يُعد الدخل من المحددات الاجتماعية للصحة."
+      ],
+      [
+        "die Informationsasymmetrie",
+        "Substantiv, feminin",
+        "عدم تماثل المعلومات",
+        "Informationsasymmetrie erschwert die Bewertung medizinischer Angebote.",
+        "يصعّب عدم تماثل المعلومات تقييم الخدمات الطبية."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Gesundheit als persönliche und öffentliche Aufgabe",
+        "focus": "Gesundheit wird häufig individualisiert, obwohl Lebensbedingungen, Einkommen, Bildung und Wohnumfeld gesundheitliche Chancen maßgeblich beeinflussen",
+        "benefit": "Eigenverantwortliche Prävention kann Krankheiten vorbeugen und Menschen zu informierten Entscheidungen befähigen",
+        "risk": "Moralische Appelle an den Lebensstil übersehen soziale Gesundheitsdeterminanten und können Betroffene für strukturelle Belastungen verantwortlich machen",
+        "example": "Eine Person soll sich ausgewogen ernähren, lebt aber in einem Gebiet mit hohen Lebensmittelpreisen und schlechter Nahversorgung",
+        "mechanism": "Gesundheitsverhalten entsteht innerhalb konkreter Handlungsspielräume und ist daher nicht unabhängig von sozialen und ökonomischen Bedingungen zu betrachten",
+        "response": "Prävention sollte medizinische Aufklärung mit zugänglichen Angeboten, gesunder Stadtplanung und sozialer Absicherung verbinden",
+        "outlook": "Gesundheitsförderung ist dann wirksam, wenn individuelle Handlungsmöglichkeiten realistisch erweitert werden"
+      },
+      {
+        "title": "Ernährung zwischen Wissen und Gewohnheit",
+        "focus": "Ernährungsentscheidungen beruhen nicht allein auf Wissen über Nährstoffe, sondern auch auf Zeitbudget, Preisstruktur, Kultur und alltäglicher Verfügbarkeit",
+        "benefit": "Eine vielfältige Ernährung kann Gesundheit fördern und zugleich regionale Wertschöpfung unterstützen",
+        "risk": "Wenn gesunde Lebensmittel teurer oder schwer erreichbar sind, bleibt Ernährungsaufklärung für manche Gruppen abstrakt",
+        "example": "Eine Schichtarbeiterin greift regelmäßig zu stark verarbeiteten Produkten, weil frische Alternativen im Umfeld fehlen und die Pausen kurz sind",
+        "mechanism": "Gewohnheiten stabilisieren sich durch Routinen und Angebotsstrukturen, während punktuelle Informationskampagnen selten ausreichen, sie zu verändern",
+        "response": "Kantinen, Schulen, kommunale Märkte und transparente Produktinformationen können gesündere Entscheidungen erleichtern",
+        "outlook": "Ernährungskompetenz verbindet Wissen mit Rahmenbedingungen, die dessen Umsetzung überhaupt ermöglichen"
+      },
+      {
+        "title": "Psychische Gesundheit im modernen Alltag",
+        "focus": "Psychische Gesundheit wird von individuellen Erfahrungen und sozialen Rahmenbedingungen gleichermaßen beeinflusst",
+        "benefit": "Offene Kommunikation und frühzeitige Unterstützung können Stigmatisierung abbauen und den Zugang zu Hilfe erleichtern",
+        "risk": "Die Vorstellung permanenter Selbstoptimierung kann normale Belastungen pathologisieren und zugleich ernsthafte Versorgungsprobleme individualisieren",
+        "example": "Eine Beschäftigte versucht Stress mit Apps zu bewältigen, obwohl die eigentliche Belastung aus chronischer Unterbesetzung und unplanbaren Arbeitszeiten entsteht",
+        "mechanism": "Niedrigschwellige Hilfen sind wichtig, können aber strukturelle Ursachen nicht ersetzen, wenn Belastungen dauerhaft bestehen bleiben",
+        "response": "Prävention, ausreichend verfügbare Beratungsangebote und gesundheitsgerechte Arbeitsbedingungen müssen zusammengedacht werden",
+        "outlook": "Psychische Gesundheit ist weder reine Privatsache noch allein Aufgabe medizinischer Institutionen"
+      }
+    ]
+  },
+  {
+    "id": "sport",
+    "words": [
+      [
+        "die Bewegungsarmut",
+        "Substantiv, feminin",
+        "قلة الحركة والنشاط البدني",
+        "Bewegungsarmut ist auch eine Frage der Stadtplanung.",
+        "قلة الحركة ترتبط أيضًا بتخطيط المدن."
+      ],
+      [
+        "die Leistungsnorm",
+        "Substantiv, feminin",
+        "معيار الأداء والإنجاز",
+        "Leistungsnormen können im Sport erheblichen Druck erzeugen.",
+        "قد تولد معايير الأداء ضغطًا كبيرًا في الرياضة."
+      ],
+      [
+        "die Teilhabeschwelle",
+        "Substantiv, feminin",
+        "العائق الذي يحد من المشاركة",
+        "Hohe Beiträge bilden für manche Familien eine Teilhabeschwelle.",
+        "تشكل الاشتراكات المرتفعة عائقًا أمام مشاركة بعض الأسر."
+      ],
+      [
+        "die Körpernorm",
+        "Substantiv, feminin",
+        "المعيار الاجتماعي لشكل الجسم",
+        "Mediale Körpernormen beeinflussen das Selbstbild Jugendlicher.",
+        "تؤثر معايير شكل الجسم الإعلامية في صورة الشباب عن أنفسهم."
+      ],
+      [
+        "die Kommerzialisierung",
+        "Substantiv, feminin",
+        "التحول إلى منطق تجاري",
+        "Die Kommerzialisierung verändert die Prioritäten des Spitzensports.",
+        "يغير التحول التجاري أولويات رياضة النخبة."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Bewegungsmangel als gesellschaftliche Herausforderung",
+        "focus": "Bewegungsmangel wird oft als persönliches Disziplinproblem diskutiert, obwohl Wohnumfeld, Arbeitszeiten und verfügbare Freiräume das Aktivitätsniveau mitbestimmen",
+        "benefit": "Bewegungsfreundliche Infrastruktur kann Gesundheit fördern und öffentliche Räume beleben",
+        "risk": "Individuelle Appelle bleiben wirkungsschwach, wenn sichere Wege, Grünflächen und bezahlbare Sportangebote fehlen",
+        "example": "Kinder verbringen viel Zeit in Innenräumen, weil stark befahrene Straßen eigenständige Wege zum Spielplatz oder Verein erschweren",
+        "mechanism": "Die gebaute Umwelt strukturiert Verhalten, indem sie manche Aktivitäten erleichtert und andere mit Zeit- oder Sicherheitsrisiken belastet",
+        "response": "Schulhöfe, sichere Radwege, wohnortnahe Bewegungsräume und niedrigschwellige Angebote sollten kommunal zusammengedacht werden",
+        "outlook": "Bewegungsförderung ist eine Querschnittsaufgabe und darf nicht allein an individuelle Motivation delegiert werden"
+      },
+      {
+        "title": "Vereinssport und soziale Integration",
+        "focus": "Sportvereine vermitteln nicht nur körperliche Fähigkeiten, sondern schaffen Zugehörigkeit, Begegnung und informelle Lerngelegenheiten",
+        "benefit": "Gemeinsame Regeln und Ziele können soziale Kontakte über Alters-, Sprach- und Herkunftsgrenzen hinweg ermöglichen",
+        "risk": "Beiträge, Ausrüstung, Leistungsdruck und informelle Zugangscodes können Menschen ausschließen, die besonders von Gemeinschaft profitieren würden",
+        "example": "Ein neu zugewandertes Kind findet im Verein Anschluss, während fehlende Übersetzung von Informationen und zusätzliche Kosten die Teilnahme der Familie erschweren",
+        "mechanism": "Integration entsteht nicht automatisch durch gemeinsame Aktivität, sondern hängt davon ab, ob Vereine Zugänge bewusst öffnen",
+        "response": "Beitragsfonds, mehrsprachige Informationen und qualifizierte Ansprechpersonen können Teilhabeschwellen abbauen",
+        "outlook": "Vereinssport entfaltet sein integratives Potenzial, wenn Offenheit organisatorisch abgesichert wird"
+      },
+      {
+        "title": "Leistungssport zwischen Förderung und Überforderung",
+        "focus": "Leistungssport verlangt Disziplin und hohe Trainingsumfänge, bewegt sich jedoch in einem Spannungsfeld zwischen Talentförderung und gesundheitlichem Schutz",
+        "benefit": "Professionelle Förderung kann außergewöhnliche Leistungen ermöglichen und jungen Menschen klare Entwicklungswege eröffnen",
+        "risk": "Frühe Spezialisierung, Erfolgsdruck und wirtschaftliche Interessen können körperliche und psychische Überlastung begünstigen",
+        "example": "Ein Nachwuchsathlet trainiert trotz Schmerzen weiter, weil ein wichtiger Wettkampf und mögliche Förderverträge bevorstehen",
+        "mechanism": "Wenn Erfolg zum dominierenden Maßstab wird, geraten langfristige Gesundheit und eigenständige Entwicklung leicht ins Hintertreffen",
+        "response": "Unabhängige medizinische Begleitung, Beschwerdewege und altersgerechte Belastungssteuerung sollten verbindlich sein",
+        "outlook": "Nachwuchsförderung ist nur dann erfolgreich, wenn sie nicht allein Medaillen, sondern auch die Entwicklung gesunder Persönlichkeiten berücksichtigt"
+      }
+    ]
+  },
+  {
+    "id": "wirtschaft",
+    "words": [
+      [
+        "die Verteilungsgerechtigkeit",
+        "Substantiv, feminin",
+        "العدالة في توزيع الموارد والمكاسب",
+        "Verteilungsgerechtigkeit prägt die Akzeptanz wirtschaftlicher Reformen.",
+        "تؤثر العدالة في التوزيع على قبول الإصلاحات الاقتصادية."
+      ],
+      [
+        "die Kaufkraft",
+        "Substantiv, feminin",
+        "القوة الشرائية",
+        "Inflation mindert die reale Kaufkraft der Haushalte.",
+        "يقلل التضخم القوة الشرائية الفعلية للأسر."
+      ],
+      [
+        "die Gewinnorientierung",
+        "Substantiv, feminin",
+        "التوجه نحو تحقيق الأرباح",
+        "Gewinnorientierung braucht einen verbindlichen Ordnungsrahmen.",
+        "يحتاج التوجه الربحي إلى إطار تنظيمي ملزم."
+      ],
+      [
+        "die Marktkonzentration",
+        "Substantiv, feminin",
+        "تركز السوق في عدد محدود من الشركات",
+        "Marktkonzentration kann Wettbewerb und Innovation beeinträchtigen.",
+        "قد يضر تركز السوق بالمنافسة والابتكار."
+      ],
+      [
+        "die Wertschöpfung",
+        "Substantiv, feminin",
+        "خلق القيمة الاقتصادية",
+        "Regionale Wertschöpfung kann lokale Beschäftigung stärken.",
+        "قد يعزز خلق القيمة محليًا فرص العمل."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Wirtschaftswachstum und ökologische Grenzen",
+        "focus": "Wirtschaftswachstum gilt häufig als Voraussetzung für Wohlstand, steht aber in einem Spannungsverhältnis zu begrenzten Ressourcen und ökologischen Belastungsgrenzen",
+        "benefit": "Produktivitätsfortschritte können Einkommen erhöhen und Mittel für Bildung, Infrastruktur und soziale Sicherung bereitstellen",
+        "risk": "Wenn Wachstum vor allem über höheren Materialdurchsatz entsteht, werden Umweltkosten externalisiert und langfristige Lebensgrundlagen beeinträchtigt",
+        "example": "Eine Region schafft neue Arbeitsplätze durch ressourcenintensive Produktion, während Wasserverbrauch und Schadstoffbelastung auf die Bevölkerung abgewälzt werden",
+        "mechanism": "Bruttoinlandsprodukt und kurzfristige Beschäftigungszahlen bilden ökologische Folgekosten und unbezahlte Sorgearbeit nur unvollständig ab",
+        "response": "Ressourceneffizienz, Kreislaufwirtschaft und ergänzende Wohlstandsindikatoren sollten wirtschaftliche Entscheidungen breiter bewerten",
+        "outlook": "Die zentrale Frage lautet nicht Wachstum oder Verzicht, sondern welche Wertschöpfung innerhalb ökologischer Grenzen gesellschaftlichen Nutzen stiftet"
+      },
+      {
+        "title": "Finanzielle Bildung und gesellschaftliche Teilhabe",
+        "focus": "Finanzielle Entscheidungen beeinflussen Wohnsicherheit, Vorsorge und Krisenfestigkeit, werden aber unter ungleichen Informationsbedingungen getroffen",
+        "benefit": "Grundlegende Finanzkompetenz kann Menschen befähigen, Verträge, Risiken und langfristige Verpflichtungen besser einzuschätzen",
+        "risk": "Individuelle Finanzbildung ersetzt keine Regulierung und darf nicht verschleiern, dass Einkommen, Vermögen und Beratungsmöglichkeiten ungleich verteilt sind",
+        "example": "Eine Person unterschreibt einen langfristigen Kreditvertrag, ohne Zinsbindung, Gebühren und Folgen möglicher Einkommensausfälle ausreichend vergleichen zu können",
+        "mechanism": "Informationsasymmetrien und komplexe Produktgestaltung erschweren besonders unerfahrenen Verbraucherinnen und Verbrauchern einen fundierten Vergleich",
+        "response": "Unabhängige Beratung, verständliche Vertragsinformationen und frühzeitige finanzielle Bildung sollten gemeinsam gestärkt werden",
+        "outlook": "Finanzielle Mündigkeit braucht Wissen, aber ebenso faire Märkte und wirksamen Verbraucherschutz"
+      },
+      {
+        "title": "Unternehmen zwischen Gewinnorientierung und Verantwortung",
+        "focus": "Unternehmen stehen unter dem Druck wirtschaftlicher Rentabilität und müssen zugleich ökologische, soziale und rechtliche Erwartungen berücksichtigen",
+        "benefit": "Verantwortungsvolle Unternehmensführung kann Vertrauen stärken, Risiken senken und langfristige Innovationsfähigkeit sichern",
+        "risk": "Freiwillige Nachhaltigkeitsversprechen bleiben unverbindlich, wenn Kennzahlen selektiv gewählt und negative Auswirkungen ausgelagert werden",
+        "example": "Ein Betrieb veröffentlicht einen Nachhaltigkeitsbericht, legt jedoch weder Lieferkettenrisiken noch Zielverfehlungen nachvollziehbar offen",
+        "mechanism": "Kurzfristige Renditeanreize können Investitionen in Beschäftigte und Umwelt verdrängen, obwohl diese langfristig betriebliche Resilienz fördern",
+        "response": "Verbindliche Sorgfaltspflichten, transparente Berichte und Mitbestimmung sollten Verantwortung überprüfbar machen",
+        "outlook": "Unternehmerischer Erfolg und Gemeinwohl sind nicht zwangsläufig Gegensätze, benötigen aber einen klaren Ordnungsrahmen"
+      }
+    ]
+  },
+  {
+    "id": "forschung",
+    "words": [
+      [
+        "die Evidenzlage",
+        "Substantiv, feminin",
+        "حالة الأدلة العلمية المتاحة",
+        "Die Evidenzlage sollte vor politischen Entscheidungen sorgfältig geprüft werden.",
+        "ينبغي فحص الأدلة العلمية بعناية قبل القرارات السياسية."
+      ],
+      [
+        "die Forschungsethik",
+        "Substantiv, feminin",
+        "أخلاقيات البحث العلمي",
+        "Forschungsethik schützt Teilnehmende und wissenschaftliche Integrität.",
+        "تحمي أخلاقيات البحث المشاركين والنزاهة العلمية."
+      ],
+      [
+        "die Replikation",
+        "Substantiv, feminin",
+        "إعادة إجراء الدراسة للتحقق من النتائج",
+        "Replikation stärkt die Verlässlichkeit empirischer Befunde.",
+        "تعزز إعادة التجربة موثوقية النتائج التجريبية."
+      ],
+      [
+        "die Erkenntnisgrenze",
+        "Substantiv, feminin",
+        "حدود المعرفة العلمية",
+        "Erkenntnisgrenzen gehören zur wissenschaftlichen Redlichkeit.",
+        "تُعد حدود المعرفة جزءًا من النزاهة العلمية."
+      ],
+      [
+        "die Ergebnisoffenheit",
+        "Substantiv, feminin",
+        "الانفتاح على النتائج دون افتراض مسبق",
+        "Ergebnisoffenheit ist ein Kernprinzip wissenschaftlicher Arbeit.",
+        "يُعد الانفتاح على النتائج مبدأً أساسيًا في البحث العلمي."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Wissenschaft zwischen Erkenntnis und Verantwortung",
+        "focus": "Wissenschaft erweitert die Grenzen des Wissens, trägt aber zugleich Verantwortung für mögliche Anwendungen und gesellschaftliche Folgen ihrer Erkenntnisse",
+        "benefit": "Forschung kann Krankheiten besser verständlich machen, technische Lösungen entwickeln und politische Entscheidungen evidenzbasiert unterstützen",
+        "risk": "Technische Machbarkeit wird mit gesellschaftlicher Wünschbarkeit verwechselt, wenn ethische Fragen erst nach der Entwicklung gestellt werden",
+        "example": "Ein Forschungsteam entwickelt ein leistungsfähiges Verfahren zur Datenauswertung, ohne ausreichend zu klären, wie sensible Informationen später verwendet werden könnten",
+        "mechanism": "Wissenschaftliche Erkenntnis ist nicht wertneutral in ihrer Anwendung; Forschungsfragen, Finanzierung und Transferbedingungen prägen bereits den Entstehungsprozess",
+        "response": "Ethikkommissionen, transparente Interessenkonflikte und frühzeitiger gesellschaftlicher Dialog sollten Forschung begleiten",
+        "outlook": "Verantwortungsvolle Wissenschaft verbindet Erkenntnisoffenheit mit einer ernsthaften Prüfung möglicher Folgen"
+      },
+      {
+        "title": "Forschungsethik im technologischen Zeitalter",
+        "focus": "Neue technische Möglichkeiten erweitern Forschungsdesigns, verschärfen aber Fragen zu Einwilligung, Datenhoheit und Schutz vulnerabler Gruppen",
+        "benefit": "Digitale Datensätze können komplexe Zusammenhänge sichtbar machen und Forschung effizienter gestalten",
+        "risk": "Sekundärnutzung, Re-Identifizierbarkeit und automatisierte Auswertung können Erwartungen der Teilnehmenden unterlaufen",
+        "example": "Gesundheitsdaten werden für ein anderes Forschungsprojekt weiterverwendet, obwohl die ursprüngliche Einwilligung den neuen Zweck nicht hinreichend abdeckt",
+        "mechanism": "Formale Zustimmung ist nur dann aussagekräftig, wenn Informationen verständlich, Zwecke begrenzt und Widerrufsmöglichkeiten realistisch sind",
+        "response": "Datensparsamkeit, abgestufte Einwilligung und unabhängige ethische Prüfung sollten bereits bei der Planung berücksichtigt werden",
+        "outlook": "Technologischer Fortschritt rechtfertigt keine Absenkung ethischer Standards, sondern macht sie dringlicher"
+      },
+      {
+        "title": "Vertrauen in wissenschaftliche Expertise",
+        "focus": "Wissenschaftliches Vertrauen beruht nicht auf Unfehlbarkeit, sondern auf transparenten Methoden, überprüfbaren Ergebnissen und der Bereitschaft zur Korrektur",
+        "benefit": "Offene Darstellung von Evidenz und Unsicherheit kann komplexe Sachverhalte verständlicher machen",
+        "risk": "Widersprüchliche Schlagzeilen und überzogene Gewissheitsansprüche können den Eindruck erzeugen, Forschung sei beliebig oder widersprüchlich",
+        "example": "Eine vorläufige Studie wird medial als endgültiger Beweis präsentiert und später durch größere Untersuchungen relativiert",
+        "mechanism": "Die Dynamik wissenschaftlicher Erkenntnis wird verzerrt, wenn vorläufige Befunde ohne Kontext verbreitet werden",
+        "response": "Wissenschaftskommunikation sollte Studiendesign, Grenzen, Replikation und den Stand der Evidenz verständlich erläutern",
+        "outlook": "Vertrauen wächst, wenn Wissenschaft ihre Unsicherheiten offenlegt, statt Sicherheit zu simulieren"
+      }
+    ]
+  },
+  {
+    "id": "kultur",
+    "words": [
+      [
+        "das kulturelle Erbe",
+        "Substantiv, neutrum",
+        "التراث الثقافي",
+        "Kulturelles Erbe muss bewahrt und kritisch vermittelt werden.",
+        "يجب الحفاظ على التراث الثقافي وتقديمه بصورة نقدية."
+      ],
+      [
+        "die Erinnerungskultur",
+        "Substantiv, feminin",
+        "ثقافة الذاكرة والتعامل مع الماضي",
+        "Erinnerungskultur verändert sich mit jeder Generation.",
+        "تتغير ثقافة الذاكرة مع كل جيل."
+      ],
+      [
+        "die kulturelle Teilhabe",
+        "Substantiv, feminin",
+        "المشاركة في الحياة الثقافية",
+        "Kulturelle Teilhabe darf keine Frage des Einkommens sein.",
+        "يجب ألا تكون المشاركة الثقافية مسألة مرتبطة بالدخل."
+      ],
+      [
+        "die Kanonbildung",
+        "Substantiv, feminin",
+        "تشكيل قائمة الأعمال المعترف بها ثقافيًا",
+        "Kanonbildung entscheidet mit, welche Werke sichtbar bleiben.",
+        "يسهم تشكيل القانون الثقافي في تحديد الأعمال التي تظل مرئية."
+      ],
+      [
+        "die Kulturvermittlung",
+        "Substantiv, feminin",
+        "الوساطة ونقل الثقافة للجمهور",
+        "Kulturvermittlung braucht unterschiedliche Zugänge.",
+        "تحتاج الوساطة الثقافية إلى مداخل متنوعة."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Kultur als Spiegel gesellschaftlicher Entwicklungen",
+        "focus": "Kulturelle Ausdrucksformen spiegeln gesellschaftliche Konflikte und Veränderungen, bilden sie jedoch nicht lediglich passiv ab",
+        "benefit": "Kunst kann Perspektivwechsel ermöglichen und Erfahrungen sichtbar machen, die im politischen Alltag wenig Raum erhalten",
+        "risk": "Wenn kulturelle Werke ausschließlich nach Marktgängigkeit bewertet werden, geraten experimentelle und marginalisierte Stimmen ins Hintertreffen",
+        "example": "Ein kleines Theater entwickelt ein Stück über Migration und Zugehörigkeit, findet jedoch kaum Fördermittel, weil kurzfristige Besucherzahlen als Hauptkriterium gelten",
+        "mechanism": "Kulturelle Sichtbarkeit hängt von Finanzierung, institutionellen Auswahlentscheidungen und gesellschaftlichen Deutungstraditionen ab",
+        "response": "Langfristige Förderung und vielfältige Jurys können künstlerische Freiheit und gesellschaftliche Repräsentation stärken",
+        "outlook": "Kultur ist dann ein Spiegel der Gesellschaft, wenn auch unbequeme und widersprüchliche Perspektiven sichtbar werden"
+      },
+      {
+        "title": "Kunstförderung: Luxus oder öffentliche Aufgabe?",
+        "focus": "Die öffentliche Finanzierung von Kunst wird regelmäßig mit dringenderen Ausgaben konkurrierend dargestellt, obwohl Kultur vielfältige öffentliche Funktionen erfüllt",
+        "benefit": "Kulturangebote ermöglichen Bildung, Begegnung und kritische Auseinandersetzung mit gemeinsamen Erfahrungen",
+        "risk": "Eine ausschließliche Orientierung an Besucherzahlen benachteiligt experimentelle Projekte und Menschen außerhalb etablierter Kulturzentren",
+        "example": "Ein ländliches Kulturhaus erreicht weniger Publikum als ein Großstadtmuseum, erfüllt für die Region aber eine wichtige soziale und kulturelle Funktion",
+        "mechanism": "Markterlöse bilden den gesellschaftlichen Nutzen kultureller Arbeit nur unvollständig ab",
+        "response": "Förderentscheidungen sollten Reichweite, Zugänglichkeit, künstlerische Qualität und regionale Bedeutung transparent abwägen",
+        "outlook": "Kunstförderung ist keine bloße Prestigeausgabe, sondern eine Investition in kulturelle Öffentlichkeit"
+      },
+      {
+        "title": "Traditionen zwischen kulturellem Erbe und modernem Alltag",
+        "focus": "Traditionen stiften Kontinuität und Zugehörigkeit, müssen aber in pluralistischen Gesellschaften immer wieder neu ausgehandelt werden",
+        "benefit": "Rituale und überlieferte Praktiken können gemeinschaftliche Erinnerung und generationenübergreifenden Austausch fördern",
+        "risk": "Wer Tradition als unveränderliche Norm versteht, kann abweichende Lebensentwürfe ausschließen und historische Machtverhältnisse romantisieren",
+        "example": "Ein lokales Fest wird als Ausdruck gemeinsamer Identität gefeiert, obwohl bestimmte Bevölkerungsgruppen bislang kaum an seiner Gestaltung beteiligt sind",
+        "mechanism": "Kulturelles Erbe ist kein statischer Besitz, sondern wird durch Auswahl, Interpretation und Weitergabe fortlaufend verändert",
+        "response": "Offene Vermittlung und Beteiligung verschiedener Generationen ermöglichen Bewahrung ohne Erstarrung",
+        "outlook": "Lebendige Tradition bewährt sich nicht durch Unveränderlichkeit, sondern durch die Fähigkeit, neue Erfahrungen aufzunehmen"
+      }
+    ]
+  },
+  {
+    "id": "wohnen",
+    "words": [
+      [
+        "die Wohnraumversorgung",
+        "Substantiv, feminin",
+        "توفير المساكن",
+        "Wohnraumversorgung ist Teil öffentlicher Daseinsvorsorge.",
+        "يُعد توفير السكن جزءًا من الخدمات العامة الأساسية."
+      ],
+      [
+        "die Mietbelastungsquote",
+        "Substantiv, feminin",
+        "نسبة عبء الإيجار من الدخل",
+        "Eine hohe Mietbelastungsquote schränkt andere Ausgaben ein.",
+        "تحد نسبة الإيجار المرتفعة من الإنفاق على الاحتياجات الأخرى."
+      ],
+      [
+        "die Nachverdichtung",
+        "Substantiv, feminin",
+        "زيادة كثافة البناء داخل المناطق القائمة",
+        "Nachverdichtung muss mit Grünflächen abgestimmt werden.",
+        "يجب تنسيق زيادة كثافة البناء مع المساحات الخضراء."
+      ],
+      [
+        "die Segregation",
+        "Substantiv, feminin",
+        "الفرز أو الفصل المكاني والاجتماعي",
+        "Segregation kann soziale Ungleichheit räumlich verfestigen.",
+        "قد يرسخ الفصل المكاني عدم المساواة الاجتماعية."
+      ],
+      [
+        "die Verdrängungsdynamik",
+        "Substantiv, feminin",
+        "ديناميكية إزاحة السكان من مناطقهم",
+        "Verdrängungsdynamiken verändern gewachsene Quartiere.",
+        "تغير ديناميكيات الإزاحة الأحياء القائمة."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Wohnen wird zur sozialen Frage",
+        "focus": "Bezahlbarer Wohnraum entscheidet zunehmend darüber, ob Menschen in der Nähe von Arbeit, Bildung und sozialen Netzwerken leben können",
+        "benefit": "Ein funktionierender Wohnungsmarkt kann Mobilität ermöglichen und unterschiedliche Lebensphasen räumlich unterstützen",
+        "risk": "Steigende Mieten und knappe Angebote verschärfen Verdrängung und können soziale Segregation verstärken",
+        "example": "Eine langjährige Mieterin muss ihr Viertel verlassen, nachdem Modernisierung und Neuvermietung die Wohnkosten deutlich erhöht haben",
+        "mechanism": "Bodenwertsteigerungen und spekulative Erwartungen können private Renditeinteressen von der langfristigen Wohnraumversorgung entkoppeln",
+        "response": "Gemeinnütziger Wohnungsbau, langfristige Bindungen und eine aktive Bodenpolitik sollten das Angebot dauerhaft stabilisieren",
+        "outlook": "Wohnen ist nicht nur Ware, sondern eine zentrale Voraussetzung für gesellschaftliche Teilhabe und Stabilität"
+      },
+      {
+        "title": "Die Stadt der Zukunft",
+        "focus": "Zukunftsfähige Städte müssen Wohnraum, Klimaanpassung, Mobilität und öffentliche Begegnungsräume unter begrenzten Flächenressourcen miteinander vereinbaren",
+        "benefit": "Kompakte Quartiere können Wege verkürzen und Versorgungseinrichtungen besser erreichbar machen",
+        "risk": "Verdichtung ohne soziale und ökologische Planung kann Hitzeinseln, Überlastung und den Verlust wohnortnaher Freiräume verstärken",
+        "example": "Ein neues Wohngebiet schafft viele Wohnungen, verfügt aber zunächst weder über ausreichende Grünflächen noch über eine gute Anbindung an Schulen und Nahverkehr",
+        "mechanism": "Stadtentwicklung ist ein langfristiger Verteilungsprozess, bei dem heutige Planungsentscheidungen spätere Lebensqualität prägen",
+        "response": "Integrierte Planung, Beteiligung und verbindliche Standards für Grün, Mobilität und soziale Infrastruktur sollten zusammenwirken",
+        "outlook": "Die Stadt der Zukunft wird nicht allein dichter oder technischer sein müssen, sondern zugänglicher und widerstandsfähiger"
+      },
+      {
+        "title": "Bezahlbarer Wohnraum zwischen Markt und Politik",
+        "focus": "Die Bereitstellung bezahlbaren Wohnraums entsteht aus dem Zusammenspiel privater Investitionen und politischer Rahmenbedingungen",
+        "benefit": "Private Bautätigkeit kann Angebot schaffen und auf unterschiedliche Wohnbedürfnisse reagieren",
+        "risk": "Ohne langfristige Bindungen und ausreichende öffentliche Steuerung entstehen nicht automatisch Wohnungen für Haushalte mit niedrigen und mittleren Einkommen",
+        "example": "Ein Neubauprojekt erhöht die Wohnungszahl, richtet sich aufgrund hoher Grundstücks- und Baukosten jedoch fast ausschließlich an zahlungskräftige Haushalte",
+        "mechanism": "Baukosten, Bodenpreise und Renditeerwartungen beeinflussen, welche Segmente tatsächlich entstehen",
+        "response": "Kommunale Grundstückspolitik, sozialer Wohnungsbau und verlässliche Genehmigungsverfahren sollten miteinander abgestimmt werden",
+        "outlook": "Die politische Aufgabe besteht nicht darin, den Markt zu ersetzen, sondern seine Ergebnisse an sozialen Versorgungszielen auszurichten"
+      }
+    ]
+  },
+  {
+    "id": "reisen",
+    "words": [
+      [
+        "die touristische Tragfähigkeit",
+        "Substantiv, feminin",
+        "القدرة الاستيعابية السياحية للمكان",
+        "Die touristische Tragfähigkeit eines Ortes ist begrenzt.",
+        "القدرة الاستيعابية السياحية للمكان محدودة."
+      ],
+      [
+        "die Saisonabhängigkeit",
+        "Substantiv, feminin",
+        "الاعتماد على مواسم معينة",
+        "Saisonabhängigkeit erschwert stabile Beschäftigung.",
+        "يجعل الاعتماد الموسمي فرص العمل المستقرة أكثر صعوبة."
+      ],
+      [
+        "die Wertschöpfung vor Ort",
+        "Substantiv, feminin",
+        "خلق القيمة الاقتصادية محليًا",
+        "Wertschöpfung vor Ort stärkt lokale Betriebe.",
+        "يعزز خلق القيمة محليًا المؤسسات المحلية."
+      ],
+      [
+        "die Emissionsintensität",
+        "Substantiv, feminin",
+        "كثافة الانبعاثات",
+        "Die Emissionsintensität einer Reise hängt stark vom Verkehrsmittel ab.",
+        "تعتمد كثافة انبعاثات الرحلة بدرجة كبيرة على وسيلة النقل."
+      ],
+      [
+        "die Besucherlenkung",
+        "Substantiv, feminin",
+        "تنظيم وتوجيه حركة الزوار",
+        "Besucherlenkung kann sensible Naturräume schützen.",
+        "يمكن لتنظيم الزوار حماية المناطق الطبيعية الحساسة."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Massentourismus: Wirtschaftsfaktor oder Belastung?",
+        "focus": "Tourismus schafft Einkommen und Beschäftigung, kann bei hoher Konzentration jedoch Wohnraum, Infrastruktur und natürliche Lebensräume überbeanspruchen",
+        "benefit": "Besucher bringen Kaufkraft in Regionen und sichern Arbeitsplätze in Gastronomie, Verkehr und Kultur",
+        "risk": "Wenn touristische Nachfrage die lokale Tragfähigkeit überschreitet, steigen Mieten, öffentliche Räume verlieren ihre Alltagsfunktion und ökologische Schäden nehmen zu",
+        "example": "In einer Altstadt werden Wohnungen zunehmend als Ferienunterkünfte genutzt, während Einwohner Schwierigkeiten haben, bezahlbaren Wohnraum zu finden",
+        "mechanism": "Ein Teil der Einnahmen fließt an überregionale Plattformen, während Kommunen Verkehr, Abfall und Instandhaltung finanzieren müssen",
+        "response": "Besucherlenkung, zweckgebundene Abgaben und ein ausgewogener Unterkunftsmix können Nutzen und Belastungen fairer verteilen",
+        "outlook": "Nachhaltiger Tourismus braucht Grenzen, die sich an der Lebensqualität der Bevölkerung und der Belastbarkeit des Ortes orientieren"
+      },
+      {
+        "title": "Billigflüge und ihre ökologischen sowie sozialen Folgen",
+        "focus": "Niedrige Flugpreise haben Reisen demokratisiert, beruhen aber häufig auf Kostenstrukturen, deren ökologische und soziale Folgen nicht vollständig eingepreist sind",
+        "benefit": "Günstige Verbindungen eröffnen Mobilitätschancen und erleichtern familiäre sowie berufliche Kontakte über große Entfernungen",
+        "risk": "Die Emissionsintensität des Flugverkehrs und die Belastung von Anwohnern werden im Ticketpreis nur teilweise abgebildet",
+        "example": "Ein Wochenendflug erscheint finanziell günstiger als eine Bahnreise, obwohl Flughafentransfers und Klimafolgen unberücksichtigt bleiben",
+        "mechanism": "Preisvergleiche wirken objektiv, wenn externe Kosten und unterschiedliche Reisezeiten nicht gemeinsam betrachtet werden",
+        "response": "Transparente Gesamtkosten, attraktive Bahnangebote und eine faire Internalisierung externer Kosten können Entscheidungen fundierter machen",
+        "outlook": "Reisefreiheit und Klimaverantwortung müssen nicht gegeneinander ausgespielt werden, benötigen aber realistische Preissignale"
+      },
+      {
+        "title": "Wie nachhaltig kann modernes Reisen sein?",
+        "focus": "Nachhaltiges Reisen verlangt mehr als ein Umweltlabel und stellt die gesamte Reisekette von Anreise bis Unterkunft und Aktivitäten in den Blick",
+        "benefit": "Längere Aufenthalte, regionale Anbieter und schonende Mobilität können lokale Wertschöpfung stärken",
+        "risk": "Greenwashing und pauschale Nachhaltigkeitsversprechen verschleiern häufig die tatsächliche Umweltbilanz",
+        "example": "Ein Hotel wirbt mit regionalen Produkten, während ein Großteil seiner Energieversorgung, Beschaffung und Anreise unberücksichtigt bleibt",
+        "mechanism": "Einzelne grüne Maßnahmen sagen wenig über die Gesamtwirkung aus, wenn keine überprüfbaren Kriterien und Lebenszyklusbetrachtungen vorliegen",
+        "response": "Unabhängige Standards, transparente Kennzahlen und die Einbindung lokaler Gemeinschaften sind entscheidend",
+        "outlook": "Nachhaltigkeit im Tourismus ist kein Zustand, sondern ein kontinuierlicher Prozess der Folgenminimierung"
+      }
+    ]
+  },
+  {
+    "id": "tiere",
+    "words": [
+      [
+        "der Artenschutz",
+        "Substantiv, maskulin",
+        "حماية الأنواع والكائنات الحية",
+        "Artenschutz erfordert den Schutz ganzer Lebensräume.",
+        "تتطلب حماية الأنواع حماية الموائل بأكملها."
+      ],
+      [
+        "die Haltungsbedingungen",
+        "Substantiv, feminin, Plural",
+        "ظروف الإيواء والرعاية",
+        "Haltungsbedingungen müssen am Verhalten der Tiere ausgerichtet sein.",
+        "يجب أن تراعي ظروف الإيواء سلوك الحيوانات."
+      ],
+      [
+        "die Lebensraumfragmentierung",
+        "Substantiv, feminin",
+        "تجزئة الموائل الطبيعية",
+        "Lebensraumfragmentierung bedroht wandernde Arten.",
+        "تهدد تجزئة الموائل الأنواع المهاجرة."
+      ],
+      [
+        "die Verhaltensbereicherung",
+        "Substantiv, feminin",
+        "إثراء البيئة السلوكية للحيوان",
+        "Verhaltensbereicherung soll stereotype Verhaltensmuster reduzieren.",
+        "يهدف الإثراء السلوكي إلى تقليل الأنماط السلوكية النمطية."
+      ],
+      [
+        "die Erhaltungszucht",
+        "Substantiv, feminin",
+        "التكاثر بهدف الحفاظ على الأنواع",
+        "Erhaltungszucht kann kleine Populationen stabilisieren.",
+        "يمكن لبرامج التكاثر الوقائي تثبيت الجماعات الصغيرة."
+      ]
+    ],
+    "articles": [
+      {
+        "title": "Zoos zwischen Artenschutz, Bildung und Wirtschaftlichkeit",
+        "focus": "Zoos bewegen sich im Spannungsfeld zwischen Tierwohl, Bildungsauftrag, Artenschutz und wirtschaftlicher Tragfähigkeit",
+        "benefit": "Gut begründete Erhaltungszucht und wissenschaftliche Kooperation können zum Schutz bedrohter Populationen beitragen",
+        "risk": "Ein Bildungsversprechen verliert Glaubwürdigkeit, wenn Haltungsbedingungen den artspezifischen Bedürfnissen nicht gerecht werden",
+        "example": "Eine Einrichtung beteiligt sich an einem Zuchtprogramm, bietet den Tieren aber nur begrenzte Rückzugsmöglichkeiten und wenig Verhaltensbereicherung",
+        "mechanism": "Öffentliche Attraktivität und Einnahmen können mit den Anforderungen an Ruhe, Raum und natürliche Verhaltensweisen kollidieren",
+        "response": "Unabhängige Kontrollen, fachliche Standards und transparente Angaben zu Artenschutzprojekten sollten Voraussetzung institutioneller Glaubwürdigkeit sein",
+        "outlook": "Die Legitimität zoologischer Einrichtungen hängt davon ab, ob Tierwohl und Erhaltungsziele nachweisbar Vorrang vor bloßer Unterhaltung erhalten"
+      },
+      {
+        "title": "Bedrohte Tierarten und die Verantwortung des Menschen",
+        "focus": "Das Artensterben wird durch Lebensraumverlust, Klimawandel und menschliche Nutzung beschleunigt und gefährdet die Stabilität ökologischer Systeme",
+        "benefit": "Gezielte Schutzprogramme können Populationen stabilisieren und ökologische Nischen langfristig erhalten",
+        "risk": "Einzelne Rettungsmaßnahmen greifen zu kurz, wenn Lebensräume fragmentiert bleiben und wirtschaftliche Anreize zur Zerstörung fortbestehen",
+        "example": "Eine bedrohte Tierart wird in einem Schutzgebiet gefördert, während außerhalb des Areals Korridore durch Straßen und intensive Landwirtschaft zerschnitten werden",
+        "mechanism": "Artenschutz ist von ökologischen Zusammenhängen abhängig und kann nicht auf die Pflege einzelner sichtbarer Tierarten reduziert werden",
+        "response": "Biotopverbund, nachhaltige Landnutzung und internationale Kooperation müssen Schutzmaßnahmen zusammenführen",
+        "outlook": "Die Verantwortung des Menschen besteht nicht nur darin, Arten zu retten, sondern die Bedingungen ihres Fortbestehens zu sichern"
+      },
+      {
+        "title": "Tierschutz zwischen ethischem Anspruch und Alltag",
+        "focus": "Tierschutz berührt grundlegende ethische Fragen, wird im Alltag jedoch oft durch Preis, Gewohnheit und wirtschaftliche Routinen relativiert",
+        "benefit": "Höhere Standards können Leid reduzieren und langfristig eine verantwortungsvollere Produktion fördern",
+        "risk": "Wenn Kosten vollständig auf Verbraucher abgewälzt werden, bleiben tiergerechte Alternativen für einkommensschwache Haushalte schwer zugänglich",
+        "example": "Ein Supermarkt kennzeichnet Haltungsformen, während Preisunterschiede und fehlende Transparenz bei verarbeiteten Produkten die Entscheidung erschweren",
+        "mechanism": "Individuelle Kaufentscheidungen treffen auf Produktionssysteme, in denen Nachfrage, gesetzliche Mindeststandards und Preisdruck zusammenwirken",
+        "response": "Verbindliche Kennzeichnung, Kontrollen und faire Übergangshilfen für Betriebe sollten ethische Erwartungen praktisch umsetzbar machen",
+        "outlook": "Tierschutz wird wirksamer, wenn moralische Verantwortung institutionell abgesichert und nicht allein dem Gewissen einzelner überlassen wird"
+      }
+    ]
+  }
+] as const;
+
+type Entry = { lemma: string; type: string; meaning: string; example: string; translation: string };
+type ArticleSpec = { title: string; focus: string; benefit: string; risk: string; example: string; mechanism: string; response: string; outlook: string };
+const phraseBank = [
+ {phrase:'Dies greift insofern zu kurz, als …',meaning:'هذا التفسير قاصر من هذه الناحية، وهي أن…',use:'Eine verkürzte Argumentation differenziert zurückweisen.'},
+ {phrase:'Nicht zuletzt vor dem Hintergrund …',meaning:'ولا سيما في ضوء…',use:'Einen Sachverhalt in einen größeren Zusammenhang einordnen.'},
+ {phrase:'Es bedarf einer sorgfältigen Abwägung zwischen … und …',meaning:'ثمة حاجة إلى موازنة دقيقة بين… و…',use:'Konkurrierende Interessen sachlich gegeneinander abwägen.'},
+ {phrase:'Daran zeigt sich, dass …',meaning:'يتضح من ذلك أن…',use:'Aus einem Beispiel eine übergeordnete Schlussfolgerung ziehen.'},
+ {phrase:'Eine tragfähige Lösung setzt voraus, dass …',meaning:'يفترض الحل القابل للاستمرار أن…',use:'Eine realistische Bedingung für Veränderung benennen.'}
+] as const;
+const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: number) => {
+ const sections = [
+  {heading:'Einordnung: Warum das Thema gesellschaftlich relevant ist',text:spec.focus + '. Gerade deshalb lässt sich die Debatte nicht auf eine einfache Gegenüberstellung von Fortschritt und Stillstand reduzieren. Entscheidend ist, welche Interessen miteinander konkurrieren, welche Gruppen von Veränderungen profitieren und wer mögliche Folgekosten trägt.\n\nIm öffentlichen Diskurs werden komplexe Entwicklungen häufig personalisiert oder moralisch verkürzt. Dadurch geraten institutionelle Rahmenbedingungen aus dem Blick. Eine differenzierte Betrachtung fragt daher nicht nur nach individuellen Entscheidungen, sondern auch nach Anreizen, Zuständigkeiten und ungleichen Handlungsspielräumen. Erst diese Perspektive macht sichtbar, weshalb gut gemeinte Maßnahmen mitunter gegenteilige Wirkungen entfalten.'},
+  {heading:'Potenziale und berechtigte Erwartungen',text:spec.benefit + '. Dieser mögliche Gewinn ist keineswegs zu unterschätzen: Er kann bestehende Routinen hinterfragen, Ressourcen erschließen und neue Formen der Zusammenarbeit ermöglichen. Voraussetzung dafür ist allerdings, dass der Nutzen nicht ausschließlich anhand kurzfristiger Kennzahlen bewertet wird.\n\nEine tragfähige Entwicklung muss unterschiedliche Zeithorizonte berücksichtigen. Was zunächst mit zusätzlichen Kosten oder organisatorischem Aufwand verbunden ist, kann langfristig gesellschaftliche Folgekosten senken. Umgekehrt ist nicht jede Neuerung automatisch sinnvoll. Ihr Mehrwert muss sich daran messen lassen, ob sie konkrete Bedürfnisse erfüllt und ihre Nebenwirkungen transparent berücksichtigt.'},
+  {heading:'Zielkonflikte und unbeabsichtigte Nebenwirkungen',text:'Demgegenüber gilt: ' + spec.risk + '. Besonders problematisch ist, wenn die Verantwortung für strukturelle Schwierigkeiten einzelnen Menschen zugeschrieben wird, obwohl deren Einflussmöglichkeiten begrenzt sind. Eine solche Individualisierung greift zu kurz und kann bestehende Ungleichheiten zusätzlich legitimieren.\n\n' + spec.mechanism + '. Hinzu kommt, dass kurzfristig sichtbare Erfolge langfristige Belastungen verdecken können. Eine sachgerechte Bewertung muss daher Zielkonflikte offenlegen, Verteilungswirkungen prüfen und auch jene Perspektiven einbeziehen, die in öffentlichen Debatten selten Gehör finden.'},
+  {heading:'Ein Blick auf die konkrete Lebenswirklichkeit',text:spec.example + '. An diesem Beispiel zeigt sich, dass abstrakte Leitbilder erst dann Aussagekraft gewinnen, wenn sie an realen Lebensbedingungen überprüft werden. Dieselbe Maßnahme kann für eine Gruppe Entlastung bedeuten und für eine andere neue Hürden schaffen.\n\nEine faire Beurteilung darf deshalb weder Einzelfälle verallgemeinern noch strukturelle Muster ignorieren. Sie muss nachfragen, welche Alternativen tatsächlich verfügbar sind, welche Informationen Betroffene erhalten und ob sie Entscheidungen beeinflussen oder anfechten können. Gerade an solchen Details zeigt sich die Qualität gesellschaftlicher Institutionen.'},
+  {heading:'Voraussetzungen für eine tragfähige Entwicklung',text:spec.response + '. Dafür braucht es klare Zuständigkeiten, nachvollziehbare Kriterien und eine kontinuierliche Überprüfung der tatsächlichen Wirkung. Beteiligung darf sich nicht auf symbolische Anhörungen beschränken; sie muss dort ansetzen, wo Entscheidungen vorbereitet und Ressourcen verteilt werden.\n\n' + spec.outlook + '. Eine zukunftsfähige Perspektive verbindet daher fachliche Evidenz mit demokratischer Aushandlung und sozialer Sensibilität. Nicht die lauteste Position, sondern die am besten begründete und in ihren Folgen überprüfbare Lösung sollte den Ausschlag geben.'}
+ ];
+ const vocabulary = theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]}));
+ const structures = [
+  {sentence:'Wenngleich ' + spec.benefit.charAt(0).toLowerCase()+spec.benefit.slice(1) + ', darf ' + spec.risk.charAt(0).toLowerCase()+spec.risk.slice(1) + ' nicht ausgeblendet werden.',explain:'Konzessivsatz mit „wenngleich“: Ein Argument wird eingeräumt, ohne die eigene differenzierte Position aufzugeben.'},
+  {sentence:'Nicht zuletzt dadurch, dass ' + spec.mechanism.charAt(0).toLowerCase()+spec.mechanism.slice(1) + ', wird die Debatte komplexer, als es zunächst den Anschein hat.',explain:'„Nicht zuletzt dadurch, dass“ hebt einen zusätzlichen Erklärungsfaktor hervor; der Nebensatz steht in Verbendstellung.'},
+  {sentence:'Je genauer die Folgen abgeschätzt werden, desto tragfähiger lassen sich politische und individuelle Entscheidungen begründen.',explain:'Korrelativer Komparativ „je … desto …“ beschreibt eine proportionale Beziehung.'}
+ ];
+ const questions = [
+  {q:'Welche übergeordnete Perspektive prägt den Text?',options:['Eine ausschließlich individuelle Erklärung des Problems.','Eine Abwägung zwischen Nutzen, Risiken und strukturellen Rahmenbedingungen.','Die Forderung, jede Veränderung grundsätzlich abzulehnen.','Die Annahme, wirtschaftliche Kennzahlen seien allein entscheidend.'],answer:1,why:'Der Text verbindet mögliche Vorteile mit Nebenwirkungen und fragt nach den institutionellen Bedingungen.'},
+  {q:'Worin liegt laut Text eine zentrale Gefahr?',options:['Dass alle Beteiligten dieselben Interessen verfolgen.','Dass strukturelle Probleme individualisiert und ihre Verteilungswirkungen übersehen werden.','Dass langfristige Perspektiven grundsätzlich irrelevant sind.','Dass öffentliche Debatten zu viele unterschiedliche Stimmen enthalten.'],answer:1,why:'Die Analyse kritisiert, dass Verantwortung einzelnen Personen zugeschrieben werden kann, obwohl Rahmenbedingungen entscheidend sind.'},
+  {q:'Welche Voraussetzung wird für eine tragfähige Lösung betont?',options:['Der Verzicht auf nachvollziehbare Kriterien.','Die ausschließliche Orientierung an kurzfristigen Erfolgen.','Transparenz, Beteiligung und die Überprüfung tatsächlicher Folgen.','Die Übertragung sämtlicher Verantwortung auf Einzelne.'],answer:2,why:'Im Schlussabschnitt werden klare Zuständigkeiten, nachvollziehbare Kriterien und Wirkungskontrolle hervorgehoben.'},
+  {q:'Welche Funktion hat das konkrete Beispiel im Text?',options:['Es ersetzt die Analyse durch eine persönliche Anekdote.','Es verdeutlicht, wie abstrakte Leitbilder unter realen Bedingungen unterschiedlich wirken.','Es beweist, dass alle Einzelfälle gleich verlaufen.','Es dient ausschließlich der emotionalen Zuspitzung.'],answer:1,why:'Das Beispiel zeigt, dass dieselbe Maßnahme je nach Lebenslage unterschiedliche Folgen haben kann.'}
+ ];
+ return {
+  id:theme.id+'-'+index,title:spec.title,level:'C2',readingMinutes:12,
+  lead:'Eine differenzierte Analyse von ' + spec.focus.charAt(0).toLowerCase()+spec.focus.slice(1) + ' und den damit verbundenen gesellschaftlichen Zielkonflikten.',
+  sections,vocabulary,phrases:phraseBank,structures,questions,
+  discussion:'Nehmen Sie begründet Stellung zu folgender Frage: Wie lässt sich im Themenfeld „' + spec.title + '“ ein angemessener Ausgleich zwischen individuellen Interessen und gesellschaftlicher Verantwortung erreichen? Beziehen Sie mindestens zwei Perspektiven, ein Gegenargument und ein konkretes Beispiel ein.'
+ } as const;
+};
+export const generatedArticles = Object.fromEntries(themes.map(theme=>[theme.id,theme.articles.map((article,index)=>makeArticle(theme,article,index))])) as Record<string,ReturnType<typeof makeArticle>[]>;
