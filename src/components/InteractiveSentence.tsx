@@ -920,7 +920,7 @@ function findArticleEntry(word:string,vocabulary?:readonly ArticleVocabularyItem
  });
  return match?{lemma:match.word,type:match.type,meaning:match.meaning,example:match.example,exampleTranslation:match.translation}:null;
 }
-export function InteractiveSentence({text,translation,saved,onSave,vocabulary}:{text:string;translation?:string;saved:string[];onSave:(w:string)=>void;vocabulary?:ArticleVocabularyItem[]}){
+export function InteractiveSentence({text,translation,saved,onSave,vocabulary}:{text:string;translation?:string;saved:string[];onSave:(w:string)=>void;vocabulary?:readonly ArticleVocabularyItem[]}){
  const[active,setActive]=useState<string|null>(null);const[showTranslation,setShowTranslation]=useState(false);const[isSpeaking,setIsSpeaking]=useState(false);
  const entry=active?(findArticleEntry(active,vocabulary)||fallback(active)):null;
  const tokens=text.split(/([\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*)/gu);
