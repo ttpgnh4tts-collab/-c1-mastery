@@ -1081,3 +1081,16 @@ button:focus-visible, a:focus-visible {
   .saved-word-card { padding: 14px; }
   .word-search { max-width: none; }
 }
+
+
+/* Quiz attempt history */
+.quiz-history{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.quiz-history h3{margin:0 0 13px;color:var(--text);font:700 14px Manrope}
+.quiz-history-list{display:grid;gap:8px}
+.quiz-history-row{display:grid;grid-template-columns:1fr auto;gap:5px 14px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
+.quiz-history-row span{font-size:10px;color:var(--muted-strong)}
+.quiz-history-row strong{font:800 12px Manrope;color:var(--success)}
+.quiz-history-row time{grid-column:1/-1;font-size:9px;color:var(--muted)}
+.quiz-retry-button{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface-soft);color:var(--accent);font-size:11px;font-weight:700}
+.quiz-retry-button svg{width:14px;height:14px}
+@media(max-width:520px){.quiz-history{padding:14px}.quiz-history-row{grid-template-columns:1fr auto;gap:6px}.quiz-history-row time{font-size:8px}}
