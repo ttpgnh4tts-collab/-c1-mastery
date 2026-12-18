@@ -1,5 +1,5 @@
 import{useEffect,useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
-type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
+type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;genitive?:string;preposition?:string;case?:string;collocations?:string[];infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
 'der':{lemma:'der',type:'bestimmter Artikel',meaning:'أداة تعريف للمذكر أو في حالات إعرابية أخرى.'},
@@ -1133,7 +1133,7 @@ function fallback(word:string):Entry{
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
 
-type ArticleVocabularyItem = { word: string; type: string; meaning: string; example?: string; translation?: string };
+type ArticleVocabularyItem = { word: string; type: string; meaning: string; example?: string; translation?: string; plural?: string; genitive?: string; verbForms?: string; preposition?: string; case?: string; collocations?: string[] };
 type CachedTranslation = { meaning: string; savedAt: number };
 const WORD_TRANSLATION_CACHE_KEY = 'c1-mastery-word-translations-de-ar-v1';
 
@@ -1152,7 +1152,13 @@ function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyI
     type: match.type,
     meaning: match.meaning,
     example: match.example,
-    exampleTranslation: match.translation
+    exampleTranslation: match.translation,
+    plural: match.plural,
+    genitive: match.genitive,
+    preposition: match.preposition,
+    case: match.case,
+    collocations: match.collocations,
+    praesensConjugation: match.verbForms
   } : null;
 }
 
@@ -1547,6 +1553,9 @@ export function InteractiveSentence({
         {lookupError && <p className="word-note">{lookupError}</p>}
         {entry.gender && <div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}
         {entry.plural && <div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}
+        {entry.genitive && <div className="word-detail"><b>Genitiv</b><span>{entry.genitive}</span></div>}
+        {entry.preposition && <div className="word-detail"><b>Präposition</b><span>{entry.preposition}{entry.case ? ' + ' + entry.case : ''}</span></div>}
+        {entry.collocations?.length ? <div className="word-example"><b>Typische Verbindungen</b>{entry.collocations.map(item => <span key={item}>{item}</span>)}</div> : null}
         {entry.infinitive && <div className="verb-forms">
           <b>Verbformen</b>
           <span>Infinitiv: {entry.infinitive}</span>

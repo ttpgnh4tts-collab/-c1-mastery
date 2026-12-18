@@ -10,18 +10,20 @@ import { digitalArticle2 } from './articles/digitalisierung-02';
 import { digitalArticle3 } from './articles/digitalisierung-03';
 import { generatedArticles } from './articles/generated';
 import { InteractiveSentence } from './components/InteractiveSentence';
+import { languageItems } from './data/languageItems';
+import { languageExercises } from './data/languageExercises';
 
-type View = 'home' | 'library' | 'topic' | 'article' | 'words';
+type View = 'home' | 'library' | 'topic' | 'article' | 'words' | 'language';
 type Theme = 'light' | 'dark';
 type AppRoute =
-  | { view: 'home' | 'library' | 'words' }
+  | { view: 'home' | 'library' | 'words' | 'language' }
   | { view: 'topic'; topicId: string }
   | { view: 'article'; topicId: string; articleIndex: number };
 
 function routeFromUrl(fallback: AppRoute): AppRoute {
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
-  if (view === 'home' || view === 'library' || view === 'words') return { view };
+  if (view === 'home' || view === 'library' || view === 'words' || view === 'language') return { view };
   if (view === 'topic') {
     const topicId = params.get('topic') || '';
     if (topics.some(topic => topic.id === topicId)) return { view: 'topic', topicId };
@@ -47,15 +49,20 @@ function routeUrl(route: AppRoute): string {
   return url.pathname + url.search;
 }
 type QuizResult = { answers: Record<number, number>; score: number; total: number; completedAt: string };
+type QuizAttempt = QuizResult & { articleId: string };
+type WordReview = { dueAt: number; repetitions: number; lastGrade?: 'again' | 'hard' | 'good' | 'easy' };
+type VocabularyDetail = { word: string; type: string; meaning: string; example: string; translation: string; plural?: string; genitive?: string; verbForms?: string; preposition?: string; case?: string; collocations?: string[] };
 type ProgressData = {
   completedArticles: string[];
   quizResults: Record<string, QuizResult>;
+  quizAttempts: QuizAttempt[];
+  discussionAnswers: Record<string, string>;
   lastOpenedArticle: { topicId: string; articleIndex: number; articleId: string } | null;
 };
 
 const PROGRESS_KEY = 'c1-mastery-progress-v1';
 const THEME_KEY = 'c1-mastery-theme';
-const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, lastOpenedArticle: null });
+const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, quizAttempts: [], discussionAnswers: {}, lastOpenedArticle: null });
 
 function loadProgress(): ProgressData {
   try {
@@ -85,6 +92,25 @@ function loadProgress(): ProgressData {
         };
       }
     }
+    const quizAttempts: QuizAttempt[] = Array.isArray(value.quizAttempts)
+      ? value.quizAttempts.flatMap((attempt: unknown) => {
+          if (!attempt || typeof attempt !== 'object') return [];
+          const item = attempt as Record<string, unknown>;
+          if (typeof item.articleId !== 'string' || !item.answers || typeof item.answers !== 'object' || !Number.isFinite(item.score) || !Number.isFinite(item.total)) return [];
+          const answers: Record<number, number> = {};
+          for (const [key, answer] of Object.entries(item.answers as Record<string, unknown>)) {
+            const index = Number(key);
+            if (Number.isInteger(index) && Number.isInteger(answer)) answers[index] = answer as number;
+          }
+          return [{ articleId: item.articleId, answers, score: item.score as number, total: item.total as number, completedAt: typeof item.completedAt === 'string' ? item.completedAt : '' }];
+        })
+      : Object.entries(quizResults).map(([articleId, result]) => ({ articleId, ...result }));
+    const discussionAnswers: Record<string, string> = {};
+    if (value.discussionAnswers && typeof value.discussionAnswers === 'object' && !Array.isArray(value.discussionAnswers)) {
+      for (const [id, answer] of Object.entries(value.discussionAnswers)) {
+        if (typeof answer === 'string') discussionAnswers[id] = answer;
+      }
+    }
     const last = value.lastOpenedArticle;
     const lastTopic = last && typeof last.topicId === 'string'
       ? topics.find(topic => topic.id === last.topicId)
@@ -94,7 +120,7 @@ function loadProgress(): ProgressData {
       && last.articleId === lastTopic.id + '-' + last.articleIndex
       ? { topicId: lastTopic.id, articleIndex: last.articleIndex, articleId: last.articleId }
       : null;
-    return { completedArticles: [...new Set(completedArticles)], quizResults, lastOpenedArticle: validLast };
+    return { completedArticles: [...new Set(completedArticles)], quizResults, quizAttempts, discussionAnswers, lastOpenedArticle: validLast };
   } catch {
     return emptyProgress();
   }
@@ -139,6 +165,28 @@ export default function App() {
     ? initialRoute.articleIndex
     : initialProgress.lastOpenedArticle?.articleIndex ?? 0);
   const [query, setQuery] = useState('');
+  const [wordQuery, setWordQuery] = useState('');
+  const [languageQuery, setLanguageQuery] = useState('');
+  const [languageCategory, setLanguageCategory] = useState('Alle');
+  const [exerciseIndex, setExerciseIndex] = useState(0);
+  const [exerciseChoice, setExerciseChoice] = useState<number | null>(null);
+  const [exerciseChecked, setExerciseChecked] = useState(false);
+  const [exerciseScore, setExerciseScore] = useState(0);
+  const [exerciseStats, setExerciseStats] = useState<{attempts:number;best:number;lastScore:number;lastTotal:number;lastAt:number|null}>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('c1-mastery-language-exercises-v1') || '{}');
+      return {attempts:Number(value.attempts)||0,best:Number(value.best)||0,lastScore:Number(value.lastScore)||0,lastTotal:Number(value.lastTotal)||0,lastAt:typeof value.lastAt === 'number' ? value.lastAt : null};
+    } catch { return {attempts:0,best:0,lastScore:0,lastTotal:0,lastAt:null}; }
+  });
+  const currentLanguageExercise = languageExercises[exerciseIndex];
+
+
+  const [wordReviews, setWordReviews] = useState<Record<string, WordReview>>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('c1-mastery-word-reviews-v1') || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch { return {}; }
+  });
   const [words, setWords] = useState<string[]>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('c1-mastery-words') || '[]');
@@ -156,7 +204,37 @@ export default function App() {
 
   const done = progress.completedArticles;
   const plannedArticles = topics.reduce((total, topic) => total + topic.articles.length, 0);
-  const completion = Math.round(Math.min(done.length, plannedArticles) / plannedArticles * 100);
+  const availableArticles = topics.reduce((total, topic) => total + (topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0)), 0);
+  const completedAvailableArticles = done.filter(id => {
+    const [topicId, rawIndex] = id.split('-');
+    const index = Number(rawIndex);
+    return Number.isInteger(index) && (topicId === 'digital' ? index >= 0 && index < 3 : Boolean(generatedArticles[topicId]?.[index]));
+  }).length;
+  const completion = availableArticles ? Math.round(completedAvailableArticles / availableArticles * 100) : 0;
+  const quizAttempts = progress.quizAttempts;
+  const quizAverage = quizAttempts.length
+    ? Math.round(quizAttempts.reduce((sum, attempt) => sum + (attempt.total ? attempt.score / attempt.total * 100 : 0), 0) / quizAttempts.length)
+    : 0;
+  const quizPassed = quizAttempts.filter(attempt => attempt.total > 0 && attempt.score / attempt.total >= 0.6).length;
+  const recentAttempts = [...quizAttempts].reverse().slice(0, 5);
+  const savedWordDetails = useMemo(() => {
+    const allArticles = [digitalArticle, digitalArticle2, digitalArticle3, ...Object.values(generatedArticles).flat()];
+    const vocabulary: VocabularyDetail[] = allArticles.flatMap(article => article.vocabulary as VocabularyDetail[]);
+    const normalizedQuery = wordQuery.trim().toLocaleLowerCase('de');
+    return [...words]
+      .sort((a, b) => a.localeCompare(b, 'de'))
+      .filter(word => !normalizedQuery || word.toLocaleLowerCase('de').includes(normalizedQuery))
+      .map(word => ({ word, detail: vocabulary.find(item => item.word.toLocaleLowerCase('de') === word.toLocaleLowerCase('de')) }));
+  }, [words, wordQuery]);
+  const dueReviewWords = useMemo(
+    () => words.filter(word => !wordReviews[word] || wordReviews[word].dueAt <= Date.now()),
+    [words, wordReviews]
+  );
+  const currentReviewWord = dueReviewWords[0];
+  const currentReviewDetail: VocabularyDetail | undefined = currentReviewWord
+    ? savedWordDetails.find(item => item.word === currentReviewWord)?.detail
+      || ([...digitalArticle.vocabulary, ...digitalArticle2.vocabulary, ...digitalArticle3.vocabulary, ...Object.values(generatedArticles).flat().flatMap(article => article.vocabulary)] as VocabularyDetail[]).find(item => item.word.toLocaleLowerCase('de') === currentReviewWord.toLocaleLowerCase('de'))
+    : undefined;
   const filteredTopics = useMemo(
     () => topics.filter(topic => (topic.title + topic.ar + topic.desc).toLowerCase().includes(query.toLowerCase())),
     [query]
@@ -168,6 +246,14 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem('c1-mastery-words', JSON.stringify(words)); } catch { /* storage may be unavailable */ }
   }, [words]);
+  
+  useEffect(() => {
+    try { localStorage.setItem('c1-mastery-word-reviews-v1', JSON.stringify(wordReviews)); } catch { /* storage may be unavailable */ }
+  }, [wordReviews]);
+  useEffect(() => {
+    try { localStorage.setItem('c1-mastery-language-exercises-v1', JSON.stringify(exerciseStats)); } catch { /* storage may be unavailable */ }
+  }, [exerciseStats]);
+
 
   useEffect(() => {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* storage may be unavailable */ }
@@ -178,7 +264,7 @@ export default function App() {
     document.documentElement.style.colorScheme = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage may be unavailable */ }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    metaTheme?.setAttribute('content', theme === 'dark' ? '#10151D' : '#F6F7F9');
+    metaTheme?.setAttribute('content', theme === 'dark' ? '#111A15' : '#F7F6F0');
   }, [theme]);
 
   const currentRoute = (): AppRoute => {
@@ -297,6 +383,7 @@ export default function App() {
   const pageTitle = view === 'home' ? 'Übersicht'
     : view === 'library' ? 'Themenbibliothek'
     : view === 'words' ? 'Mein Wortschatz'
+    : view === 'language' ? 'Redemittel & Grammatik'
     : view === 'article' ? 'Leseeinheit'
     : active.title;
 
@@ -320,13 +407,16 @@ export default function App() {
           <button className={view === 'words' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'words' })}>
             <Bookmark /><span>Mein Wortschatz</span><em>{words.length}</em>
           </button>
+          <button className={view === 'language' ? 'nav-item active' : 'nav-item'} onClick={() => navigateTo({ view: 'language' })}>
+            <Brain /><span>Redemittel & Grammatik</span><em>{languageItems.length}</em>
+          </button>
         </nav>
 
         <div className="sidebar-progress">
           <div className="progress-orbit" style={{ background: `conic-gradient(var(--accent) ${completion * 3.6}deg, var(--line) 0deg)` }}><span>{completion}%</span></div>
           <div><strong>Dein Lernziel</strong><p>Schritt für Schritt zu sicherem C1-Deutsch.</p></div>
           <div className="progress-track"><i style={{ width: completion + '%' }} /></div>
-          <small>{done.length} von {plannedArticles} Artikeln abgeschlossen</small>
+          <small>{completedAvailableArticles} von {availableArticles} verfügbaren Artikeln abgeschlossen</small>
         </div>
 
         <div className="sidebar-footer">
@@ -356,7 +446,7 @@ export default function App() {
           {view === 'home' && (
             <>
               <section className="welcome-row">
-                <div><span className="eyebrow">DEIN PERSÖNLICHER LERNRAUM</span><h1>Willkommen zurück.</h1><p>Heute ist ein guter Tag, um deinem C1-Ziel ein Stück näherzukommen.</p></div>
+                <div><span className="eyebrow">DEIN PERSÖNLICHER LERNRAUM</span><h1>Willkommen zurück.</h1><p>Ein klarer Lernweg, anspruchsvolle Texte und neue sprachliche Nuancen – alles an einem Ort.</p></div>
                 <div className="date-badge"><span className="date-dot" /> DEIN LERNFORTSCHRITT</div>
               </section>
 
@@ -365,7 +455,7 @@ export default function App() {
                   <span className="hero-kicker"><Sparkles /> DEUTSCH AUF C1-NIVEAU</span>
                   <h2>Sprache verstehen.<br /><em>Nuancen erkennen.</em></h2>
                   <p>Lies anspruchsvolle Texte, entdecke präzise Formulierungen und entwickle ein sicheres Sprachgefühl – Schritt für Schritt.</p>
-                  <button className="button-primary" onClick={resumeLearning}>Weiterlernen <ArrowRight /></button>
+                  <div className="hero-actions"><button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlernen' : 'Jetzt starten'} <ArrowRight /></button><button className="hero-secondary" onClick={() => navigateTo({ view: 'library' })}>Themen entdecken</button></div>
                 </div>
                 <div className="hero-visual" aria-hidden="true">
                   <div className="hero-ring ring-one" /><div className="hero-ring ring-two" />
@@ -378,14 +468,39 @@ export default function App() {
 
               <section className="stats-grid" aria-label="Lernstatistik">
                 <StatCard icon={<Library />} value={topics.length} label="Themenbereiche" detail={plannedArticles + ' Artikel geplant'} />
-                <StatCard icon={<BookOpen />} value={done.length + ' / ' + plannedArticles} label="Artikel abgeschlossen" detail="Dein Lesefortschritt" />
+                <StatCard icon={<BookOpen />} value={completedAvailableArticles + ' / ' + availableArticles} label="Artikel abgeschlossen" detail="Verfügbare Leseeinheiten" />
                 <StatCard icon={<Bookmark />} value={words.length} label="Gespeicherte Wörter" detail="Dein persönliches Lexikon" />
                 <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
               </section>
 
-              <section className="section-heading">
-                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>{topics.length} Themen · drei Perspektiven je Thema · ein klares Lernziel</p></div>
-                <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen <ArrowRight /></button>
+              <section className="progress-dashboard">
+                <div className="section-heading"><div><span className="eyebrow">DEINE LERNANALYSE</span><h2>Dein Fortschritt im Überblick</h2><p>Ausgewertet aus deinen gespeicherten Leseabschlüssen und Quizversuchen.</p></div></div>
+                <div className="progress-metrics">
+                  <div className="progress-metric"><span>Verfügbare Artikel abgeschlossen</span><strong>{completedAvailableArticles} <small>/ {availableArticles}</small></strong><div className="metric-track"><i style={{width: completion + '%'}} /></div></div>
+                  <div className="progress-metric"><span>Durchschnittliche Quizleistung</span><strong>{quizAttempts.length ? quizAverage + '%' : '–'}</strong><small>{quizAttempts.length} gespeicherte {quizAttempts.length === 1 ? 'Versuch' : 'Versuche'}</small></div>
+                  <div className="progress-metric"><span>Quiz bestanden</span><strong>{quizPassed} <small>/ {quizAttempts.length}</small></strong><small>Bestanden ab 60 %</small></div>
+                </div>
+                <div className="progress-topic-list"><h3>Fortschritt nach Themen</h3>
+                  {topics.filter(topic => topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0)).map(topic => {
+                    const total = topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0);
+                    const completed = done.filter(id => id.startsWith(topic.id + '-') && Number(id.slice(topic.id.length + 1)) < total).length;
+                    return <div className="progress-topic-row" key={topic.id}><span>{topic.title}</span><div className="metric-track"><i style={{width: (completed / total * 100) + '%'}} /></div><strong>{completed}/{total}</strong></div>;
+                  })}
+                </div>
+                <div className="recent-quiz-results"><h3>DEINE LETZTEN QUIZVERSUCHE</h3>
+                  {recentAttempts.length ? recentAttempts.map((attempt,index) => {
+                    const topic = topics.find(item => attempt.articleId.startsWith(item.id + '-'));
+                    const articleNumber = Number(attempt.articleId.slice((topic?.id.length || 0) + 1));
+                    const title = topic?.articles[articleNumber] || 'Artikel';
+                    const percent = attempt.total ? Math.round(attempt.score / attempt.total * 100) : 0;
+                    return <div className="recent-quiz-row" key={attempt.articleId + attempt.completedAt + index}><div><strong>{title}</strong><small>{topic?.title || 'Thema'} · {attempt.completedAt ? new Date(attempt.completedAt).toLocaleDateString('de-DE') : 'Datum unbekannt'}</small></div><b>{attempt.score}/{attempt.total} · {percent}%</b></div>;
+                  }) : <p className="no-quiz-results">Du hast noch keine Quizversuche gespeichert. Nach deinem ersten Test erscheinen deine Ergebnisse hier.</p>}
+                </div>
+              </section>
+
+              <section className="section-heading dashboard-topics-heading">
+                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>Wähle ein Themenfeld und vertiefe dein C1-Verständnis in drei Perspektiven.</p></div>
+                <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle {topics.length} Themen <ArrowRight /></button>
               </section>
               <section className="topic-grid">
                 {topics.slice(0, 6).map((topic, index) => <TopicCard key={topic.id} topic={topic} number={index + 1} total={topics.length} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
@@ -468,7 +583,7 @@ export default function App() {
               </div>
 
               <section id="vocab" className="learning-section"><span className="eyebrow">01 / WORTSCHATZ</span><h2>C1-Wortschatz</h2><p className="section-description">Lerne neue Wörter im Kontext – mit Bedeutung und Beispielen.</p>
-                <div className="vocabulary-table">{currentArticle.vocabulary.map((item, index) => <div className="vocabulary-row" key={item.word}><div className="vocab-number">{String(index + 1).padStart(2, '0')}</div><div className="vocab-main"><strong>{item.word}</strong><small>{item.type}</small></div><div className="vocab-definition"><span>{item.meaning}</span><p>{item.example}</p><small>{item.translation}</small></div><button className={words.includes(item.word) ? 'bookmark-button saved' : 'bookmark-button'} aria-label="Wort speichern" onClick={() => setWords(previous => previous.includes(item.word) ? previous.filter(word => word !== item.word) : [...previous, item.word])}><Bookmark fill={words.includes(item.word) ? 'currentColor' : 'none'} /></button></div>)}</div>
+                <div className="vocabulary-table">{(currentArticle.vocabulary as VocabularyDetail[]).map((item, index) => <div className="vocabulary-row" key={item.word}><div className="vocab-number">{String(index + 1).padStart(2, '0')}</div><div className="vocab-main"><strong>{item.word}</strong><small>{item.type}</small></div><div className="vocab-definition"><span>{item.meaning}</span><p>{item.example}</p><small>{item.translation}</small>{(item.genitive || item.plural || item.verbForms || item.preposition || item.collocations?.length) && <div className="vocab-grammar"><strong>Grammatik & Gebrauch</strong>{item.genitive && <span>Genitiv: {item.genitive}</span>}{item.plural && <span>Plural: {item.plural}</span>}{item.verbForms && <span>Formen: {item.verbForms}</span>}{item.preposition && <span>Präposition: {item.preposition}{item.case ? ` + ${item.case}` : ''}</span>}{item.collocations?.length ? <span>Typische Verbindungen: {item.collocations.join(' · ')}</span> : null}</div>}</div><button className={words.includes(item.word) ? 'bookmark-button saved' : 'bookmark-button'} aria-label="Wort speichern" onClick={() => setWords(previous => previous.includes(item.word) ? previous.filter(word => word !== item.word) : [...previous, item.word])}><Bookmark fill={words.includes(item.word) ? 'currentColor' : 'none'} /></button></div>)}</div>
               </section>
 
               <section id="phrases" className="learning-section"><span className="eyebrow">02 / AUSDRUCK</span><h2>Redemittel & C1-Ausdrücke</h2><div className="phrase-grid">{currentArticle.phrases.map((phrase, index) => <div className="phrase-card" key={phrase.phrase}><span>0{index + 1}</span><strong>{phrase.phrase}</strong><p>{phrase.meaning}</p><small>{phrase.use}</small></div>)}</div></section>
@@ -476,20 +591,99 @@ export default function App() {
               <section id="structures" className="learning-section"><span className="eyebrow">03 / GRAMMATIK IM KONTEXT</span><h2>Komplexe Satzstrukturen</h2>{currentArticle.structures.map((structure, index) => <div className="structure-row" key={structure.sentence}><span>0{index + 1}</span><div><strong>{structure.sentence}</strong><p>{structure.explain}</p></div></div>)}</section>
 
               <section id="quiz" className="learning-section"><span className="eyebrow">04 / LESEVERSTÄNDNIS</span><h2>Prüfe dein Verständnis</h2>{currentArticle.questions.map((question, index) => <div className="quiz-card" key={question.q}><strong>{index + 1}. {question.q}</strong>{question.options.map((option, optionIndex) => <label className={checked ? (optionIndex === question.answer ? 'correct' : answers[index] === optionIndex ? 'incorrect' : '') : answers[index] === optionIndex ? 'selected' : ''} key={option}><input type="radio" name={'q' + index} checked={answers[index] === optionIndex} disabled={checked} onChange={() => setAnswers(previous => ({ ...previous, [index]: optionIndex }))} /><span>{option}</span></label>)}{checked && <p className="quiz-explanation">{answers[index] === question.answer ? 'Richtig!' : 'Noch nicht ganz.'} {question.why}</p>}</div>)}
-                <button className="button-primary" onClick={() => { const score = currentArticle.questions.filter((question, index) => answers[index] === question.answer).length; setChecked(true); setProgress(previous => ({ ...previous, quizResults: { ...previous.quizResults, [currentArticle.id]: { answers, score, total: currentArticle.questions.length, completedAt: new Date().toISOString() } } })); }} disabled={Object.keys(answers).length !== currentArticle.questions.length || checked}>Antworten überprüfen <Check /></button>
+                <button className="button-primary" onClick={() => { const score = currentArticle.questions.filter((question, index) => answers[index] === question.answer).length; setChecked(true); setProgress(previous => {
+                    const result = { answers, score, total: currentArticle.questions.length, completedAt: new Date().toISOString() };
+                    return { ...previous, quizResults: { ...previous.quizResults, [currentArticle.id]: result }, quizAttempts: [...previous.quizAttempts, { articleId: currentArticle.id, ...result }] };
+                  }); }} disabled={Object.keys(answers).length !== currentArticle.questions.length || checked}>Antworten überprüfen <Check /></button>
                 {checked && <p className="quiz-score">Dein Ergebnis: {currentArticle.questions.filter((question, index) => answers[index] === question.answer).length} von {currentArticle.questions.length} richtig.</p>}
+                {checked && <button className="quiz-retry-button" onClick={() => { setAnswers({}); setChecked(false); }}>Erneut versuchen <ArrowRight /></button>}
+                {progress.quizAttempts.filter(attempt => attempt.articleId === currentArticle.id).length > 0 && <div className="quiz-history"><h3>Deine bisherigen Versuche</h3><div className="quiz-history-list">{progress.quizAttempts.filter(attempt => attempt.articleId === currentArticle.id).slice().reverse().map((attempt, index) => <div className="quiz-history-row" key={attempt.completedAt + '-' + index}><span>Versuch {progress.quizAttempts.filter(item => item.articleId === currentArticle.id).length - index}</span><strong>{attempt.score}/{attempt.total} · {Math.round(attempt.score / Math.max(1, attempt.total) * 100)}%</strong><time>{attempt.completedAt ? new Date(attempt.completedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'Gespeichert'}</time></div>)}</div></div>}
               </section>
 
-              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); navigateTo({ view: 'topic', topicId: active.id }); }}>Artikel abschließen <Check /></button></section>
+              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea value={progress.discussionAnswers[currentArticle.id] || ''} onChange={event => setProgress(previous => ({ ...previous, discussionAnswers: { ...previous.discussionAnswers, [currentArticle.id]: event.target.value } }))} placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); const nextIndex = articleIndex + 1; const hasNext = active.id === 'digital' ? nextIndex < 3 : Boolean(generatedArticles[active.id]?.[nextIndex]); if (hasNext) openArticle(active, nextIndex); else navigateTo({ view: 'topic', topicId: active.id }); }}>{done.includes(currentArticle.id) ? 'Weiterlernen' : 'Artikel abschließen'} <Check /></button></section>
+            </>
+          )}
+
+
+          {view === 'language' && (
+            <>
+              <section className="page-intro language-intro"><span className="eyebrow">SPRACHLICHE PRÄZISION AUF C1</span><h1>Redemittel & Grammatik</h1><p>Formuliere differenzierter, verknüpfe Argumente präzise und erkenne anspruchsvolle Satzmuster.</p></section>
+              <section className="language-overview">
+                <div><strong>{languageItems.length}</strong><span>Lernbausteine</span></div>
+                <div><strong>{languageItems.filter(item => item.category === 'Grammatik').length}</strong><span>Grammatikmuster</span></div>
+                <div><strong>{new Set(languageItems.map(item => item.category)).size}</strong><span>Lernbereiche</span></div>
+              </section>
+
+              <section className="language-practice" aria-labelledby="language-practice-title">
+                <div className="language-practice-heading"><div><span className="eyebrow">AKTIVES TRAINING</span><h2 id="language-practice-title">Wissen anwenden</h2><p>Teste, ob du die Redemittel nicht nur erkennst, sondern auch passend einsetzen kannst.</p></div><div className="language-practice-score"><strong>{exerciseStats.best}/{languageExercises.length}</strong><span>Bestes Ergebnis</span></div></div>
+                <div className="language-exercise-progress"><div><span>Übung {exerciseIndex+1} von {languageExercises.length}</span><strong>{exerciseScore} richtig</strong></div><i><b style={{width:((exerciseIndex+(exerciseChecked?1:0))/languageExercises.length*100)+'%'}} /></i></div>
+                <article className="language-exercise-card">
+                  <div className="language-exercise-top"><span>{currentLanguageExercise.kind}</span><small>C1 · ANWENDUNG</small></div>
+                  <p className="language-exercise-context">{currentLanguageExercise.context}</p><h3>{currentLanguageExercise.prompt}</h3>
+                  <div className="language-exercise-options">
+                    {currentLanguageExercise.options.map((option,index) => <button key={option} disabled={exerciseChecked} className={exerciseChecked ? index === currentLanguageExercise.answer ? 'correct' : exerciseChoice === index ? 'incorrect' : '' : exerciseChoice === index ? 'selected' : ''} onClick={() => setExerciseChoice(index)}><span>{String.fromCharCode(65+index)}</span>{option}{exerciseChecked && index === currentLanguageExercise.answer && <Check />}</button>)}
+                  </div>
+                  {exerciseChecked && <div className={'language-exercise-feedback '+(exerciseChoice === currentLanguageExercise.answer ? 'is-correct' : 'is-incorrect')}><strong>{exerciseChoice === currentLanguageExercise.answer ? 'Richtig! Sehr gut.' : 'Noch nicht ganz.'}</strong><p>{currentLanguageExercise.explanation}</p></div>}
+                  <div className="language-exercise-actions">
+                    {!exerciseChecked ? <button className="button-primary" disabled={exerciseChoice === null} onClick={() => {setExerciseChecked(true);if(exerciseChoice === currentLanguageExercise.answer)setExerciseScore(value=>value+1);}}>Antwort prüfen <Check /></button> : <button className="button-primary" onClick={() => {
+                      if (exerciseIndex === languageExercises.length-1) {
+                        const finalScore = exerciseScore;
+                        setExerciseStats(previous => ({attempts:previous.attempts+1,best:Math.max(previous.best,finalScore),lastScore:finalScore,lastTotal:languageExercises.length,lastAt:Date.now()}));
+                        setExerciseIndex(0);setExerciseChoice(null);setExerciseChecked(false);setExerciseScore(0);
+                      } else {setExerciseIndex(value=>value+1);setExerciseChoice(null);setExerciseChecked(false);}
+                    }}>{exerciseIndex === languageExercises.length-1 ? 'Ergebnis speichern & neu starten' : 'Nächste Aufgabe'} <ArrowRight /></button>}
+                    <button className="language-exercise-reset" onClick={() => {setExerciseIndex(0);setExerciseChoice(null);setExerciseChecked(false);setExerciseScore(0);}}>Neu beginnen</button>
+                  </div>
+                </article>
+                {exerciseStats.attempts > 0 && <p className="language-exercise-history">Bisher {exerciseStats.attempts} {exerciseStats.attempts === 1 ? 'Versuch' : 'Versuche'} · Letztes Ergebnis: {exerciseStats.lastScore}/{exerciseStats.lastTotal}{exerciseStats.lastAt ? ' · '+new Date(exerciseStats.lastAt).toLocaleDateString('de-DE') : ''}</p>}
+              </section>
+
+              <label className="search-field language-search"><Search /><input value={languageQuery} onChange={event => setLanguageQuery(event.target.value)} placeholder="Redemittel, Bedeutung oder Anwendung suchen …" /><kbd>{languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).length}</kbd></label>
+              <div className="language-filters" aria-label="Lernbereiche filtern">
+                {['Alle','Argumentation','Abwägung','Ursache & Folge','Schlussfolgerung','Grammatik'].map(category => <button key={category} className={languageCategory === category ? 'active' : ''} onClick={() => setLanguageCategory(category)}>{category}</button>)}
+              </div>
+              <section className="language-card-grid">
+                {languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).map((item,index) => <article className="language-card" key={item.phrase}>
+                  <div className="language-card-top"><span>{item.category}</span><small>{String(index+1).padStart(2,'0')}</small></div>
+                  <h2>{item.phrase}</h2>
+                  <p className="language-meaning" dir="rtl">{item.meaning}</p>
+                  <div className="language-function"><strong>Wann verwendet man das?</strong><p>{item.function}</p></div>
+                  <div className="language-example"><strong>Beispiel auf C1-Niveau</strong><p>{item.example}</p><small dir="rtl">{item.translation}</small></div>
+                  {item.pattern && <div className="language-pattern"><strong>Satzbau</strong><code>{item.pattern}</code></div>}
+                </article>)}
+              </section>
+              {languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).length === 0 && <div className="empty-state"><Search /><strong>Keine passenden Lernbausteine</strong><p>Ändere den Suchbegriff oder wähle einen anderen Bereich.</p></div>}
             </>
           )}
 
           {view === 'words' && (
             <>
               <section className="page-intro"><span className="eyebrow">DEIN PERSÖNLICHES LEXIKON</span><h1>Mein Wortschatz</h1><p>Deine gespeicherten C1-Wörter und Ausdrücke – gesammelt beim Lesen.</p></section>
-              <div className="word-summary"><div><strong>{words.length}</strong><span>Gespeicherte Wörter</span></div><div><strong>Deutsch</strong><span>Deine Zielsprache</span></div><div><strong>C1</strong><span>Aktuelles Lernniveau</span></div></div>
-              <div className="word-collection">{(words.length ? words : ['maßgeblich', 'die Herausforderung', 'etwas in Frage stellen']).map((word, index) => <div className="saved-word-row" key={word}><span>{String(index + 1).padStart(2, '0')}</span><strong>{word}</strong><button className="bookmark-button saved" onClick={() => setWords(previous => previous.filter(item => item !== word))} aria-label="Wort entfernen"><Bookmark fill="currentColor" /></button></div>)}</div>
-              {!words.length && <p className="empty-hint">Deine gespeicherten Wörter erscheinen hier, sobald du sie in einem Artikel markierst.</p>}
+              <div className="word-summary"><div><strong>{words.length}</strong><span>Gespeicherte Wörter</span></div><div><strong>{savedWordDetails.length}</strong><span>Treffer in deiner Suche</span></div><div><strong>C1</strong><span>Deine Zielsprache</span></div></div>
+              <section className="word-review-panel">
+                <div className="word-review-heading">
+                  <div><span className="eyebrow">AKTIVES WORTSCHATZTRAINING</span><h2>Wiederholen & behalten</h2><p>Wiederhole gespeicherte Wörter in passenden Abständen, damit sie langfristig abrufbar bleiben.</p></div>
+                  <div className="word-review-count"><strong>{dueReviewWords.length}</strong><span>fällig</span></div>
+                </div>
+                {currentReviewWord ? <article className="word-review-card">
+                  <div className="word-review-card-top"><span>JETZT WIEDERHOLEN</span><small>{words.length - dueReviewWords.length + 1} / {words.length} im aktuellen Fälligkeitsstapel</small></div>
+                  <h3>{currentReviewWord}</h3>
+                  {currentReviewDetail ? <div className="word-review-answer"><span>{currentReviewDetail.type}</span><p>{currentReviewDetail.meaning}</p>{currentReviewDetail.example && <small>{currentReviewDetail.example}</small>}{currentReviewDetail.translation && <small dir="rtl">{currentReviewDetail.translation}</small>}</div> : <p className="saved-word-unavailable">Öffne den Originalartikel für die vollständige Wortanalyse und den Satzzusammenhang.</p>}
+                  <div className="word-review-actions">
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+10*60*1000,repetitions:0,lastGrade:'again'}}))}>Nochmal <small>10 Min.</small></button>
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+24*60*60*1000,repetitions:(previous[currentReviewWord]?.repetitions||0)+1,lastGrade:'hard'}}))}>Schwierig <small>1 Tag</small></button>
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+3*24*60*60*1000,repetitions:(previous[currentReviewWord]?.repetitions||0)+1,lastGrade:'good'}}))}>Gut <small>3 Tage</small></button>
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+7*24*60*60*1000,repetitions:(previous[currentReviewWord]?.repetitions||0)+1,lastGrade:'easy'}}))}>Einfach <small>7 Tage</small></button>
+                  </div>
+                </article> : <div className="word-review-empty"><Check /><strong>Alles wiederholt!</strong><p>Zurzeit sind keine Wörter fällig. Deine nächsten Wiederholungen sind bereits eingeplant.</p></div>}
+              </section>
+              <label className="search-field word-search"><Search /><input value={wordQuery} onChange={event => setWordQuery(event.target.value)} placeholder="Gespeichertes Wort suchen …" /><kbd>{savedWordDetails.length}</kbd></label>
+              {words.length > 0 ? (
+                savedWordDetails.length > 0 ? <div className="word-collection">{savedWordDetails.map(({ word, detail }, index) => <article className="saved-word-card" key={word}>
+                  <div className="saved-word-card-top"><span>{String(index + 1).padStart(2, '0')}</span><strong>{word}</strong><button className="bookmark-button saved" onClick={() => setWords(previous => previous.filter(item => item !== word))} aria-label={word + ' entfernen'} title="Wort entfernen"><Bookmark fill="currentColor" /></button></div>
+                  {detail ? <div className="saved-word-detail"><span>{detail.type}</span><p>{detail.meaning}</p><small>{detail.example}</small>{detail.translation && <small dir="rtl">{detail.translation}</small>}</div> : <p className="saved-word-unavailable">Die ausführliche Wortanalyse findest du direkt im Artikel, in dem du das Wort markiert hast.</p>}
+                </article>)}</div> : <div className="empty-state"><Search /><strong>Keine Treffer</strong><p>Versuche einen anderen Suchbegriff.</p></div>
+              ) : <div className="words-empty-state"><Bookmark /><h2>Dein Wortschatz beginnt hier</h2><p>Markiere ein Wort in einem Artikel und speichere es. Es erscheint anschließend hier – mit Bedeutung und Beispielen, sofern diese im Artikel hinterlegt sind.</p><button className="button-primary" onClick={() => navigateTo({ view: 'library' })}>Artikel entdecken <ArrowRight /></button></div>}
             </>
           )}
         </main>

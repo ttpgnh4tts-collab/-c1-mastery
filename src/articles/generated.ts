@@ -1741,7 +1741,7 @@ const phraseBank = [
 
 /* Ergänzende, themenspezifische C1-Begriffe. Diese Einträge werden in allen
    drei Artikeln des jeweiligen Themenfelds angezeigt und sind im Lesetext anklickbar. */
-type VocabularyEntry = { word: string; type: string; meaning: string; example: string; translation: string };
+type VocabularyEntry = { word: string; type: string; meaning: string; example: string; translation: string; plural?: string; genitive?: string; verbForms?: string; preposition?: string; case?: string; collocations?: string[] };
 const supplementaryVocabulary: Record<string, VocabularyEntry[]> = {
   bildung: [
     {word:'der Bildungsaufstieg',type:'Substantiv, maskulin',meaning:'الحراك التعليمي الصاعد؛ الانتقال إلى مستوى تعليمي أعلى',example:'Eine verlässliche Lernförderung kann den Bildungsaufstieg erleichtern.',translation:'يمكن للدعم التعليمي الموثوق أن يسهّل الحراك التعليمي الصاعد.'},
@@ -1892,22 +1892,98 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
    text:spec.outlook + '. Daraus ergibt sich, dass einfache Patentrezepte kaum weiterhelfen. Erforderlich ist vielmehr ein Ansatz, der unterschiedliche Interessen ernst nimmt, seine Annahmen offenlegt und bereit ist, aus den tatsächlichen Ergebnissen Konsequenzen zu ziehen.\n\nFür die weitere Entwicklung wird entscheidend sein, ob es gelingt, kurzfristige Bedürfnisse mit langfristiger Verantwortung zu verbinden. Nicht jede Maßnahme wird alle Erwartungen erfüllen; sie sollte jedoch nachvollziehbar begründet, verhältnismäßig gestaltet und regelmäßig überprüft werden. Gerade diese Bereitschaft zur Abwägung kennzeichnet einen sachlichen Umgang mit komplexen gesellschaftlichen Fragen.'
   }
  ]; 
- const vocabulary = [...theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]})), ...(supplementaryVocabulary[theme.id] || [])];
+ const bildungSectionsByArticle = [
+  [
+   {heading:'Bildung als Voraussetzung gesellschaftlicher Teilhabe',text:'Bildung eröffnet nicht nur berufliche Perspektiven. Sie befähigt Menschen dazu, politische Entscheidungen einzuordnen, ihre Interessen zu vertreten und am kulturellen Leben teilzunehmen. Damit ist sie eine wesentliche Voraussetzung demokratischer Teilhabe.\n\nAllerdings entsteht Bildungserfolg nicht allein durch individuelle Anstrengung. Lernbedingungen werden auch durch Wohnverhältnisse, finanzielle Ressourcen, Sprachumgebung und die Qualität pädagogischer Angebote geprägt. Wer diese Faktoren ausblendet, erklärt gesellschaftliche Unterschiede vorschnell zu persönlichen Leistungsunterschieden.'},
+   {heading:'Frühe Förderung und ihre Möglichkeiten',text:'Frühkindliche Bildung kann Entwicklungsprozesse unterstützen, bevor sich Lernrückstände verfestigen. Sprachbildung, verlässliche Bezugspersonen und eine anregende Lernumgebung stärken nicht nur fachliche Fähigkeiten, sondern auch Selbstvertrauen und soziale Kompetenzen. Besonders wirksam sind Angebote, die Familien einbeziehen und unterschiedliche Ausgangslagen berücksichtigen.\n\nEine Ausweitung von Betreuungsplätzen allein reicht jedoch nicht aus. Entscheidend sind pädagogische Qualität, ausreichend qualifiziertes Personal und kontinuierliche Zusammenarbeit zwischen Kitas, Schulen und weiteren Unterstützungsangeboten.'},
+   {heading:'Ungleiche Startbedingungen',text:'Kinder wachsen unter höchst unterschiedlichen Bedingungen auf. Während manche über einen ruhigen Arbeitsplatz, digitale Geräte und Unterstützung bei schulischen Aufgaben verfügen, müssen andere mit beengtem Wohnraum oder fehlender Lernbegleitung zurechtkommen. Gleiche Anforderungen können deshalb sehr unterschiedliche Anstrengungen voraussetzen.\n\nFormale Gleichbehandlung ist somit nicht automatisch gerecht. Eine chancengerechte Bildungspolitik muss erkennen, wo zusätzliche Unterstützung erforderlich ist, ohne betroffene Kinder zu stigmatisieren oder ihre Fähigkeiten zu unterschätzen.'},
+   {heading:'Was das Beispiel im Alltag zeigt',text:'Ein Kind, das bei Hausaufgaben keine Unterstützung erhält und zugleich eine neue Unterrichtssprache erlernen muss, benötigt möglicherweise mehr Zeit und gezielte Begleitung. Werden seine anfänglichen Schwierigkeiten ausschließlich als mangelnde Begabung interpretiert, können sich Nachteile über mehrere Bildungsübergänge hinweg verstärken.\n\nDas Beispiel verdeutlicht, weshalb individuelle Leistungen stets im Zusammenhang mit den jeweiligen Lernbedingungen betrachtet werden sollten. Förderung bedeutet dabei nicht, Anforderungen grundsätzlich zu senken, sondern den Zugang zu den notwendigen Lernvoraussetzungen zu verbessern.'},
+   {heading:'Bildungseinrichtungen gemeinsam stärken',text:'Ein tragfähiger Ansatz verbindet frühkindliche Förderung, multiprofessionelle Teams, Schulsozialarbeit und verlässliche Ganztagsangebote. Ressourcen sollten verstärkt dort eingesetzt werden, wo soziale Belastungen und Unterstützungsbedarf besonders hoch sind. Gleichzeitig benötigen pädagogische Fachkräfte Zeit für Beobachtung, Beratung und Kooperation.\n\nAuch Eltern müssen als Partner einbezogen werden. Verständliche Kommunikation, niedrigschwellige Beratungsangebote und eine wertschätzende Zusammenarbeit erleichtern es Familien, Bildungswege ihrer Kinder aktiv zu begleiten.'},
+   {heading:'Teilhabe als Maßstab',text:'Bildung wird ihrem gesellschaftlichen Auftrag erst gerecht, wenn Herkunft und Einkommen nicht maßgeblich darüber entscheiden, welche Entwicklungsmöglichkeiten ein Mensch erhält. Dazu braucht es langfristige Investitionen und eine Evaluation, die nicht nur Prüfungsleistungen, sondern auch Teilhabe und individuelle Entwicklung berücksichtigt.\n\nEine gerechte Bildungslandschaft verspricht nicht identische Lebensläufe. Sie schafft vielmehr faire Voraussetzungen dafür, dass unterschiedliche Fähigkeiten entdeckt und weiterentwickelt werden können.'}
+  ],
+  [
+   {heading:'Soziale Herkunft als struktureller Einflussfaktor',text:'Der Bildungserfolg hängt in vielen Fällen eng mit den sozialen Bedingungen zusammen, unter denen Kinder aufwachsen. Einkommen, Bildungsbiografien der Eltern, verfügbare Zeit und Kenntnisse über institutionelle Abläufe beeinflussen, welche Unterstützung Familien leisten können. Diese Zusammenhänge sind komplex und lassen sich nicht auf einzelne Entscheidungen reduzieren.\n\nProblematisch wird es, wenn die daraus entstehenden Unterschiede später als ausschließlich individuelle Leistung oder Begabung bewertet werden. Dann bleiben gesellschaftliche Voraussetzungen unsichtbar, obwohl sie Bildungswege erheblich mitprägen.'},
+   {heading:'Leistung bewerten – aber unter welchen Bedingungen?',text:'Leistungsbewertungen können Orientierung geben, Lernfortschritte sichtbar machen und Übergänge strukturieren. Auswahlentscheidungen sind jedoch nur dann überzeugend, wenn die Kriterien transparent sind und unterschiedliche Ausgangslagen angemessen berücksichtigt werden.\n\nWerden Noten unkritisch als objektiver Ausdruck persönlicher Fähigkeit verstanden, geraten außerschulische Vorteile aus dem Blick. Nachhilfe, kulturelles Kapital und die Vertrautheit der Eltern mit dem Bildungssystem können Leistungen fördern, ohne dass diese Unterstützung im Zeugnis sichtbar wird.'},
+   {heading:'Wie Privilegien weitergegeben werden',text:'Bildungsbezogene Vorteile wirken häufig kumulativ. Gute Unterstützung erleichtert den Zugang zu anspruchsvollen Bildungsgängen; diese eröffnen wiederum bessere Möglichkeiten für Ausbildung und Studium. Umgekehrt können frühe Benachteiligungen spätere Entscheidungen einschränken.\n\nDie Selektionsfunktion von Noten wird besonders kritisch, wenn Übergangsempfehlungen auf einer schmalen Momentaufnahme beruhen und Entwicklungspotenziale zu wenig berücksichtigen. Ein gerechtes Verfahren muss deshalb nachvollziehbar und überprüfbar sein.'},
+   {heading:'Ein Beispiel für ungleiche Unterstützung',text:'Zwei Kinder erzielen vergleichbare Ergebnisse. Eines erhält regelmäßig Nachhilfe, verfügt über einen eigenen Lernplatz und kann an kostenpflichtigen Förderangeboten teilnehmen. Das andere muss sich einen Arbeitsplatz teilen und erhält zu Hause kaum Unterstützung. Werden ihre Ergebnisse ohne diesen Kontext interpretiert, erscheint der Vorsprung des ersten Kindes möglicherweise als reine Eigenleistung.\n\nDas Beispiel zeigt nicht, dass Leistung bedeutungslos wäre. Es macht vielmehr deutlich, dass Leistung unter unterschiedlichen Bedingungen entsteht und bewertet wird.'},
+   {heading:'Gezielt ausgleichen statt pauschal behandeln',text:'Sozialindexbasierte Ressourcenverteilung kann Schulen mit besonderen Herausforderungen zusätzliche Mittel bereitstellen. Kostenfreie Lernförderung, transparente Übergangsverfahren und eine Beratung, die Familien unabhängig von ihrer Herkunft erreicht, ergänzen diesen Ansatz.\n\nSolche Maßnahmen müssen langfristig finanziert und anhand klarer Kriterien überprüft werden. Zugleich sollte vermieden werden, Kinder auf ihre soziale Lage zu reduzieren. Unterstützung ist dann erfolgreich, wenn sie Möglichkeiten erweitert und Selbstständigkeit stärkt.'},
+   {heading:'Gerechtigkeit und Leistungsprinzip verbinden',text:'Ein gerechtes Schulsystem muss Leistung anerkennen und zugleich die Bedingungen berücksichtigen, unter denen sie entsteht. Chancengerechtigkeit bedeutet nicht, alle Unterschiede einzuebnen, sondern vermeidbare Hindernisse abzubauen.\n\nEntscheidend ist daher eine Bildungspolitik, die individuelle Förderung mit struktureller Verantwortung verbindet. Erst wenn Bildungswege weniger stark von der sozialen Herkunft abhängen, kann das Leistungsprinzip glaubwürdig wirken.'}
+  ],
+  [
+   {heading:'Smartphones als pädagogische Herausforderung',text:'Smartphones gehören zum Alltag vieler Jugendlicher und beeinflussen Kommunikation, Informationssuche und Freizeitgestaltung. In Schulen treffen deshalb unterschiedliche Erwartungen aufeinander: Lehrkräfte möchten konzentriertes Lernen ermöglichen, während Schülerinnen und Schüler digitale Geräte als selbstverständlichen Teil ihrer Lebenswelt betrachten.\n\nDie Debatte lässt sich nicht sinnvoll auf die Frage reduzieren, ob Handys grundsätzlich gut oder schlecht sind. Entscheidend ist, in welchen Situationen ihre Nutzung Lernen unterstützt und wann sie Aufmerksamkeit, soziale Beziehungen oder das Wohlbefinden beeinträchtigt.'},
+   {heading:'Warum klare Regeln entlasten können',text:'Verbindliche Nutzungsregeln können Unterrichtsstörungen reduzieren und Schülerinnen und Schüler vor permanenter Ablenkung schützen. Handyfreie Phasen schaffen zudem Gelegenheiten für unmittelbare Gespräche und konzentrierte Gruppenarbeit. Besonders bei jüngeren Lernenden kann eine klare Struktur hilfreich sein, weil Selbstregulation erst schrittweise entwickelt wird.\n\nDamit Regeln akzeptiert werden, müssen sie verständlich, verhältnismäßig und konsequent umgesetzt werden. Ein Verbot ohne nachvollziehbare Begründung fördert dagegen eher Konflikte als Einsicht.'},
+   {heading:'Warum ein pauschales Verbot zu kurz greift',text:'Digitale Geräte können zugleich sinnvolle Lernwerkzeuge sein: Sie ermöglichen Recherche, barriereärmere Zugänge zu Informationen und kreative Projektarbeit. Werden Smartphones vollständig aus dem Schulalltag verbannt, fehlt möglicherweise ein geschützter Raum, in dem ein verantwortungsvoller Umgang eingeübt werden kann.\n\nHinzu kommt, dass nicht alle Schülerinnen und Schüler zu Hause dieselben Möglichkeiten haben, digitale Kompetenzen zu erwerben. Schule sollte deshalb auch dazu beitragen, Quellen zu bewerten, Datenschutz zu verstehen und digitale Kommunikation kritisch zu reflektieren.'},
+   {heading:'Zwischen Ablenkung und Lernwerkzeug',text:'Bei einer Rechercheaufgabe kann ein Smartphone den Zugang zu aktuellen Informationen erleichtern. Während einer Klassenarbeit oder in einer konflikthaften Situation kann dasselbe Gerät jedoch ablenken oder die Privatsphäre anderer verletzen. Nicht das Gerät allein entscheidet also über den pädagogischen Wert, sondern der konkrete Nutzungskontext.\n\nSolche Beispiele sprechen für abgestufte Regeln, die Unterrichtsphasen, Altersgruppen und Lernziele berücksichtigen.'},
+   {heading:'Regeln gemeinsam entwickeln',text:'Schulen können mit klaren handyfreien Zeiten, ausdrücklich erlaubten Lernnutzungen und transparenten Konsequenzen arbeiten. Schülerinnen und Schüler sollten an der Entwicklung der Regeln beteiligt werden, damit sie deren Zweck verstehen und Verantwortung übernehmen. Eltern benötigen ebenfalls verständliche Informationen, insbesondere wenn Erreichbarkeit oder Notfälle eine Rolle spielen.\n\nErgänzend sollte Medienbildung verbindlich stattfinden. Dazu gehören Selbstregulation, Umgang mit Cybermobbing, Datenschutz und die Fähigkeit, digitale Inhalte kritisch einzuordnen.'},
+   {heading:'Medienmündigkeit statt Symbolpolitik',text:'Ein zeitgemäßer Umgang mit Smartphones verbindet Schutz und Befähigung. Schulen müssen Lernräume schaffen, in denen Konzentration möglich ist, dürfen aber die digitale Lebenswirklichkeit junger Menschen nicht ausblenden.\n\nOb ein Verbot, begrenzte Nutzung oder ein differenziertes Regelwerk sinnvoll ist, hängt von Alter, Schulform und pädagogischem Konzept ab. Maßstab sollte sein, ob die Regelung Lernen, Selbstständigkeit und respektvolles Miteinander tatsächlich stärkt.'}
+  ]
+ ];
+ const finalSections = theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections;
+ const vocabularyGrammar: Record<string, Partial<VocabularyEntry>> = {
+  'die Chancengerechtigkeit': {genitive:'der Chancengerechtigkeit',plural:'meist ohne Plural',collocations:['Chancengerechtigkeit fördern','Chancengerechtigkeit gewährleisten']},
+  'die Bildungsbenachteiligung': {genitive:'der Bildungsbenachteiligung',plural:'meist ohne Plural',collocations:['Bildungsbenachteiligung abbauen','von Bildungsbenachteiligung betroffen sein']},
+  'die Durchlässigkeit': {genitive:'der Durchlässigkeit',plural:'die Durchlässigkeiten (selten)',collocations:['Durchlässigkeit des Bildungssystems','vertikale Durchlässigkeit']},
+  'die Selektionsfunktion': {genitive:'der Selektionsfunktion',plural:'die Selektionsfunktionen',collocations:['eine Selektionsfunktion erfüllen']},
+  'das Leistungsgefälle': {genitive:'des Leistungsgefälles',plural:'die Leistungsgefälle',collocations:['ein deutliches Leistungsgefälle','Leistungsgefälle ausgleichen']},
+  'der Bildungsaufstieg': {genitive:'des Bildungsaufstiegs',plural:'die Bildungsaufstiege',collocations:['sozialer Bildungsaufstieg','einen Bildungsaufstieg ermöglichen']},
+  'die Lernförderung': {genitive:'der Lernförderung',plural:'meist ohne Plural',collocations:['gezielte Lernförderung','kostenfreie Lernförderung']},
+  'die Übergangsempfehlung': {genitive:'der Übergangsempfehlung',plural:'die Übergangsempfehlungen',collocations:['eine Übergangsempfehlung aussprechen','verbindliche Übergangsempfehlung']},
+  'die Meinungsbildung': {genitive:'der Meinungsbildung',plural:'meist ohne Plural',collocations:['öffentliche Meinungsbildung','die Meinungsbildung beeinflussen']},
+  'der Informationsüberfluss': {genitive:'des Informationsüberflusses',plural:'meist ohne Plural',collocations:['mit Informationsüberfluss umgehen','unter Informationsüberfluss leiden']},
+  'die Medienordnung': {genitive:'der Medienordnung',plural:'die Medienordnungen',collocations:['demokratische Medienordnung','eine Medienordnung gestalten']},
+  'die Solidaritätsbereitschaft': {genitive:'der Solidaritätsbereitschaft',plural:'meist ohne Plural',collocations:['Solidaritätsbereitschaft zeigen','gesellschaftliche Solidaritätsbereitschaft']},
+  'die soziale Isolation': {genitive:'der sozialen Isolation',plural:'meist ohne Plural',collocations:['soziale Isolation verhindern','von sozialer Isolation betroffen sein']},
+  'das Vertrauen': {genitive:'des Vertrauens',plural:'meist ohne Plural',collocations:['Vertrauen aufbauen','Vertrauen in staatliche Institutionen']},
+  'die Grenzsetzung': {genitive:'der Grenzsetzung',plural:'die Grenzsetzungen',collocations:['klare Grenzsetzungen','Grenzen konsequent setzen']},
+  'die Entwicklungsphase': {genitive:'der Entwicklungsphase',plural:'die Entwicklungsphasen',collocations:['eine sensible Entwicklungsphase','altersgerechte Entwicklungsphasen']},
+  'die Erziehungsnorm': {genitive:'der Erziehungsnorm',plural:'die Erziehungsnormen',collocations:['gesellschaftliche Erziehungsnormen','Erziehungsnormen hinterfragen']},
+  'die Bürgerbeteiligung': {genitive:'der Bürgerbeteiligung',plural:'meist ohne Plural',collocations:['frühzeitige Bürgerbeteiligung','Bürgerbeteiligung ermöglichen']},
+  'die Gewaltenteilung': {genitive:'der Gewaltenteilung',plural:'meist ohne Plural',collocations:['Gewaltenteilung gewährleisten','Prinzip der Gewaltenteilung']},
+  'die politische Legitimation': {genitive:'der politischen Legitimation',plural:'meist ohne Plural',collocations:['politische Legitimation sichern','an Legitimation verlieren']},
+  'die Kaufentscheidung': {genitive:'der Kaufentscheidung',plural:'die Kaufentscheidungen',collocations:['eine informierte Kaufentscheidung','eine Kaufentscheidung treffen']},
+  'die Zielgruppenansprache': {genitive:'der Zielgruppenansprache',plural:'die Zielgruppenansprachen',collocations:['gezielte Zielgruppenansprache','personalisierte Zielgruppenansprache']},
+  'die Produktplatzierung': {genitive:'der Produktplatzierung',plural:'die Produktplatzierungen',collocations:['kommerzielle Produktplatzierung','Produktplatzierung kennzeichnen']}
+};
+ const vocabulary: VocabularyEntry[] = [
+  ...theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]})),
+  ...(supplementaryVocabulary[theme.id] || [])
+ ].map(item=>({...item,...(vocabularyGrammar[item.word] || {})}));
+
  const structures = [
-  {sentence:'Wenngleich ' + spec.benefit.charAt(0).toLowerCase()+spec.benefit.slice(1) + ', darf ' + spec.risk.charAt(0).toLowerCase()+spec.risk.slice(1) + ' nicht ausgeblendet werden.',explain:'Konzessivsatz mit „wenngleich“: Ein Argument wird eingeräumt, ohne die eigene differenzierte Position aufzugeben.'},
-  {sentence:'Nicht zuletzt dadurch, dass ' + spec.mechanism.charAt(0).toLowerCase()+spec.mechanism.slice(1) + ', wird die Debatte komplexer, als es zunächst den Anschein hat.',explain:'„Nicht zuletzt dadurch, dass“ hebt einen zusätzlichen Erklärungsfaktor hervor; der Nebensatz steht in Verbendstellung.'},
-  {sentence:'Je genauer die Folgen abgeschätzt werden, desto tragfähiger lassen sich politische und individuelle Entscheidungen begründen.',explain:'Korrelativer Komparativ „je … desto …“ beschreibt eine proportionale Beziehung.'}
+  {sentence:'Wenngleich die Maßnahme mit erheblichen Chancen verbunden ist, dürfen ihre möglichen Nebenfolgen nicht ausgeblendet werden.',explain:'Konzessivsatz mit „wenngleich“: Ein Vorteil wird eingeräumt, zugleich wird eine Einschränkung formuliert. Das finite Verb steht im Nebensatz am Ende.'},
+  {sentence:'Nicht zuletzt dadurch, dass unterschiedliche Interessen frühzeitig berücksichtigt werden, steigt die Akzeptanz einer gemeinsamen Lösung.',explain:'„Nicht zuletzt dadurch, dass“ benennt einen zusätzlichen Wirkungsfaktor. Im dass-Satz steht das finite Verb am Ende.'},
+  {sentence:'Je genauer die Folgen einer Entscheidung geprüft werden, desto tragfähiger lässt sie sich begründen.',explain:'Korrelativer Komparativ „je … desto …“: Zwei Entwicklungen stehen in einem proportionalen Verhältnis.'}
  ];
  const questions = [
-  {q:'Welche übergeordnete Perspektive prägt den Text?',options:['Eine ausschließlich individuelle Erklärung des Problems.','Eine Abwägung zwischen Nutzen, Risiken und strukturellen Rahmenbedingungen.','Die Forderung, jede Veränderung grundsätzlich abzulehnen.','Die Annahme, wirtschaftliche Kennzahlen seien allein entscheidend.'],answer:1,why:'Der Text verbindet mögliche Vorteile mit Nebenwirkungen und fragt nach den institutionellen Bedingungen.'},
-  {q:'Worin liegt laut Text eine zentrale Gefahr?',options:['Dass alle Beteiligten dieselben Interessen verfolgen.','Dass strukturelle Probleme individualisiert und ihre Verteilungswirkungen übersehen werden.','Dass langfristige Perspektiven grundsätzlich irrelevant sind.','Dass öffentliche Debatten zu viele unterschiedliche Stimmen enthalten.'],answer:1,why:'Die Analyse kritisiert, dass Verantwortung einzelnen Personen zugeschrieben werden kann, obwohl Rahmenbedingungen entscheidend sind.'},
-  {q:'Welche Voraussetzung wird für eine tragfähige Lösung betont?',options:['Der Verzicht auf nachvollziehbare Kriterien.','Die ausschließliche Orientierung an kurzfristigen Erfolgen.','Transparenz, Beteiligung und die Überprüfung tatsächlicher Folgen.','Die Übertragung sämtlicher Verantwortung auf Einzelne.'],answer:2,why:'Im Schlussabschnitt werden klare Zuständigkeiten, nachvollziehbare Kriterien und Wirkungskontrolle hervorgehoben.'},
-  {q:'Welche Funktion hat das konkrete Beispiel im Text?',options:['Es ersetzt die Analyse durch eine persönliche Anekdote.','Es verdeutlicht, wie abstrakte Leitbilder unter realen Bedingungen unterschiedlich wirken.','Es beweist, dass alle Einzelfälle gleich verlaufen.','Es dient ausschließlich der emotionalen Zuspitzung.'],answer:1,why:'Das Beispiel zeigt, dass dieselbe Maßnahme je nach Lebenslage unterschiedliche Folgen haben kann.'}
+  {
+   q:'Welche Aussage beschreibt den thematischen Schwerpunkt des Artikels am treffendsten?',
+   options:[spec.focus, spec.benefit, spec.risk, spec.outlook],
+   answer:0,
+   why:'Diese Aussage formuliert den Schwerpunkt, der im ersten Abschnitt eingeführt und im weiteren Verlauf eingeordnet wird.'
+  },
+  {
+   q:'Welche mögliche positive Entwicklung wird im Text ausdrücklich genannt?',
+   options:[spec.risk, spec.mechanism, spec.benefit, spec.outlook],
+   answer:2,
+   why:'Der Abschnitt zu den Chancen erläutert diesen möglichen Nutzen und nennt zugleich Bedingungen für seine Verwirklichung.'
+  },
+  {
+   q:'Welches Risiko beziehungsweise welcher Zielkonflikt wird im Artikel hervorgehoben?',
+   options:[spec.benefit, spec.outlook, spec.response, spec.risk],
+   answer:3,
+   why:'Der Abschnitt zu Grenzen und Risiken beschreibt diesen Einwand und ordnet seine möglichen Folgen ein.'
+  },
+  {
+   q:'Welcher Lösungsansatz wird im Artikel vorgeschlagen?',
+   options:[spec.mechanism, spec.risk, spec.response, spec.focus],
+   answer:2,
+   why:'Der Lösungsabschnitt nennt diesen Ansatz und erläutert, welche Zuständigkeiten und Voraussetzungen für die Umsetzung wichtig sind.'
+  }
  ];
  return {
   id:theme.id+'-'+index,title:spec.title,level:'C1',readingMinutes:10,
   lead:'Eine differenzierte Analyse von ' + spec.focus.charAt(0).toLowerCase()+spec.focus.slice(1) + ' und den damit verbundenen gesellschaftlichen Zielkonflikten.',
-  sections,vocabulary,phrases:phraseBank,structures,questions,
+  sections:finalSections,vocabulary,phrases:phraseBank,structures,questions,
   discussion:'Nehmen Sie begründet Stellung zu folgender Frage: Wie lässt sich im Themenfeld „' + spec.title + '“ ein angemessener Ausgleich zwischen individuellen Interessen und gesellschaftlicher Verantwortung erreichen? Beziehen Sie mindestens zwei Perspektiven, ein Gegenargument und ein konkretes Beispiel ein.'
  } as const;
 };
