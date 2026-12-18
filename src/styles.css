@@ -538,3 +538,80 @@ body { font-family: Inter, sans-serif; font-size: 14px; line-height: 1.55; }
   .interactive-text { font-size: 14px; line-height: 2; }
   .reading-anchor { font-size: 10px; }
 }
+
+
+/* Exam-relevance labels for the reordered C1 topic library */
+.priority-disclaimer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: baseline;
+  padding: 13px 15px;
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted-strong);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.priority-disclaimer strong { color: var(--text); }
+
+.topic-priority-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 9px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: 700 9px/1.3 Inter, sans-serif;
+  letter-spacing: .15px;
+}
+.priority-very-high {
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: color-mix(in srgb, var(--warning) 22%, transparent);
+}
+.priority-high {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.priority-medium {
+  color: var(--muted-strong);
+  background: var(--surface-soft);
+  border-color: var(--line);
+}
+
+.topic-priority-note {
+  display: block;
+  margin: -4px 0 9px;
+  color: var(--muted);
+  font: 400 9px/1.55 Inter, sans-serif;
+}
+.topic-card { min-height: 250px; }
+.topic-card .topic-priority-note { min-height: 28px; }
+.topic-priority-panel {
+  display: grid;
+  gap: 5px;
+  max-width: 760px;
+  width: fit-content;
+  margin: 17px 0 6px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.topic-priority-panel strong { font: 700 11px Manrope, sans-serif; }
+.topic-priority-panel span { color: var(--muted-strong); font-size: 10px; line-height: 1.55; }
+.topic-priority-panel.priority-very-high strong { color: var(--warning); }
+.topic-priority-panel.priority-high strong { color: var(--accent); }
+.topic-priority-panel.priority-medium strong { color: var(--muted-strong); }
+@media (max-width: 620px) {
+  .priority-disclaimer { padding: 11px 12px; font-size: 10px; }
+  .topic-card { min-height: 0; }
+  .topic-card .topic-priority-note { min-height: 0; }
+  .topic-priority-panel { width: 100%; }
+}
