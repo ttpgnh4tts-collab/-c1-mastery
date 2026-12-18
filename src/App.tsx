@@ -11,6 +11,7 @@ import { digitalArticle3 } from './articles/digitalisierung-03';
 import { generatedArticles } from './articles/generated';
 import { InteractiveSentence } from './components/InteractiveSentence';
 import { languageItems } from './data/languageItems';
+import { languageExercises } from './data/languageExercises';
 
 type View = 'home' | 'library' | 'topic' | 'article' | 'words' | 'language';
 type Theme = 'light' | 'dark';
@@ -166,6 +167,18 @@ export default function App() {
   const [wordQuery, setWordQuery] = useState('');
   const [languageQuery, setLanguageQuery] = useState('');
   const [languageCategory, setLanguageCategory] = useState('Alle');
+  const [exerciseIndex, setExerciseIndex] = useState(0);
+  const [exerciseChoice, setExerciseChoice] = useState<number | null>(null);
+  const [exerciseChecked, setExerciseChecked] = useState(false);
+  const [exerciseScore, setExerciseScore] = useState(0);
+  const [exerciseStats, setExerciseStats] = useState<{attempts:number;best:number;lastScore:number;lastTotal:number;lastAt:number|null}>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('c1-mastery-language-exercises-v1') || '{}');
+      return {attempts:Number(value.attempts)||0,best:Number(value.best)||0,lastScore:Number(value.lastScore)||0,lastTotal:Number(value.lastTotal)||0,lastAt:typeof value.lastAt === 'number' ? value.lastAt : null};
+    } catch { return {attempts:0,best:0,lastScore:0,lastTotal:0,lastAt:null}; }
+  });
+  const currentLanguageExercise = languageExercises[exerciseIndex];
+
 
   const [wordReviews, setWordReviews] = useState<Record<string, WordReview>>(() => {
     try {
@@ -236,6 +249,10 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem('c1-mastery-word-reviews-v1', JSON.stringify(wordReviews)); } catch { /* storage may be unavailable */ }
   }, [wordReviews]);
+  useEffect(() => {
+    try { localStorage.setItem('c1-mastery-language-exercises-v1', JSON.stringify(exerciseStats)); } catch { /* storage may be unavailable */ }
+  }, [exerciseStats]);
+
 
   useEffect(() => {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* storage may be unavailable */ }
@@ -595,6 +612,31 @@ export default function App() {
                 <div><strong>{languageItems.filter(item => item.category === 'Grammatik').length}</strong><span>Grammatikmuster</span></div>
                 <div><strong>{new Set(languageItems.map(item => item.category)).size}</strong><span>Lernbereiche</span></div>
               </section>
+
+              <section className="language-practice" aria-labelledby="language-practice-title">
+                <div className="language-practice-heading"><div><span className="eyebrow">AKTIVES TRAINING</span><h2 id="language-practice-title">Wissen anwenden</h2><p>Teste, ob du die Redemittel nicht nur erkennst, sondern auch passend einsetzen kannst.</p></div><div className="language-practice-score"><strong>{exerciseStats.best}/{languageExercises.length}</strong><span>Bestes Ergebnis</span></div></div>
+                <div className="language-exercise-progress"><div><span>Übung {exerciseIndex+1} von {languageExercises.length}</span><strong>{exerciseScore} richtig</strong></div><i><b style={{width:((exerciseIndex+(exerciseChecked?1:0))/languageExercises.length*100)+'%'}} /></i></div>
+                <article className="language-exercise-card">
+                  <div className="language-exercise-top"><span>{currentLanguageExercise.kind}</span><small>C1 · ANWENDUNG</small></div>
+                  <p className="language-exercise-context">{currentLanguageExercise.context}</p><h3>{currentLanguageExercise.prompt}</h3>
+                  <div className="language-exercise-options">
+                    {currentLanguageExercise.options.map((option,index) => <button key={option} disabled={exerciseChecked} className={exerciseChecked ? index === currentLanguageExercise.answer ? 'correct' : exerciseChoice === index ? 'incorrect' : '' : exerciseChoice === index ? 'selected' : ''} onClick={() => setExerciseChoice(index)}><span>{String.fromCharCode(65+index)}</span>{option}{exerciseChecked && index === currentLanguageExercise.answer && <Check />}</button>)}
+                  </div>
+                  {exerciseChecked && <div className={'language-exercise-feedback '+(exerciseChoice === currentLanguageExercise.answer ? 'is-correct' : 'is-incorrect')}><strong>{exerciseChoice === currentLanguageExercise.answer ? 'Richtig! Sehr gut.' : 'Noch nicht ganz.'}</strong><p>{currentLanguageExercise.explanation}</p></div>}
+                  <div className="language-exercise-actions">
+                    {!exerciseChecked ? <button className="button-primary" disabled={exerciseChoice === null} onClick={() => {setExerciseChecked(true);if(exerciseChoice === currentLanguageExercise.answer)setExerciseScore(value=>value+1);}}>Antwort prüfen <Check /></button> : <button className="button-primary" onClick={() => {
+                      if (exerciseIndex === languageExercises.length-1) {
+                        const finalScore = exerciseScore;
+                        setExerciseStats(previous => ({attempts:previous.attempts+1,best:Math.max(previous.best,finalScore),lastScore:finalScore,lastTotal:languageExercises.length,lastAt:Date.now()}));
+                        setExerciseIndex(0);setExerciseChoice(null);setExerciseChecked(false);setExerciseScore(0);
+                      } else {setExerciseIndex(value=>value+1);setExerciseChoice(null);setExerciseChecked(false);}
+                    }}>{exerciseIndex === languageExercises.length-1 ? 'Ergebnis speichern & neu starten' : 'Nächste Aufgabe'} <ArrowRight /></button>}
+                    <button className="language-exercise-reset" onClick={() => {setExerciseIndex(0);setExerciseChoice(null);setExerciseChecked(false);setExerciseScore(0);}}>Neu beginnen</button>
+                  </div>
+                </article>
+                {exerciseStats.attempts > 0 && <p className="language-exercise-history">Bisher {exerciseStats.attempts} {exerciseStats.attempts === 1 ? 'Versuch' : 'Versuche'} · Letztes Ergebnis: {exerciseStats.lastScore}/{exerciseStats.lastTotal}{exerciseStats.lastAt ? ' · '+new Date(exerciseStats.lastAt).toLocaleDateString('de-DE') : ''}</p>}
+              </section>
+
               <label className="search-field language-search"><Search /><input value={languageQuery} onChange={event => setLanguageQuery(event.target.value)} placeholder="Redemittel, Bedeutung oder Anwendung suchen …" /><kbd>{languageItems.filter(item => (languageCategory === 'Alle' || item.category === languageCategory) && (item.phrase + item.meaning + item.function + item.example).toLocaleLowerCase().includes(languageQuery.toLocaleLowerCase())).length}</kbd></label>
               <div className="language-filters" aria-label="Lernbereiche filtern">
                 {['Alle','Argumentation','Abwägung','Ursache & Folge','Schlussfolgerung','Grammatik'].map(category => <button key={category} className={languageCategory === category ? 'active' : ''} onClick={() => setLanguageCategory(category)}>{category}</button>)}
