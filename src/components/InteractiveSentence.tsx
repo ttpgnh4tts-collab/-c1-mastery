@@ -1133,7 +1133,7 @@ function fallback(word:string):Entry{
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
 
-type ArticleVocabularyItem = { word: string; type: string; meaning: string; example?: string; translation?: string };
+type ArticleVocabularyItem = { word: string; type: string; meaning: string; example?: string; translation?: string; plural?: string; genitive?: string; verbForms?: string; preposition?: string; case?: string; collocations?: string[] };
 type CachedTranslation = { meaning: string; savedAt: number };
 const WORD_TRANSLATION_CACHE_KEY = 'c1-mastery-word-translations-de-ar-v1';
 
@@ -1152,7 +1152,11 @@ function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyI
     type: match.type,
     meaning: match.meaning,
     example: match.example,
-    exampleTranslation: match.translation
+    exampleTranslation: match.translation,
+    plural: match.plural,
+    genitive: match.genitive,
+    preposition: match.preposition,
+    note: match.verbForms ? 'Formen: ' + match.verbForms : undefined
   } : null;
 }
 
@@ -1547,6 +1551,8 @@ export function InteractiveSentence({
         {lookupError && <p className="word-note">{lookupError}</p>}
         {entry.gender && <div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}
         {entry.plural && <div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}
+        {entry.genitive && <div className="word-detail"><b>Genitiv</b><span>{entry.genitive}</span></div>}
+        {entry.preposition && <div className="word-detail"><b>Präposition</b><span>{entry.preposition}{entry.note?.startsWith('Kasus:') ? ' · ' + entry.note : ''}</span></div>}
         {entry.infinitive && <div className="verb-forms">
           <b>Verbformen</b>
           <span>Infinitiv: {entry.infinitive}</span>
@@ -1556,6 +1562,7 @@ export function InteractiveSentence({
           <span>Perfekt: {entry.perfekt}</span>
           <span>Partizip II: {entry.partizip}</span>
         </div>}
+        {entry.collocations?.length ? <div className="word-example"><b>Typische Verbindungen</b>{entry.collocations.map(item => <span key={item}>{item}</span>)}</div> : null}
         {entry.example && <div className="word-example">
           <b>Beispiel</b><span>{entry.example}</span>
           <small dir="rtl">{entry.exampleTranslation}</small>
