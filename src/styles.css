@@ -172,6 +172,10 @@ a{color:inherit}
 .topic-card-top{display:flex;align-items:center;justify-content:space-between}
 .topic-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
 .topic-icon svg{width:18px;height:18px;stroke-width:1.8}
+.topic-card-top-meta{display:grid;justify-items:end;gap:6px}
+.topic-card-index{display:inline-flex;align-items:baseline;gap:4px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface-soft);color:var(--muted);font:700 8px Manrope;letter-spacing:.75px}
+.topic-card-index b{color:var(--accent);font-size:10px}
+.topic-card-index i{font-style:normal;color:var(--muted);font-weight:600}
 .topic-card-count{font:700 10px Manrope;color:var(--text-soft)}
 .topic-card-count span{font:400 9px 'Inter';color:var(--muted)}
 .topic-card h3{font:800 15px Manrope;letter-spacing:-.25px;color:var(--text);margin:15px 0 3px}
