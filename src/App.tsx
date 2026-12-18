@@ -157,7 +157,7 @@ const topicImages: Record<string, string> = {
   wohnen: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
   werbung: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85',
   senioren: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85',
-  sprache: 'https://images.unsplash.com/photo-1455390582262-044c是?auto=format&fit=crop&w=900&q=85',
+  sprache: 'https://images.unsplash.com/photo-1455390582262-044c42f1e2b8?auto=format&fit=crop&w=900&q=85',
   reisen: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85',
   tiere: 'https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85'
 };
