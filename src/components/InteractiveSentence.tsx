@@ -914,7 +914,8 @@ type CachedTranslation = { meaning: string; savedAt: number };
 const WORD_TRANSLATION_CACHE_KEY = 'c1-mastery-word-translations-de-ar-v1';
 
 function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyItem[]): Entry | null {
-  const target = word.toLocaleLowerCase('de');
+  const dictionaryForm = getDictionaryForm(word);
+  const target = dictionaryForm.toLocaleLowerCase('de');
   const match = vocabulary?.find(item => {
     const parts = item.word.split(' ').filter(part => !['der', 'die', 'das'].includes(part.toLocaleLowerCase('de')));
     return parts.some(part => {
@@ -929,6 +930,41 @@ function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyI
     example: match.example,
     exampleTranslation: match.translation
   } : null;
+}
+
+const germanIrregularForms: Record<string, string> = {
+  'erhält': 'erhalten', 'erhielt': 'erhalten', 'erhielten': 'erhalten',
+  'behält': 'behalten', 'behielt': 'behalten',
+  'enthält': 'enthalten', 'enthielt': 'enthalten',
+  'verhält': 'verhalten', 'verhielt': 'verhalten',
+  'fällt': 'fallen', 'fiel': 'fallen', 'fielen': 'fallen',
+  'hält': 'halten', 'hielt': 'halten',
+  'läuft': 'laufen', 'lief': 'laufen',
+  'schläft': 'schlafen', 'schlief': 'schlafen',
+  'trägt': 'tragen', 'trug': 'tragen',
+  'spricht': 'sprechen', 'sprach': 'sprechen',
+  'nimmt': 'nehmen', 'nahm': 'nehmen',
+  'gibt': 'geben', 'gab': 'geben',
+  'sieht': 'sehen', 'sah': 'sehen',
+  'liest': 'lesen', 'las': 'lesen',
+  'isst': 'essen', 'aß': 'essen',
+  'weiß': 'wissen', 'wusste': 'wissen',
+  'kann': 'können', 'konnte': 'können',
+  'muss': 'müssen', 'musste': 'müssen',
+  'darf': 'dürfen', 'durfte': 'dürfen',
+  'will': 'wollen', 'wollte': 'wollen',
+  'ist': 'sein', 'war': 'sein', 'sind': 'sein',
+  'hat': 'haben', 'hatte': 'haben',
+  'wird': 'werden', 'wurde': 'werden',
+};
+function getDictionaryForm(word: string): string {
+  const lower = word.toLocaleLowerCase('de');
+  if (germanIrregularForms[lower]) return germanIrregularForms[lower];
+  if (/(e|est|et|en|st|t)$/.test(lower) && lower.length > 5) {
+    const stem = lower.replace(/(est|et|en|st|t|e)$/, '');
+    if (stem.length > 3) return stem + 'en';
+  }
+  return word;
 }
 
 function needsOnlineTranslation(entry: Entry): boolean {
@@ -1018,7 +1054,8 @@ export function InteractiveSentence({
       return;
     }
 
-    const cacheKey = active.toLocaleLowerCase('de');
+    const dictionaryForm = getDictionaryForm(active);
+    const cacheKey = dictionaryForm.toLocaleLowerCase('de');
     const cached = readTranslationCache()[cacheKey];
     if (cached?.meaning) {
       setOnlineMeaning(cached.meaning);
@@ -1033,7 +1070,7 @@ export function InteractiveSentence({
     setIsLookingUp(true);
     setLookupError(null);
 
-    translateWordOnline(active, controller.signal)
+    translateWordOnline(dictionaryForm, controller.signal)
       .then(meaning => {
         if (cancelled) return;
         const cache = readTranslationCache();
