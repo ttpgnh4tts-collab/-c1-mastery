@@ -48,6 +48,7 @@ function routeUrl(route: AppRoute): string {
 }
 type QuizResult = { answers: Record<number, number>; score: number; total: number; completedAt: string };
 type QuizAttempt = QuizResult & { articleId: string };
+type WordReview = { dueAt: number; repetitions: number; lastGrade?: 'again' | 'hard' | 'good' | 'easy' };
 type ProgressData = {
   completedArticles: string[];
   quizResults: Record<string, QuizResult>;
@@ -162,6 +163,12 @@ export default function App() {
     : initialProgress.lastOpenedArticle?.articleIndex ?? 0);
   const [query, setQuery] = useState('');
   const [wordQuery, setWordQuery] = useState('');
+  const [wordReviews, setWordReviews] = useState<Record<string, WordReview>>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('c1-mastery-word-reviews-v1') || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch { return {}; }
+  });
   const [words, setWords] = useState<string[]>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('c1-mastery-words') || '[]');
@@ -201,6 +208,15 @@ export default function App() {
       .filter(word => !normalizedQuery || word.toLocaleLowerCase('de').includes(normalizedQuery))
       .map(word => ({ word, detail: vocabulary.find(item => item.word.toLocaleLowerCase('de') === word.toLocaleLowerCase('de')) }));
   }, [words, wordQuery]);
+  const dueReviewWords = useMemo(
+    () => words.filter(word => !wordReviews[word] || wordReviews[word].dueAt <= Date.now()),
+    [words, wordReviews]
+  );
+  const currentReviewWord = dueReviewWords[0];
+  const currentReviewDetail = currentReviewWord
+    ? savedWordDetails.find(item => item.word === currentReviewWord)?.detail
+      || [...digitalArticle.vocabulary, ...digitalArticle2.vocabulary, ...digitalArticle3.vocabulary, ...Object.values(generatedArticles).flatMap(article => article.vocabulary)].find(item => item.word.toLocaleLowerCase('de') === currentReviewWord.toLocaleLowerCase('de'))
+    : undefined;
   const filteredTopics = useMemo(
     () => topics.filter(topic => (topic.title + topic.ar + topic.desc).toLowerCase().includes(query.toLowerCase())),
     [query]
@@ -212,6 +228,10 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem('c1-mastery-words', JSON.stringify(words)); } catch { /* storage may be unavailable */ }
   }, [words]);
+  
+  useEffect(() => {
+    try { localStorage.setItem('c1-mastery-word-reviews-v1', JSON.stringify(wordReviews)); } catch { /* storage may be unavailable */ }
+  }, [wordReviews]);
 
   useEffect(() => {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* storage may be unavailable */ }
@@ -562,6 +582,23 @@ export default function App() {
             <>
               <section className="page-intro"><span className="eyebrow">DEIN PERSÖNLICHES LEXIKON</span><h1>Mein Wortschatz</h1><p>Deine gespeicherten C1-Wörter und Ausdrücke – gesammelt beim Lesen.</p></section>
               <div className="word-summary"><div><strong>{words.length}</strong><span>Gespeicherte Wörter</span></div><div><strong>{savedWordDetails.length}</strong><span>Treffer in deiner Suche</span></div><div><strong>C1</strong><span>Deine Zielsprache</span></div></div>
+              <section className="word-review-panel">
+                <div className="word-review-heading">
+                  <div><span className="eyebrow">AKTIVES WORTSCHATZTRAINING</span><h2>Wiederholen & behalten</h2><p>Wiederhole gespeicherte Wörter in passenden Abständen, damit sie langfristig abrufbar bleiben.</p></div>
+                  <div className="word-review-count"><strong>{dueReviewWords.length}</strong><span>fällig</span></div>
+                </div>
+                {currentReviewWord ? <article className="word-review-card">
+                  <div className="word-review-card-top"><span>JETZT WIEDERHOLEN</span><small>{words.length - dueReviewWords.length + 1} / {words.length} im aktuellen Fälligkeitsstapel</small></div>
+                  <h3>{currentReviewWord}</h3>
+                  {currentReviewDetail ? <div className="word-review-answer"><span>{currentReviewDetail.type}</span><p>{currentReviewDetail.meaning}</p>{currentReviewDetail.example && <small>{currentReviewDetail.example}</small>}{currentReviewDetail.translation && <small dir="rtl">{currentReviewDetail.translation}</small>}</div> : <p className="saved-word-unavailable">Öffne den Originalartikel für die vollständige Wortanalyse und den Satzzusammenhang.</p>}
+                  <div className="word-review-actions">
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+10*60*1000,repetitions:0,lastGrade:'again'}}))}>Nochmal <small>10 Min.</small></button>
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+24*60*60*1000,repetitions:(previous[currentReviewWord]?.repetitions||0)+1,lastGrade:'hard'}}))}>Schwierig <small>1 Tag</small></button>
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+3*24*60*60*1000,repetitions:(previous[currentReviewWord]?.repetitions||0)+1,lastGrade:'good'}}))}>Gut <small>3 Tage</small></button>
+                    <button onClick={() => setWordReviews(previous => ({...previous,[currentReviewWord]:{dueAt:Date.now()+7*24*60*60*1000,repetitions:(previous[currentReviewWord]?.repetitions||0)+1,lastGrade:'easy'}}))}>Einfach <small>7 Tage</small></button>
+                  </div>
+                </article> : <div className="word-review-empty"><Check /><strong>Alles wiederholt!</strong><p>Zurzeit sind keine Wörter fällig. Deine nächsten Wiederholungen sind bereits eingeplant.</p></div>}
+              </section>
               <label className="search-field word-search"><Search /><input value={wordQuery} onChange={event => setWordQuery(event.target.value)} placeholder="Gespeichertes Wort suchen …" /><kbd>{savedWordDetails.length}</kbd></label>
               {words.length > 0 ? (
                 savedWordDetails.length > 0 ? <div className="word-collection">{savedWordDetails.map(({ word, detail }, index) => <article className="saved-word-card" key={word}>
