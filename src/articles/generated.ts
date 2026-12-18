@@ -1738,6 +1738,132 @@ const phraseBank = [
  {phrase:'Daran zeigt sich, dass …',meaning:'يتضح من ذلك أن…',use:'Aus einem Beispiel eine übergeordnete Schlussfolgerung ziehen.'},
  {phrase:'Eine tragfähige Lösung setzt voraus, dass …',meaning:'يفترض الحل القابل للاستمرار أن…',use:'Eine realistische Bedingung für Veränderung benennen.'}
 ] as const;
+
+/* Ergänzende, themenspezifische C1-Begriffe. Diese Einträge werden in allen
+   drei Artikeln des jeweiligen Themenfelds angezeigt und sind im Lesetext anklickbar. */
+const supplementaryVocabulary: Record<string, Entry[]> = {
+  bildung: [
+    {word:'der Bildungsaufstieg',type:'Substantiv, maskulin',meaning:'الحراك التعليمي الصاعد؛ الانتقال إلى مستوى تعليمي أعلى',example:'Eine verlässliche Lernförderung kann den Bildungsaufstieg erleichtern.',translation:'يمكن للدعم التعليمي الموثوق أن يسهّل الحراك التعليمي الصاعد.'},
+    {word:'die Lernförderung',type:'Substantiv, feminin',meaning:'الدعم التعليمي؛ المساعدة على تحسين التعلم',example:'Kostenfreie Lernförderung sollte unabhängig vom Einkommen zugänglich sein.',translation:'ينبغي إتاحة الدعم التعليمي مجانًا بغض النظر عن الدخل.'},
+    {word:'die Übergangsempfehlung',type:'Substantiv, feminin',meaning:'التوصية بشأن الانتقال إلى المرحلة أو المسار الدراسي التالي',example:'Eine Übergangsempfehlung sollte mehrere Kompetenzen berücksichtigen.',translation:'ينبغي أن تراعي التوصية بالانتقال الدراسي عدة كفاءات.'}
+  ],
+  medien: [
+    {word:'die Meinungsbildung',type:'Substantiv, feminin',meaning:'تكوين الرأي؛ تشكيل الرأي العام',example:'Soziale Netzwerke beeinflussen zunehmend die öffentliche Meinungsbildung.',translation:'تؤثر شبكات التواصل الاجتماعي بشكل متزايد في تشكيل الرأي العام.'},
+    {word:'der Informationsüberfluss',type:'Substantiv, maskulin',meaning:'فيض المعلومات؛ كثرة المعلومات بصورة مرهقة',example:'Informationsüberfluss erschwert es, Wichtiges von Unwichtigem zu unterscheiden.',translation:'تجعل كثرة المعلومات التمييز بين المهم وغير المهم أكثر صعوبة.'},
+    {word:'die Medienordnung',type:'Substantiv, feminin',meaning:'النظام الإعلامي والإطار المنظم لعمل وسائل الإعلام',example:'Eine demokratische Medienordnung braucht Vielfalt und Unabhängigkeit.',translation:'يحتاج النظام الإعلامي الديمقراطي إلى التعددية والاستقلال.'}
+  ],
+  gesellschaft: [
+    {word:'die Solidaritätsbereitschaft',type:'Substantiv, feminin',meaning:'الاستعداد للتضامن ومساندة الآخرين',example:'Krisen können die Solidaritätsbereitschaft einer Gemeinschaft sichtbar machen.',translation:'يمكن للأزمات أن تكشف مدى استعداد المجتمع للتضامن.'},
+    {word:'die soziale Isolation',type:'Substantiv, feminin',meaning:'العزلة الاجتماعية',example:'Fehlende Begegnungsorte können soziale Isolation verstärken.',translation:'قد يؤدي غياب أماكن اللقاء إلى زيادة العزلة الاجتماعية.'},
+    {word:'das Vertrauen',type:'Substantiv, neutrum',meaning:'الثقة؛ الاطمئنان إلى الآخرين أو المؤسسات',example:'Vertrauen entsteht vor allem durch nachvollziehbare Entscheidungen.',translation:'تنشأ الثقة بالدرجة الأولى من القرارات الواضحة التي يمكن فهم أسبابها.'}
+  ],
+  familie: [
+    {word:'die Grenzsetzung',type:'Substantiv, feminin',meaning:'وضع الحدود والقواعد الواضحة',example:'Altersgerechte Grenzsetzung gibt Kindern Orientierung.',translation:'يساعد وضع حدود مناسبة للعمر الأطفال على معرفة ما هو متوقع منهم.'},
+    {word:'die Entwicklungsphase',type:'Substantiv, feminin',meaning:'مرحلة من مراحل النمو والتطور',example:'Jede Entwicklungsphase bringt eigene Bedürfnisse mit sich.',translation:'تحمل كل مرحلة من مراحل النمو احتياجات خاصة بها.'},
+    {word:'die Erziehungsnorm',type:'Substantiv, feminin',meaning:'المعيار أو التصور السائد بشأن التربية',example:'Erziehungsnormen verändern sich mit gesellschaftlichen Erwartungen.',translation:'تتغير المعايير التربوية مع تغير توقعات المجتمع.'}
+  ],
+  politik: [
+    {word:'die Bürgerbeteiligung',type:'Substantiv, feminin',meaning:'مشاركة المواطنين في صنع القرارات العامة',example:'Frühzeitige Bürgerbeteiligung kann Konflikte entschärfen.',translation:'يمكن لمشاركة المواطنين في مرحلة مبكرة أن تخفف حدة الخلافات.'},
+    {word:'die Gewaltenteilung',type:'Substantiv, feminin',meaning:'فصل السلطات',example:'Die Gewaltenteilung begrenzt die Konzentration staatlicher Macht.',translation:'يحد فصل السلطات من تركّز سلطة الدولة.'},
+    {word:'die politische Legitimation',type:'Substantiv, feminin',meaning:'الشرعية السياسية؛ الأساس الذي يمنح القرار السياسي قبولًا',example:'Transparente Verfahren stärken die politische Legitimation.',translation:'تعزز الإجراءات الشفافة الشرعية السياسية.'}
+  ],
+  werbung: [
+    {word:'die Kaufentscheidung',type:'Substantiv, feminin',meaning:'قرار الشراء',example:'Werbung kann eine Kaufentscheidung stärker beeinflussen, als vielen bewusst ist.',translation:'قد يؤثر الإعلان في قرار الشراء بدرجة تفوق ما يدركه كثيرون.'},
+    {word:'die Zielgruppenansprache',type:'Substantiv, feminin',meaning:'مخاطبة الفئة المستهدفة بأسلوب يناسبها',example:'Digitale Werbung ermöglicht eine sehr gezielte Zielgruppenansprache.',translation:'يتيح الإعلان الرقمي مخاطبة الفئات المستهدفة بدقة كبيرة.'},
+    {word:'die Produktplatzierung',type:'Substantiv, feminin',meaning:'إدراج منتج داخل محتوى إعلامي أو ترفيهي بغرض الترويج',example:'Produktplatzierung ist nicht immer auf den ersten Blick als Werbung erkennbar.',translation:'لا يمكن دائمًا التعرف على الترويج المدمج للمنتجات باعتباره إعلانًا من النظرة الأولى.'}
+  ],
+  arbeit: [
+    {word:'die Arbeitsautonomie',type:'Substantiv, feminin',meaning:'الاستقلالية في أداء العمل وتنظيمه',example:'Arbeitsautonomie setzt klare Ziele und gegenseitiges Vertrauen voraus.',translation:'تتطلب الاستقلالية في العمل أهدافًا واضحة وثقة متبادلة.'},
+    {word:'die Entlohnung',type:'Substantiv, feminin',meaning:'الأجر أو المقابل المالي للعمل',example:'Eine faire Entlohnung sollte Verantwortung und Qualifikation berücksichtigen.',translation:'ينبغي أن يراعي الأجر العادل المسؤولية والمؤهلات.'},
+    {word:'die Weiterbildung',type:'Substantiv, feminin',meaning:'التعليم والتدريب المستمر بعد التأهيل الأساسي',example:'Regelmäßige Weiterbildung erleichtert berufliche Übergänge.',translation:'يسهّل التدريب المستمر الانتقال بين المجالات المهنية.'}
+  ],
+  klima: [
+    {word:'die Ressourcenknappheit',type:'Substantiv, feminin',meaning:'ندرة الموارد؛ محدودية الموارد المتاحة',example:'Ressourcenknappheit macht einen sparsameren Umgang mit Rohstoffen notwendig.',translation:'تجعل ندرة الموارد التعامل مع المواد الخام بصورة أكثر ترشيدًا أمرًا ضروريًا.'},
+    {word:'die Klimaanpassung',type:'Substantiv, feminin',meaning:'التكيف مع التغيرات المناخية وآثارها',example:'Städte müssen bei der Planung stärker auf Klimaanpassung achten.',translation:'ينبغي للمدن أن تراعي التكيف المناخي بدرجة أكبر عند التخطيط.'},
+    {word:'der ökologische Fußabdruck',type:'Substantiv, maskulin',meaning:'البصمة البيئية؛ حجم الأثر الذي يتركه نمط الحياة على البيئة',example:'Der ökologische Fußabdruck hängt auch von Mobilität und Ernährung ab.',translation:'ترتبط البصمة البيئية أيضًا بالتنقل والنظام الغذائي.'}
+  ],
+  psyche: [
+    {word:'die Resilienz',type:'Substantiv, feminin',meaning:'المرونة النفسية والقدرة على التعافي بعد الأزمات',example:'Soziale Unterstützung kann die Resilienz in belastenden Situationen stärken.',translation:'يمكن للدعم الاجتماعي أن يعزز المرونة النفسية في المواقف المرهقة.'},
+    {word:'die Selbstreflexion',type:'Substantiv, feminin',meaning:'مراجعة الذات والتأمل النقدي في السلوك والدوافع',example:'Selbstreflexion hilft, eigene Reaktionsmuster besser zu verstehen.',translation:'تساعد مراجعة الذات على فهم أنماط ردود أفعالنا بصورة أفضل.'},
+    {word:'die Belastbarkeit',type:'Substantiv, feminin',meaning:'القدرة على تحمل الضغوط والأعباء',example:'Dauerhafte Überlastung kann die psychische Belastbarkeit beeinträchtigen.',translation:'قد يؤثر الإرهاق المستمر سلبًا في القدرة على تحمل الضغوط النفسية.'}
+  ],
+  mobil: [
+    {word:'die Verkehrsinfrastruktur',type:'Substantiv, feminin',meaning:'البنية التحتية للنقل والمواصلات',example:'Eine leistungsfähige Verkehrsinfrastruktur verbindet Stadt und Umland.',translation:'تربط بنية النقل الفعالة بين المدينة والمناطق المحيطة بها.'},
+    {word:'die Nahversorgung',type:'Substantiv, feminin',meaning:'توافر الخدمات والاحتياجات الأساسية بالقرب من مكان السكن',example:'Gute Nahversorgung verringert die Notwendigkeit langer Wege.',translation:'يقلل توافر الخدمات القريبة من الحاجة إلى قطع مسافات طويلة.'},
+    {word:'der Individualverkehr',type:'Substantiv, maskulin',meaning:'النقل الفردي، وخاصة استخدام السيارات الخاصة',example:'Der Individualverkehr beansprucht in Städten viel öffentlichen Raum.',translation:'يشغل النقل الفردي مساحة كبيرة من الأماكن العامة في المدن.'}
+  ],
+  migration: [
+    {word:'die Anerkennung ausländischer Abschlüsse',type:'Substantiv, feminin',meaning:'الاعتراف بالمؤهلات والشهادات الأجنبية',example:'Die Anerkennung ausländischer Abschlüsse sollte transparent und zügig erfolgen.',translation:'ينبغي أن يتم الاعتراف بالمؤهلات الأجنبية بصورة شفافة وسريعة.'},
+    {word:'die Aufenthaltsdauer',type:'Substantiv, feminin',meaning:'مدة الإقامة في بلد أو مكان',example:'Die Aufenthaltsdauer allein sagt wenig über gelungene Integration aus.',translation:'لا تكشف مدة الإقامة وحدها الكثير عن نجاح الاندماج.'},
+    {word:'die Integrationsmaßnahme',type:'Substantiv, feminin',meaning:'إجراء أو برنامج يهدف إلى دعم الاندماج',example:'Eine Integrationsmaßnahme ist besonders wirksam, wenn sie den Alltag berücksichtigt.',translation:'يكون إجراء الاندماج فعالًا بصورة خاصة عندما يراعي الحياة اليومية.'}
+  ],
+  senioren: [
+    {word:'die Pflegebedürftigkeit',type:'Substantiv, feminin',meaning:'الحاجة إلى الرعاية بسبب محدودية القدرة على الاعتناء بالنفس',example:'Pflegebedürftigkeit kann Familien organisatorisch und emotional stark belasten.',translation:'قد تشكل الحاجة إلى الرعاية عبئًا تنظيميًا وعاطفيًا كبيرًا على الأسر.'},
+    {word:'die Generationengerechtigkeit',type:'Substantiv, feminin',meaning:'العدالة بين الأجيال في توزيع الحقوق والأعباء والموارد',example:'Sozialpolitik muss auch die Generationengerechtigkeit im Blick behalten.',translation:'يجب أن تراعي السياسة الاجتماعية أيضًا العدالة بين الأجيال.'},
+    {word:'das Betreuungsangebot',type:'Substantiv, neutrum',meaning:'خدمة أو فرصة متاحة لتقديم الرعاية والإشراف',example:'Ein wohnortnahes Betreuungsangebot entlastet Angehörige.',translation:'تخفف خدمات الرعاية القريبة من مكان السكن العبء عن أفراد الأسرة.'}
+  ],
+  sprache: [
+    {word:'die Sprachmittlung',type:'Substantiv, feminin',meaning:'الوساطة اللغوية أو نقل المعنى بين لغتين',example:'Sprachmittlung erleichtert den Zugang zu Beratung und öffentlichen Einrichtungen.',translation:'تسهّل الوساطة اللغوية الوصول إلى الاستشارات والمؤسسات العامة.'},
+    {word:'die Ausdrucksfähigkeit',type:'Substantiv, feminin',meaning:'القدرة على التعبير بوضوح ودقة',example:'Lesen und Diskussionen fördern die sprachliche Ausdrucksfähigkeit.',translation:'يعزز القراءة والنقاش القدرة على التعبير اللغوي.'},
+    {word:'der Bedeutungswandel',type:'Substantiv, maskulin',meaning:'تغير معنى كلمة أو تعبير مع مرور الزمن',example:'Der Bedeutungswandel lässt sich besonders gut an Alltagssprache beobachten.',translation:'يمكن ملاحظة تغير المعنى بوضوح خاص في لغة الحياة اليومية.'}
+  ],
+  arbeitslos: [
+    {word:'die Erwerbsintegration',type:'Substantiv, feminin',meaning:'الاندماج في سوق العمل والحصول على فرصة عمل',example:'Eine nachhaltige Erwerbsintegration braucht mehr als eine kurzfristige Vermittlung.',translation:'يتطلب الاندماج المستدام في سوق العمل أكثر من مجرد توظيف سريع.'},
+    {word:'das Vermittlungshemmnis',type:'Substantiv, neutrum',meaning:'عائق يمنع أو يصعّب التوسط للحصول على وظيفة',example:'Fehlende Kinderbetreuung kann ein erhebliches Vermittlungshemmnis sein.',translation:'قد يشكل غياب رعاية الأطفال عائقًا كبيرًا أمام الحصول على وظيفة.'},
+    {word:'der Qualifizierungsbedarf',type:'Substantiv, maskulin',meaning:'الحاجة إلى اكتساب مؤهلات أو مهارات إضافية',example:'Der Qualifizierungsbedarf sollte frühzeitig festgestellt werden.',translation:'ينبغي تحديد الحاجة إلى التأهيل في مرحلة مبكرة.'}
+  ],
+  ki: [
+    {word:'die algorithmische Entscheidung',type:'Substantiv, feminin',meaning:'قرار تتخذه خوارزمية اعتمادًا على البيانات والمعايير المبرمجة',example:'Eine algorithmische Entscheidung muss überprüfbar bleiben.',translation:'يجب أن يظل القرار الخوارزمي قابلًا للمراجعة والتحقق.'},
+    {word:'die Datenverzerrung',type:'Substantiv, feminin',meaning:'انحياز البيانات أو تشوهها بما يؤثر في النتائج',example:'Datenverzerrung kann dazu führen, dass bestimmte Gruppen benachteiligt werden.',translation:'قد يؤدي انحياز البيانات إلى الإضرار بفئات معينة.'},
+    {word:'die Kontrollinstanz',type:'Substantiv, feminin',meaning:'جهة رقابية تراجع القرارات أو الإجراءات',example:'Eine unabhängige Kontrollinstanz sollte automatisierte Systeme prüfen.',translation:'ينبغي لجهة رقابية مستقلة أن تفحص الأنظمة الآلية.'}
+  ],
+  global: [
+    {word:'die Beschaffung',type:'Substantiv, feminin',meaning:'عملية شراء أو توفير المواد والسلع اللازمة',example:'Transparente Beschaffung stärkt die Verantwortung entlang der Lieferkette.',translation:'يعزز الشراء الشفاف المسؤولية على امتداد سلسلة التوريد.'},
+    {word:'die Abhängigkeit',type:'Substantiv, feminin',meaning:'الاعتماد على طرف أو مورد؛ التبعية',example:'Einseitige Abhängigkeit von Lieferanten kann Risiken erhöhen.',translation:'قد يؤدي الاعتماد على موردين من جهة واحدة إلى زيادة المخاطر.'},
+    {word:'die Wettbewerbsfähigkeit',type:'Substantiv, feminin',meaning:'القدرة على المنافسة في السوق',example:'Innovation und verlässliche Rahmenbedingungen stärken die Wettbewerbsfähigkeit.',translation:'يعزز الابتكار والظروف الإطارية الموثوقة القدرة على المنافسة.'}
+  ],
+  gesund: [
+    {word:'die Gesundheitsversorgung',type:'Substantiv, feminin',meaning:'خدمات الرعاية الصحية والعلاج المتاحة للسكان',example:'Eine gute Gesundheitsversorgung sollte unabhängig vom Wohnort erreichbar sein.',translation:'ينبغي أن تكون الرعاية الصحية الجيدة متاحة بغض النظر عن مكان السكن.'},
+    {word:'die Vorsorgeuntersuchung',type:'Substantiv, feminin',meaning:'فحص طبي وقائي للكشف المبكر عن الأمراض',example:'Regelmäßige Vorsorgeuntersuchungen können Erkrankungen früh erkennen.',translation:'يمكن للفحوصات الوقائية المنتظمة اكتشاف الأمراض مبكرًا.'},
+    {word:'die Behandlungssicherheit',type:'Substantiv, feminin',meaning:'سلامة العلاج وتقليل الأخطاء والمخاطر الطبية',example:'Klare Abläufe verbessern die Behandlungssicherheit.',translation:'تحسن الإجراءات الواضحة سلامة العلاج.'}
+  ],
+  sport: [
+    {word:'die Bewegungsförderung',type:'Substantiv, feminin',meaning:'تشجيع النشاط البدني وزيادة فرص الحركة',example:'Bewegungsförderung sollte bereits im Kindesalter beginnen.',translation:'ينبغي أن يبدأ تشجيع النشاط البدني منذ مرحلة الطفولة.'},
+    {word:'die Sportvereinskultur',type:'Substantiv, feminin',meaning:'ثقافة الأندية الرياضية وما توفره من انتماء ومشاركة',example:'Die Sportvereinskultur schafft Begegnungen über soziale Grenzen hinweg.',translation:'توفر ثقافة الأندية الرياضية فرصًا للتعارف عبر الحدود الاجتماعية.'},
+    {word:'die Leistungsbereitschaft',type:'Substantiv, feminin',meaning:'الاستعداد لبذل الجهد وتحقيق أداء مرتفع',example:'Leistungsbereitschaft darf nicht mit dauerhaftem Leistungsdruck verwechselt werden.',translation:'لا ينبغي الخلط بين الاستعداد لبذل الجهد والضغط المستمر لتحقيق الأداء.'}
+  ],
+  wirtschaft: [
+    {word:'die Preisstabilität',type:'Substantiv, feminin',meaning:'استقرار الأسعار وعدم تقلبها بصورة حادة',example:'Preisstabilität erleichtert privaten Haushalten die Planung.',translation:'يسهّل استقرار الأسعار على الأسر التخطيط لنفقاتها.'},
+    {word:'die Kaufzurückhaltung',type:'Substantiv, feminin',meaning:'الإحجام عن الشراء وتقليل الاستهلاك',example:'Unsicherheit führt häufig zu spürbarer Kaufzurückhaltung.',translation:'غالبًا ما يؤدي عدم اليقين إلى إحجام ملحوظ عن الشراء.'},
+    {word:'die Einkommensverteilung',type:'Substantiv, feminin',meaning:'توزيع الدخل بين الأفراد والفئات الاجتماعية',example:'Die Einkommensverteilung beeinflusst die Möglichkeiten gesellschaftlicher Teilhabe.',translation:'يؤثر توزيع الدخل في فرص المشاركة المجتمعية.'}
+  ],
+  forschung: [
+    {word:'die wissenschaftliche Aussagekraft',type:'Substantiv, feminin',meaning:'القيمة الاستدلالية للنتائج العلمية ومدى قدرتها على دعم استنتاج',example:'Eine kleine Stichprobe kann die wissenschaftliche Aussagekraft begrenzen.',translation:'قد تحد العينة الصغيرة من القيمة الاستدلالية للبحث العلمي.'},
+    {word:'der Erkenntnisgewinn',type:'Substantiv, maskulin',meaning:'المعرفة الجديدة أو الفهم الإضافي الناتج عن البحث',example:'Forschung sollte einen nachvollziehbaren Erkenntnisgewinn ermöglichen.',translation:'ينبغي أن يتيح البحث العلمي اكتساب معرفة جديدة يمكن فهمها وتقييمها.'},
+    {word:'die Datengrundlage',type:'Substantiv, feminin',meaning:'مجموعة البيانات التي يستند إليها التحليل أو الاستنتاج',example:'Eine solide Datengrundlage ist Voraussetzung für belastbare Ergebnisse.',translation:'تشكل قاعدة البيانات المتينة شرطًا أساسيًا لنتائج موثوقة.'}
+  ],
+  kultur: [
+    {word:'die kulturelle Identität',type:'Substantiv, feminin',meaning:'الهوية الثقافية وما يرتبط بها من لغة وقيم وتقاليد',example:'Kulturelle Identität kann sich im Laufe des Lebens weiterentwickeln.',translation:'يمكن للهوية الثقافية أن تتطور على مدار حياة الإنسان.'},
+    {word:'die Vermittlungsarbeit',type:'Substantiv, feminin',meaning:'العمل التثقيفي الذي يشرح المحتوى الثقافي ويقرّبه للجمهور',example:'Gute Vermittlungsarbeit macht Museen für unterschiedliche Gruppen zugänglich.',translation:'يجعل العمل التثقيفي الجيد المتاحف في متناول فئات مختلفة.'},
+    {word:'die Zugänglichkeit',type:'Substantiv, feminin',meaning:'سهولة الوصول إلى شيء أو الاستفادة منه',example:'Die Zugänglichkeit kultureller Angebote hängt auch von Preisen und Öffnungszeiten ab.',translation:'تعتمد سهولة الوصول إلى العروض الثقافية أيضًا على الأسعار ومواعيد العمل.'}
+  ],
+  wohnen: [
+    {word:'die Mietpreisentwicklung',type:'Substantiv, feminin',meaning:'تطور أسعار الإيجارات وارتفاعها أو انخفاضها',example:'Die Mietpreisentwicklung belastet besonders Haushalte mit geringem Einkommen.',translation:'يشكل تطور أسعار الإيجارات عبئًا خاصًا على الأسر ذات الدخل المنخفض.'},
+    {word:'der Wohnraummangel',type:'Substantiv, maskulin',meaning:'نقص المساكن المتاحة مقارنة بالطلب عليها',example:'Wohnraummangel verschärft die Konkurrenz um bezahlbare Wohnungen.',translation:'يزيد نقص المساكن من المنافسة على الشقق ذات الأسعار المعقولة.'},
+    {word:'die Stadtplanung',type:'Substantiv, feminin',meaning:'تخطيط المدن وتنظيم استخدام الأراضي والمرافق',example:'Eine vorausschauende Stadtplanung verbindet Wohnen, Verkehr und Grünflächen.',translation:'يربط التخطيط الحضري بعيد النظر بين السكن والنقل والمساحات الخضراء.'}
+  ],
+  reisen: [
+    {word:'die Infrastrukturbelastung',type:'Substantiv, feminin',meaning:'الضغط الواقع على البنية التحتية بسبب كثافة الاستخدام',example:'Starker Besucherverkehr kann die Infrastrukturbelastung erhöhen.',translation:'قد تؤدي كثافة حركة الزوار إلى زيادة الضغط على البنية التحتية.'},
+    {word:'die Regionalentwicklung',type:'Substantiv, feminin',meaning:'التنمية الاقتصادية والاجتماعية لمنطقة معينة',example:'Nachhaltiger Tourismus kann die Regionalentwicklung unterstützen.',translation:'يمكن للسياحة المستدامة أن تدعم تنمية المنطقة.'},
+    {word:'die Reiseintensität',type:'Substantiv, feminin',meaning:'مدى كثافة السفر وتكراره أو حجمه',example:'Die Reiseintensität beeinflusst die Umweltbilanz des Tourismus.',translation:'تؤثر كثافة السفر في الحصيلة البيئية للسياحة.'}
+  ],
+  tiere: [
+    {word:'das Tierwohl',type:'Substantiv, neutrum',meaning:'رفاهية الحيوان وضمان ظروف معيشية مناسبة له',example:'Tierwohl muss bei Haltung und Transport gleichermaßen berücksichtigt werden.',translation:'يجب مراعاة رفاهية الحيوان في الإيواء والنقل على حد سواء.'},
+    {word:'die Populationsgröße',type:'Substantiv, feminin',meaning:'حجم الجماعة أو تعداد أفراد النوع في منطقة معينة',example:'Die Populationsgröße ist ein wichtiger Indikator für den Zustand einer Art.',translation:'يعد حجم الجماعة مؤشرًا مهمًا على حالة النوع.'},
+    {word:'die Lebensraumerhaltung',type:'Substantiv, feminin',meaning:'الحفاظ على الموائل الطبيعية واستمرار صلاحيتها للحياة',example:'Lebensraumerhaltung ist eine zentrale Voraussetzung für Artenschutz.',translation:'يعد الحفاظ على الموائل الطبيعية شرطًا أساسيًا لحماية الأنواع.'}
+  ]
+};
+
 const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: number) => {
  const sections = [
   {
@@ -1765,7 +1891,7 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
    text:spec.outlook + '. Daraus ergibt sich, dass einfache Patentrezepte kaum weiterhelfen. Erforderlich ist vielmehr ein Ansatz, der unterschiedliche Interessen ernst nimmt, seine Annahmen offenlegt und bereit ist, aus den tatsächlichen Ergebnissen Konsequenzen zu ziehen.\n\nFür die weitere Entwicklung wird entscheidend sein, ob es gelingt, kurzfristige Bedürfnisse mit langfristiger Verantwortung zu verbinden. Nicht jede Maßnahme wird alle Erwartungen erfüllen; sie sollte jedoch nachvollziehbar begründet, verhältnismäßig gestaltet und regelmäßig überprüft werden. Gerade diese Bereitschaft zur Abwägung kennzeichnet einen sachlichen Umgang mit komplexen gesellschaftlichen Fragen.'
   }
  ]; 
- const vocabulary = theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]}));
+ const vocabulary = [...theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]})), ...(supplementaryVocabulary[theme.id] || [])];
  const structures = [
   {sentence:'Wenngleich ' + spec.benefit.charAt(0).toLowerCase()+spec.benefit.slice(1) + ', darf ' + spec.risk.charAt(0).toLowerCase()+spec.risk.slice(1) + ' nicht ausgeblendet werden.',explain:'Konzessivsatz mit „wenngleich“: Ein Argument wird eingeräumt, ohne die eigene differenzierte Position aufzugeben.'},
   {sentence:'Nicht zuletzt dadurch, dass ' + spec.mechanism.charAt(0).toLowerCase()+spec.mechanism.slice(1) + ', wird die Debatte komplexer, als es zunächst den Anschein hat.',explain:'„Nicht zuletzt dadurch, dass“ hebt einen zusätzlichen Erklärungsfaktor hervor; der Nebensatz steht in Verbendstellung.'},
