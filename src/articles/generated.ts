@@ -1927,8 +1927,7 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
   'das Leistungsgefälle': {genitive:'des Leistungsgefälles',plural:'die Leistungsgefälle',collocations:['ein deutliches Leistungsgefälle','Leistungsgefälle ausgleichen']},
   'der Bildungsaufstieg': {genitive:'des Bildungsaufstiegs',plural:'die Bildungsaufstiege',collocations:['sozialer Bildungsaufstieg','einen Bildungsaufstieg ermöglichen']},
   'die Lernförderung': {genitive:'der Lernförderung',plural:'meist ohne Plural',collocations:['gezielte Lernförderung','kostenfreie Lernförderung']},
-  'die Übergangsempfehlung': {genitive:'der Übergangsempfehlung',plural:'die Übergangsempfehlungen',collocations:['eine Übergangsempfehlung aussprechen','verbindliche Übergangsempfehlung']}
- };
+  'die Übergangsempfehlung': {genitive:'der Übergangsempfehlung',plural:'die Übergangsempfehlungen',collocations:['eine Übergangsempfehlung aussprechen','verbindliche Übergangsempfehlung']},
   'die Meinungsbildung': {genitive:'der Meinungsbildung',plural:'meist ohne Plural',collocations:['öffentliche Meinungsbildung','die Meinungsbildung beeinflussen']},
   'der Informationsüberfluss': {genitive:'des Informationsüberflusses',plural:'meist ohne Plural',collocations:['mit Informationsüberfluss umgehen','unter Informationsüberfluss leiden']},
   'die Medienordnung': {genitive:'der Medienordnung',plural:'die Medienordnungen',collocations:['demokratische Medienordnung','eine Medienordnung gestalten']},
@@ -1943,7 +1942,8 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
   'die politische Legitimation': {genitive:'der politischen Legitimation',plural:'meist ohne Plural',collocations:['politische Legitimation sichern','an Legitimation verlieren']},
   'die Kaufentscheidung': {genitive:'der Kaufentscheidung',plural:'die Kaufentscheidungen',collocations:['eine informierte Kaufentscheidung','eine Kaufentscheidung treffen']},
   'die Zielgruppenansprache': {genitive:'der Zielgruppenansprache',plural:'die Zielgruppenansprachen',collocations:['gezielte Zielgruppenansprache','personalisierte Zielgruppenansprache']},
-  'die Produktplatzierung': {genitive:'der Produktplatzierung',plural:'die Produktplatzierungen',collocations:['kommerzielle Produktplatzierung','Produktplatzierung kennzeichnen']},
+  'die Produktplatzierung': {genitive:'der Produktplatzierung',plural:'die Produktplatzierungen',collocations:['kommerzielle Produktplatzierung','Produktplatzierung kennzeichnen']}
+};
  const vocabulary: VocabularyEntry[] = [
   ...theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]})),
   ...(supplementaryVocabulary[theme.id] || [])
