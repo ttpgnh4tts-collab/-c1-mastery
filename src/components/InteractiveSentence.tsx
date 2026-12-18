@@ -908,9 +908,22 @@ function fallback(word:string):Entry{
  if(/(lich|ig|isch|bar|sam|los|voll)$/.test(low))return{lemma:low,type:'Vermutlich Adjektiv',meaning:'غالبًا صفة؛ معناها الدقيق يعتمد على سياق الجملة.'};
  return{lemma:low,type:'Noch nicht eindeutig bestimmt',meaning:'لم يُضف المعنى المعجمي لهذه الكلمة بعد. يمكن تحديد نوعها بدقة أكبر من خلال السياق وتحليل الجملة.',note:'لن نخمن المعنى أو التصريف عندما لا تتوفر بيانات موثوقة.'};
 }
-export function InteractiveSentence({text,translation,saved,onSave}:{text:string;translation?:string;saved:string[];onSave:(w:string)=>void}){
+type ArticleVocabularyItem={word:string;type:string;meaning:string;example?:string;translation?:string};
+function findArticleEntry(word:string,vocabulary?:ArticleVocabularyItem[]):Entry|null{
+ const target=word.toLocaleLowerCase('de');
+ const match=vocabulary?.find(item=>{
+  const clean=item.word.replace(/^(der|die|das)\\s+/i,'');
+  const parts=clean.match(/[\\p{L}ÄÖÜäöüß-]+/gu)||[];
+  return parts.some(part=>{
+   const key=part.toLocaleLowerCase('de');
+   return target===key||(key.length>=7&&target.startsWith(key)&&['e','en','n','s','r'].includes(target.slice(key.length)));
+  });
+ });
+ return match?{lemma:match.word,type:match.type,meaning:match.meaning,example:match.example,exampleTranslation:match.translation}:null;
+}
+export function InteractiveSentence({text,translation,saved,onSave,vocabulary}:{text:string;translation?:string;saved:string[];onSave:(w:string)=>void;vocabulary?:ArticleVocabularyItem[]}){
  const[active,setActive]=useState<string|null>(null);const[showTranslation,setShowTranslation]=useState(false);const[isSpeaking,setIsSpeaking]=useState(false);
- const entry=active?fallback(active):null;
+ const entry=active?(findArticleEntry(active,vocabulary)||fallback(active)):null;
  const tokens=text.split(/([\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*)/gu);
  return <div className="interactive-sentence"><p className="interactive-text">{tokens.map((part,i)=>/^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)?<button key={i} className={'word-token '+(saved.includes(part)?'word-saved':'')} onClick={()=>{if(typeof window!=='undefined'&&'speechSynthesis'in window)window.speechSynthesis.cancel();setIsSpeaking(false);setActive(part)}}>{part}</button>:<span key={i}>{part}</span>)}</p>{translation&&<><button className="translation-toggle" onClick={()=>setShowTranslation(v=>!v)}>{showTranslation?'إخفاء الترجمة':'ترجمة الجملة'}</button>{showTranslation&&<p className="sentence-translation" dir="rtl">{translation}</p>}</>}{active&&entry&&<div className="word-popover"><button className="word-close" onClick={()=>setActive(null)}><X/></button><small>WORTANALYSE</small><div className="word-title-row"><h3>{active}</h3><button type="button" className={'speak-word '+(isSpeaking?'speaking':'')} aria-label={isSpeaking?'إيقاف نطق الكلمة':'استمع إلى نطق الكلمة بالألمانية'} title={isSpeaking?'إيقاف':'استمع إلى الكلمة بالألمانية'} onClick={()=>{if(typeof window==='undefined'||!('speechSynthesis'in window))return;if(isSpeaking){window.speechSynthesis.cancel();setIsSpeaking(false);return}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(active!);utterance.lang='de-DE';utterance.rate=0.85;const germanVoice=window.speechSynthesis.getVoices().find(voice=>voice.lang.toLowerCase().startsWith('de'));if(germanVoice)utterance.voice=germanVoice;utterance.onstart=()=>setIsSpeaking(true);utterance.onend=()=>setIsSpeaking(false);utterance.onerror=()=>setIsSpeaking(false);window.speechSynthesis.speak(utterance)}}><Volume2/></button></div><div className="word-detail"><b>Grundform</b><span>{entry.lemma}</span></div><div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div><div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>{entry.gender&&<div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}{entry.plural&&<div className="word-detail"><b>Plural</b><span>{entry.plural}</span></div>}{entry.infinitive&&<div className="verb-forms"><b>Verbformen</b><span>Infinitiv: {entry.infinitive}</span><span>Präteritum: {entry.praeteritum}</span><span>Perfekt: {entry.perfekt}</span><span>Partizip II: {entry.partizip}</span></div>}{entry.example&&<div className="word-example"><b>Beispiel</b><span>{entry.example}</span><small dir="rtl">{entry.exampleTranslation}</small></div>}{entry.note&&<p className="word-note">{entry.note}</p>}<button className="save-word" onClick={()=>onSave(active!)}><Bookmark/> {saved.includes(active)?'Gespeichert':'Wort speichern'}</button></div>}</div>
 }
