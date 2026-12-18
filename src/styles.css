@@ -1094,3 +1094,27 @@ button:focus-visible, a:focus-visible {
 .quiz-retry-button{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface-soft);color:var(--accent);font-size:11px;font-weight:700}
 .quiz-retry-button svg{width:14px;height:14px}
 @media(max-width:520px){.quiz-history{padding:14px}.quiz-history-row{grid-template-columns:1fr auto;gap:6px}.quiz-history-row time{font-size:8px}}
+
+
+/* Learning analytics dashboard */
+.progress-dashboard{margin:34px 0 42px;padding:26px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.progress-dashboard>.section-heading{margin-bottom:20px}
+.progress-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.progress-metric{min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);display:flex;flex-direction:column;gap:8px}
+.progress-metric>span,.progress-metric>small{font-size:10px;color:var(--muted)}
+.progress-metric>strong{font:700 26px Fraunces,serif;color:var(--text)}
+.progress-metric>strong small{font:600 13px Inter,sans-serif;color:var(--muted)}
+.metric-track{height:6px;overflow:hidden;border-radius:20px;background:var(--line)}
+.metric-track i{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .25s ease}
+.progress-topic-list,.recent-quiz-results{margin-top:24px}
+.progress-topic-list h3,.recent-quiz-results h3{margin:0 0 14px;font:700 14px Inter,sans-serif;color:var(--text)}
+.progress-topic-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(90px,2fr) 42px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.progress-topic-row>span{font-size:11px;color:var(--text)}
+.progress-topic-row>strong{font-size:10px;text-align:right;color:var(--muted)}
+.recent-quiz-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.recent-quiz-row>div{display:grid;gap:4px;min-width:0}
+.recent-quiz-row strong{font-size:11px;color:var(--text)}
+.recent-quiz-row small,.no-quiz-results{font-size:10px;color:var(--muted)}
+.recent-quiz-row>b{flex-shrink:0;font-size:11px;color:var(--accent)}
+.no-quiz-results{margin:0;padding:14px;border-radius:10px;background:var(--surface-soft);line-height:1.6}
+@media(max-width:720px){.progress-dashboard{padding:18px;margin:26px 0 32px}.progress-metrics{grid-template-columns:1fr}.progress-metric{padding:14px}.progress-topic-row{grid-template-columns:minmax(90px,1fr) minmax(65px,1fr) 34px;gap:8px}.progress-topic-row>span{font-size:10px}}
