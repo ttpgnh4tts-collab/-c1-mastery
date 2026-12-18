@@ -388,7 +388,7 @@ export default function App() {
                 <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen <ArrowRight /></button>
               </section>
               <section className="topic-grid">
-                {topics.slice(0, 6).map(topic => <TopicCard key={topic.id} topic={topic} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
+                {topics.slice(0, 6).map((topic, index) => <TopicCard key={topic.id} topic={topic} number={index + 1} total={topics.length} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
               </section>
 
               <section className="bottom-callout"><span className="callout-icon"><Target /></span><div><strong>Lernen mit System</strong><p>Verstehe Argumentationsmuster, erkenne komplexe Satzstrukturen und baue deinen aktiven C1-Wortschatz aus.</p></div><ArrowUpRight /></section>
@@ -400,11 +400,11 @@ export default function App() {
               <section className="page-intro"><span className="eyebrow">WISSEN SYSTEMATISCH AUFBAUEN</span><h1>Themenbibliothek</h1><p>Entdecke {topics.length} Themenfelder, geordnet nach ihrer beobachteten Relevanz in geteilten telc-C1-Allgemein-Erfahrungen.</p></section>
               <div className="priority-disclaimer"><strong>So ist die Priorität gemeint:</strong> Die Einstufung beruht auf öffentlich geteilten Prüfungserfahrungen und wiederkehrenden Themenfeldern. Sie ist keine offizielle telc-Statistik und keine Garantie für kommende Prüfungen.</div>
               <div className="library-toolbar">
-                <label className="search-field"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Thema oder Stichwort suchen …" /><kbd>{filteredTopics.length} / 20</kbd></label>
+                <label className="search-field"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Thema oder Stichwort suchen …" /><kbd>{filteredTopics.length} / {topics.length}</kbd></label>
                 <span className="toolbar-note">ALLE TEXTE AUF C1-NIVEAU</span>
               </div>
               <section className="topic-grid library-grid">
-                {filteredTopics.map(topic => <TopicCard key={topic.id} topic={topic} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
+                {filteredTopics.map(topic => <TopicCard key={topic.id} topic={topic} number={topics.findIndex(item => item.id === topic.id) + 1} total={topics.length} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
                 {filteredTopics.length === 0 && <div className="empty-state"><Search /><strong>Keine Themen gefunden</strong><p>Versuche einen anderen Suchbegriff.</p></div>}
               </section>
             </>
@@ -504,14 +504,14 @@ function StatCard({ icon, value, label, detail }: { icon: ReactNode; value: stri
   return <div className="stat-card"><span className="stat-icon">{icon}</span><strong>{value}</strong><span className="stat-label">{label}</span><small>{detail}</small></div>;
 }
 
-function TopicCard({ topic, done, onClick }: { topic: Topic; done: number; onClick: () => void }) {
+function TopicCard({ topic, number, total, done, onClick }: { topic: Topic; number: number; total: number; done: number; onClick: () => void }) {
   const articleTotal = topic.articles.length;
   const percentage = Math.min(100, done / articleTotal * 100);
   const priorityClass = topic.priority === 'Sehr hoch' ? 'priority-very-high' : topic.priority === 'Hoch' ? 'priority-high' : 'priority-medium';
   const priorityLabel = topic.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : topic.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität';
   return (
     <button className="topic-card" onClick={onClick}>
-      <div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div>
+      <div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><div className="topic-card-top-meta"><span className="topic-card-index">THEMA <b>{String(number).padStart(2, "0")}</b><i>/ {String(total).padStart(2, "0")}</i></span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div></div>
       <h3>{topic.title}</h3>
       <div className="topic-arabic">{topic.ar}</div>
       <div className={'topic-priority-badge ' + priorityClass}>{priorityLabel}</div>
