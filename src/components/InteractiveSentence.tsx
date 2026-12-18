@@ -1326,7 +1326,19 @@ const nounPluralOverrides: Record<string, string> = {
  'der Einsatz':'die Einsätze',
  'die Trennung':'die Trennungen',
  'die Erleichterung':'die Erleichterungen',
- 'die Selbstverständlichkeit':'die Selbstverständlichkeiten'
+ 'die Selbstverständlichkeit':'die Selbstverständlichkeiten',
+ 'der Weiterbildungsträger':'die Weiterbildungsträger',
+ 'das Verhalten':'die Verhaltensweisen (üblicher Ausdruck)',
+ 'die Verweildauer':'die Verweildauern',
+ 'der Standard':'die Standards',
+ 'das Plattformunternehmen':'die Plattformunternehmen',
+ 'die Aufsicht':'die Aufsichten',
+ 'der Ersatz':'meist ohne Plural; bei zählbaren Ersatzarten kontextabhängig',
+ 'der Wandel':'die Wandlungen',
+ 'der Handlungsspielraum':'die Handlungsspielräume',
+ 'die Zukunft':'die Zukünfte',
+ 'die Zusammenarbeit':'Zusammenarbeiten (selten; meist Singular)',
+ 'die Arbeitswelt':'die Arbeitswelten',
 };
 function getNounPlural(lemma: string, type: string): string {
   if (nounPluralOverrides[lemma]) return nounPluralOverrides[lemma];
@@ -1344,10 +1356,18 @@ function getNounPlural(lemma: string, type: string): string {
 }
 
 function makeRegularPresent(infinitive: string): string | null {
-  if (!infinitive.endsWith('en') || infinitive.length < 4 || infinitive.endsWith('eln')) return null;
+  if (!infinitive.endsWith('en') || infinitive.length < 4) return null;
+  if (infinitive.endsWith('eln')) {
+    const root = infinitive.slice(0, -3);
+    const ich = root + 'le';
+    const duErStem = root + 'el';
+    return 'ich ' + ich + ' · du ' + duErStem + 'st · er/sie/es ' + duErStem + 't'
+      + ' · wir ' + infinitive + ' · ihr ' + duErStem + 't · sie/Sie ' + infinitive;
+  }
   const stem = infinitive.slice(0, -2);
-  const duEnding = /[sßxz]$/i.test(stem) ? 't' : /[dt]$/i.test(stem) ? 'est' : 'st';
-  const erEnding = /[dt]$/i.test(stem) ? 'et' : 't';
+  const needsE = /[bcdfghjklmnpqrstvwxyz][mn]$/i.test(stem) || /[dt]$/i.test(stem);
+  const duEnding = needsE ? 'est' : /[sßxz]$/i.test(stem) ? 't' : 'st';
+  const erEnding = needsE ? 'et' : 't';
   const ichForm = stem + 'e';
   const duForm = stem + duEnding;
   const erForm = stem + erEnding;
