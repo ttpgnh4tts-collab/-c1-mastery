@@ -52,12 +52,13 @@ type ProgressData = {
   completedArticles: string[];
   quizResults: Record<string, QuizResult>;
   quizAttempts: QuizAttempt[];
+  discussionAnswers: Record<string, string>;
   lastOpenedArticle: { topicId: string; articleIndex: number; articleId: string } | null;
 };
 
 const PROGRESS_KEY = 'c1-mastery-progress-v1';
 const THEME_KEY = 'c1-mastery-theme';
-const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, quizAttempts: [], lastOpenedArticle: null });
+const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, quizAttempts: [], discussionAnswers: {}, lastOpenedArticle: null });
 
 function loadProgress(): ProgressData {
   try {
@@ -100,6 +101,12 @@ function loadProgress(): ProgressData {
           return [{ articleId: item.articleId, answers, score: item.score as number, total: item.total as number, completedAt: typeof item.completedAt === 'string' ? item.completedAt : '' }];
         })
       : Object.entries(quizResults).map(([articleId, result]) => ({ articleId, ...result }));
+    const discussionAnswers: Record<string, string> = {};
+    if (value.discussionAnswers && typeof value.discussionAnswers === 'object' && !Array.isArray(value.discussionAnswers)) {
+      for (const [id, answer] of Object.entries(value.discussionAnswers)) {
+        if (typeof answer === 'string') discussionAnswers[id] = answer;
+      }
+    }
     const last = value.lastOpenedArticle;
     const lastTopic = last && typeof last.topicId === 'string'
       ? topics.find(topic => topic.id === last.topicId)
@@ -109,7 +116,7 @@ function loadProgress(): ProgressData {
       && last.articleId === lastTopic.id + '-' + last.articleIndex
       ? { topicId: lastTopic.id, articleIndex: last.articleIndex, articleId: last.articleId }
       : null;
-    return { completedArticles: [...new Set(completedArticles)], quizResults, quizAttempts, lastOpenedArticle: validLast };
+    return { completedArticles: [...new Set(completedArticles)], quizResults, quizAttempts, discussionAnswers, lastOpenedArticle: validLast };
   } catch {
     return emptyProgress();
   }
@@ -547,7 +554,7 @@ export default function App() {
                 {progress.quizAttempts.filter(attempt => attempt.articleId === currentArticle.id).length > 0 && <div className="quiz-history"><h3>Deine bisherigen Versuche</h3><div className="quiz-history-list">{progress.quizAttempts.filter(attempt => attempt.articleId === currentArticle.id).slice().reverse().map((attempt, index) => <div className="quiz-history-row" key={attempt.completedAt + '-' + index}><span>Versuch {progress.quizAttempts.filter(item => item.articleId === currentArticle.id).length - index}</span><strong>{attempt.score}/{attempt.total} · {Math.round(attempt.score / Math.max(1, attempt.total) * 100)}%</strong><time>{attempt.completedAt ? new Date(attempt.completedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : 'Gespeichert'}</time></div>)}</div></div>}
               </section>
 
-              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); navigateTo({ view: 'topic', topicId: active.id }); }}>Artikel abschließen <Check /></button></section>
+              <section id="discussion" className="learning-section discussion-panel"><span className="eyebrow">05 / AKTIVE SPRACHANWENDUNG</span><h2>Zusammenfassen & diskutieren</h2><p>{currentArticle.discussion}</p><textarea value={progress.discussionAnswers[currentArticle.id] || ''} onChange={event => setProgress(previous => ({ ...previous, discussionAnswers: { ...previous.discussionAnswers, [currentArticle.id]: event.target.value } }))} placeholder="Formuliere deine Antwort auf Deutsch …" rows={6} /><button className="button-primary" onClick={() => { setProgress(previous => ({ ...previous, completedArticles: previous.completedArticles.includes(currentArticle.id) ? previous.completedArticles : [...previous.completedArticles, currentArticle.id] })); const nextIndex = articleIndex + 1; const hasNext = active.id === 'digital' ? nextIndex < 3 : Boolean(generatedArticles[active.id]?.[nextIndex]); if (hasNext) openArticle(active, nextIndex); else navigateTo({ view: 'topic', topicId: active.id }); }}>{done.includes(currentArticle.id) ? 'Weiterlernen' : 'Artikel abschließen'} <Check /></button></section>
             </>
           )}
 
