@@ -1056,13 +1056,13 @@ export function InteractiveSentence({
     };
   }, [active, localEntry?.meaning, localEntry?.type]);
 
-  const tokens = text.split(/([\\p{L}ÄÖÜäöüß]+(?:[-'][\\p{L}ÄÖÜäöüß]+)*)/gu);
+  const tokens = text.split(/([\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*)/gu);
 
   return (
     <div className="interactive-sentence">
       <p className="interactive-text">
         {tokens.map((part, index) =>
-          /^[\\p{L}ÄÖÜäöüß]+(?:[-'][\\p{L}ÄÖÜäöüß]+)*$/u.test(part)
+          /^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)
             ? <button
                 key={index}
                 className={'word-token ' + (saved.includes(part) ? 'word-saved' : '')}
