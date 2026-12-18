@@ -1452,3 +1452,179 @@ button:focus-visible, a:focus-visible {
 .language-exercise-reset{padding:9px 5px;border:0;background:transparent;color:var(--muted-strong);font-size:10px}
 .language-exercise-history{margin:12px 2px 0;color:var(--muted-strong);font-size:10px}
 @media(max-width:620px){.language-practice{padding:15px;margin-top:25px}.language-practice-heading{gap:10px}.language-practice-score strong{font-size:18px}.language-exercise-card{padding:14px}.language-exercise-actions .button-primary{width:100%;justify-content:center}.language-exercise-options button{font-size:10px}}
+
+
+/* C1 MASTERY — EDITORIAL LEARNING STUDIO
+   Approved direction: warm ivory, forest green, sage, editorial serif.
+   Keep the existing learning flows and data intact; this layer refines presentation. */
+:root{
+  font-family:'Inter',sans-serif;
+  --bg:#f6f4ec;
+  --surface:#fffdf7;
+  --surface-soft:#eeece2;
+  --surface-raised:#fffefa;
+  --text:#20291f;
+  --text-soft:#465348;
+  --muted:#879184;
+  --muted-strong:#667365;
+  --line:#e4e0d4;
+  --line-strong:#d4cebf;
+  --accent:#245b43;
+  --accent-strong:#174832;
+  --accent-soft:#e4ece3;
+  --accent-contrast:#fffdf7;
+  --cyan:#9ab2a0;
+  --success:#286747;
+  --success-soft:#e4eee5;
+  --warning:#9b7138;
+  --warning-soft:#f4eddf;
+  --shadow-sm:0 3px 14px rgba(37,49,39,.035);
+  --shadow-md:0 14px 36px rgba(37,49,39,.065);
+  --shadow-lg:0 24px 60px rgba(25,39,29,.14);
+  --sidebar:#f2f0e7;
+  --hero-a:#183d2d;
+  --hero-b:#285a40;
+  --hero-c:#557b5d;
+}
+:root[data-theme="dark"]{
+  --bg:#111a15;
+  --surface:#19231c;
+  --surface-soft:#202c23;
+  --surface-raised:#243128;
+  --text:#edf2eb;
+  --text-soft:#c2cec2;
+  --muted:#89998c;
+  --muted-strong:#aab9ac;
+  --line:#2c3b30;
+  --line-strong:#3b4d40;
+  --accent:#a1c0a5;
+  --accent-strong:#b5cfb8;
+  --accent-soft:#263c2d;
+  --accent-contrast:#142019;
+  --cyan:#a8c0ae;
+  --success:#8ed0a7;
+  --success-soft:#203c2b;
+  --warning:#e4bd7c;
+  --warning-soft:#3c3323;
+  --sidebar:#151f18;
+  --hero-a:#102b20;
+  --hero-b:#193e2d;
+  --hero-c:#2b5b40;
+}
+body{font-family:'Inter',sans-serif;letter-spacing:0}
+.sidebar{width:274px;padding:30px 21px 20px;background:var(--sidebar)}
+.main-column{margin-left:274px}
+.brand{gap:13px;padding:2px 6px 42px}
+.brand-mark{width:48px;height:48px;border-radius:50%;background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;font:500 27px/1 'Fraunces',serif;letter-spacing:-1px}
+.brand-mark span{font:500 12px 'Fraunces',serif;margin:27px 0 0 -12px;color:var(--accent)}
+.brand-copy strong{font:600 19px/1.1 'Fraunces',serif;letter-spacing:-.3px}
+.brand-copy small{font-size:8px;letter-spacing:1.7px}
+.sidebar-label,.eyebrow{font-size:9px;letter-spacing:1.8px}
+.main-nav{gap:7px}
+.nav-item{padding:13px 13px;border-radius:12px;font-size:12px}
+.nav-item.active{box-shadow:inset 3px 0 0 #83a98e}
+.sidebar-progress{border-radius:18px;padding:19px 16px}
+.topbar{height:76px;padding-inline:clamp(28px,4.2vw,64px);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.page-content{max-width:1510px;padding:48px clamp(28px,4.2vw,64px) 76px}
+.welcome-row{margin-bottom:30px}
+.welcome-row h1,.page-intro h1{font:500 clamp(36px,4vw,54px)/1.08 'Fraunces',serif;letter-spacing:-1.6px;margin:12px 0 10px}
+.welcome-row p,.page-intro p{font-size:13px;line-height:1.8;max-width:660px}
+.hero-panel{min-height:370px;padding:48px clamp(36px,4.5vw,68px);border-radius:25px;box-shadow:var(--shadow-md)}
+.hero-panel:before{width:610px;height:610px;right:4%;top:-320px;box-shadow:0 0 0 42px rgba(255,255,255,.035),0 0 0 88px rgba(255,255,255,.025),0 0 0 136px rgba(255,255,255,.018)}
+.hero-panel:after{background:rgba(160,194,163,.14)}
+.hero-copy{max-width:660px}
+.hero-kicker{color:#d2dfd1;letter-spacing:1.7px}
+.hero-copy h2{font:500 clamp(42px,4.6vw,64px)/1.04 'Fraunces',serif;letter-spacing:-1.8px;margin:22px 0 17px;max-width:610px}
+.hero-copy h2 em{color:#c3d5c2}
+.hero-copy p{font-size:13px;line-height:1.9;max-width:520px;color:rgba(250,250,242,.8);margin-bottom:26px}
+.hero-copy .button-primary{background:#f8f6ee;color:#214b36;border-radius:11px;min-height:48px;padding-inline:19px;box-shadow:none}
+.hero-copy .button-primary:hover{box-shadow:0 8px 20px rgba(0,0,0,.13)}
+.button-primary{border-radius:11px;min-height:45px;background:var(--accent);box-shadow:none;font-size:11px}
+.hero-visual{right:52px;top:50px;transform:scale(1.05)}
+.hero-book{border-radius:22px;background:linear-gradient(145deg,rgba(244,247,236,.26),rgba(244,247,236,.07));border-color:rgba(240,246,233,.5)}
+.hero-book span{color:#d3e2d1}
+.floating-note{background:rgba(19,54,38,.56);border-radius:12px}
+.floating-note small{color:#d0dfcf}
+.note-bottom span{color:#d1e2d1}
+.hero-index{letter-spacing:2.2px}
+.stats-grid{gap:15px;margin:19px 0 52px}
+.stat-card{min-height:154px;padding:20px;border-radius:18px;background:var(--surface-raised)}
+.stat-icon{width:38px;height:38px;border-radius:12px}
+.stat-card>strong{font:500 27px 'Fraunces',serif;letter-spacing:-.5px}
+.stat-label{font-size:11px}
+.stat-card>small{font-size:10px}
+.section-heading{margin-bottom:20px}
+.section-heading h2{font:500 29px 'Fraunces',serif;letter-spacing:-.5px}
+.section-heading p{font-size:12px}
+.topic-grid{gap:16px}
+.topic-card{min-height:230px;padding:21px;border-radius:18px;background:var(--surface-raised);box-shadow:var(--shadow-sm)}
+.topic-card h3{font:600 18px 'Fraunces',serif;letter-spacing:0;margin:17px 0 4px}
+.topic-card p{font-size:11px;line-height:1.8}
+.topic-icon{width:42px;height:42px;border-radius:13px}
+.topic-card-bottom{font-size:10px}
+.topic-card-arrow{border-radius:50%;width:30px;height:30px}
+.bottom-callout{padding:20px;border-radius:17px}
+.page-intro{max-width:820px;margin:12px 0 32px}
+.topic-hero{padding:38px 40px;border-radius:22px}
+.topic-hero h1,.article-heading h1{font:500 clamp(34px,4vw,52px)/1.08 'Fraunces',serif;letter-spacing:-1px}
+.topic-hero p,.article-heading p{font-size:13px;line-height:1.9}
+.article-row{padding:22px;border-radius:17px}
+.article-row-content h3{font:600 18px 'Fraunces',serif;letter-spacing:0}
+.article-heading{align-items:flex-start}
+.reading-layout{grid-template-columns:minmax(0,760px) 230px;justify-content:center;gap:24px}
+.reading-card{padding:clamp(30px,4vw,58px);border-radius:20px}
+.reading-card-top{font-size:9px;margin-bottom:32px}
+.reading-section{margin-bottom:36px}
+.reading-section h2{font:600 25px 'Fraunces',serif;letter-spacing:0}
+.reading-note{border-radius:15px;padding:18px}
+.reading-aside{border-radius:17px;padding:20px}
+.learning-section{max-width:1014px;margin-left:auto;margin-right:auto}
+.learning-section>h2{font:500 31px 'Fraunces',serif;letter-spacing:-.5px}
+.vocabulary-table,.word-collection{border-radius:18px}
+.vocabulary-row{padding:19px}
+.vocab-main strong{font:600 15px 'Fraunces',serif}
+.phrase-card,.quiz-card{border-radius:17px;padding:21px}
+.phrase-card strong{font:600 17px 'Fraunces',serif}
+.structure-row{border-radius:15px;padding:19px}
+.quiz-card>strong{font-size:13px}
+.discussion-panel{border-radius:19px;padding:28px}
+.word-summary>div{border-radius:17px;padding:21px}
+.word-summary strong{font:500 28px 'Fraunces',serif}
+.app-footer{padding:22px clamp(28px,4.2vw,64px);font-size:9px}
+@media(max-width:1120px){
+  .sidebar{width:245px}
+  .main-column{margin-left:245px}
+  .hero-visual{right:-8px;transform:scale(.88)}
+  .reading-layout{grid-template-columns:minmax(0,1fr) 205px}
+}
+@media(max-width:850px){
+  .sidebar{width:280px}
+  .main-column{margin-left:0}
+  .reading-layout{grid-template-columns:1fr}
+  .learning-section{max-width:none}
+}
+@media(max-width:620px){
+  .topbar{height:64px;padding:0 16px}
+  .page-content{padding:29px 16px 48px}
+  .welcome-row h1,.page-intro h1{font-size:37px;line-height:1.05}
+  .welcome-row p,.page-intro p{font-size:11px}
+  .hero-panel{min-height:340px;padding:29px 23px;border-radius:19px}
+  .hero-copy h2{font-size:39px;letter-spacing:-1px}
+  .hero-copy p{font-size:11px;line-height:1.8}
+  .hero-visual{right:-165px;top:80px;opacity:.22;transform:scale(.8)}
+  .stats-grid{gap:9px;margin:13px 0 38px}
+  .stat-card{min-height:132px;padding:14px;border-radius:15px}
+  .section-heading h2{font-size:24px}
+  .topic-grid{grid-template-columns:1fr}
+  .topic-card{min-height:196px;padding:17px}
+  .topic-card h3{font-size:18px}
+  .topic-hero{padding:25px 21px}
+  .topic-hero h1,.article-heading h1{font-size:34px}
+  .article-row{padding:15px 13px}
+  .article-row-content h3{font-size:15px}
+  .reading-card{padding:23px 18px}
+  .reading-section h2{font-size:21px}
+  .learning-section>h2{font-size:25px}
+  .phrase-card{padding:18px}
+  .app-footer{padding:16px;font-size:7px}
+}
