@@ -139,6 +139,7 @@ export default function App() {
     ? initialRoute.articleIndex
     : initialProgress.lastOpenedArticle?.articleIndex ?? 0);
   const [query, setQuery] = useState('');
+  const [wordQuery, setWordQuery] = useState('');
   const [words, setWords] = useState<string[]>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('c1-mastery-words') || '[]');
@@ -157,6 +158,15 @@ export default function App() {
   const done = progress.completedArticles;
   const plannedArticles = topics.reduce((total, topic) => total + topic.articles.length, 0);
   const completion = Math.round(Math.min(done.length, plannedArticles) / plannedArticles * 100);
+  const savedWordDetails = useMemo(() => {
+    const allArticles = [digitalArticle, digitalArticle2, digitalArticle3, ...Object.values(generatedArticles).flat()];
+    const vocabulary = allArticles.flatMap(article => article.vocabulary);
+    const normalizedQuery = wordQuery.trim().toLocaleLowerCase('de');
+    return [...words]
+      .sort((a, b) => a.localeCompare(b, 'de'))
+      .filter(word => !normalizedQuery || word.toLocaleLowerCase('de').includes(normalizedQuery))
+      .map(word => ({ word, detail: vocabulary.find(item => item.word.toLocaleLowerCase('de') === word.toLocaleLowerCase('de')) }));
+  }, [words, wordQuery]);
   const filteredTopics = useMemo(
     () => topics.filter(topic => (topic.title + topic.ar + topic.desc).toLowerCase().includes(query.toLowerCase())),
     [query]
@@ -487,9 +497,14 @@ export default function App() {
           {view === 'words' && (
             <>
               <section className="page-intro"><span className="eyebrow">DEIN PERSÖNLICHES LEXIKON</span><h1>Mein Wortschatz</h1><p>Deine gespeicherten C1-Wörter und Ausdrücke – gesammelt beim Lesen.</p></section>
-              <div className="word-summary"><div><strong>{words.length}</strong><span>Gespeicherte Wörter</span></div><div><strong>Deutsch</strong><span>Deine Zielsprache</span></div><div><strong>C1</strong><span>Aktuelles Lernniveau</span></div></div>
-              <div className="word-collection">{(words.length ? words : ['maßgeblich', 'die Herausforderung', 'etwas in Frage stellen']).map((word, index) => <div className="saved-word-row" key={word}><span>{String(index + 1).padStart(2, '0')}</span><strong>{word}</strong><button className="bookmark-button saved" onClick={() => setWords(previous => previous.filter(item => item !== word))} aria-label="Wort entfernen"><Bookmark fill="currentColor" /></button></div>)}</div>
-              {!words.length && <p className="empty-hint">Deine gespeicherten Wörter erscheinen hier, sobald du sie in einem Artikel markierst.</p>}
+              <div className="word-summary"><div><strong>{words.length}</strong><span>Gespeicherte Wörter</span></div><div><strong>{savedWordDetails.length}</strong><span>Treffer in deiner Suche</span></div><div><strong>C1</strong><span>Deine Zielsprache</span></div></div>
+              <label className="search-field word-search"><Search /><input value={wordQuery} onChange={event => setWordQuery(event.target.value)} placeholder="Gespeichertes Wort suchen …" /><kbd>{savedWordDetails.length}</kbd></label>
+              {words.length > 0 ? (
+                savedWordDetails.length > 0 ? <div className="word-collection">{savedWordDetails.map(({ word, detail }, index) => <article className="saved-word-card" key={word}>
+                  <div className="saved-word-card-top"><span>{String(index + 1).padStart(2, '0')}</span><strong>{word}</strong><button className="bookmark-button saved" onClick={() => setWords(previous => previous.filter(item => item !== word))} aria-label={word + ' entfernen'} title="Wort entfernen"><Bookmark fill="currentColor" /></button></div>
+                  {detail ? <div className="saved-word-detail"><span>{detail.type}</span><p>{detail.meaning}</p><small>{detail.example}</small>{detail.translation && <small dir="rtl">{detail.translation}</small>}</div> : <p className="saved-word-unavailable">Die ausführliche Wortanalyse findest du direkt im Artikel, in dem du das Wort markiert hast.</p>}
+                </article>)}</div> : <div className="empty-state"><Search /><strong>Keine Treffer</strong><p>Versuche einen anderen Suchbegriff.</p></div>
+              ) : <div className="words-empty-state"><Bookmark /><h2>Dein Wortschatz beginnt hier</h2><p>Markiere ein Wort in einem Artikel und speichere es. Es erscheint anschließend hier – mit Bedeutung und Beispielen, sofern diese im Artikel hinterlegt sind.</p><button className="button-primary" onClick={() => navigateTo({ view: 'library' })}>Artikel entdecken <ArrowRight /></button></div>}
             </>
           )}
         </main>
