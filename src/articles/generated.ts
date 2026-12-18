@@ -1929,6 +1929,21 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
   'die Lernförderung': {genitive:'der Lernförderung',plural:'meist ohne Plural',collocations:['gezielte Lernförderung','kostenfreie Lernförderung']},
   'die Übergangsempfehlung': {genitive:'der Übergangsempfehlung',plural:'die Übergangsempfehlungen',collocations:['eine Übergangsempfehlung aussprechen','verbindliche Übergangsempfehlung']}
  };
+  'die Meinungsbildung': {genitive:'der Meinungsbildung',plural:'meist ohne Plural',collocations:['öffentliche Meinungsbildung','die Meinungsbildung beeinflussen']},
+  'der Informationsüberfluss': {genitive:'des Informationsüberflusses',plural:'meist ohne Plural',collocations:['mit Informationsüberfluss umgehen','unter Informationsüberfluss leiden']},
+  'die Medienordnung': {genitive:'der Medienordnung',plural:'die Medienordnungen',collocations:['demokratische Medienordnung','eine Medienordnung gestalten']},
+  'die Solidaritätsbereitschaft': {genitive:'der Solidaritätsbereitschaft',plural:'meist ohne Plural',collocations:['Solidaritätsbereitschaft zeigen','gesellschaftliche Solidaritätsbereitschaft']},
+  'die soziale Isolation': {genitive:'der sozialen Isolation',plural:'meist ohne Plural',collocations:['soziale Isolation verhindern','von sozialer Isolation betroffen sein']},
+  'das Vertrauen': {genitive:'des Vertrauens',plural:'meist ohne Plural',collocations:['Vertrauen aufbauen','Vertrauen in staatliche Institutionen']},
+  'die Grenzsetzung': {genitive:'der Grenzsetzung',plural:'die Grenzsetzungen',collocations:['klare Grenzsetzungen','Grenzen konsequent setzen']},
+  'die Entwicklungsphase': {genitive:'der Entwicklungsphase',plural:'die Entwicklungsphasen',collocations:['eine sensible Entwicklungsphase','altersgerechte Entwicklungsphasen']},
+  'die Erziehungsnorm': {genitive:'der Erziehungsnorm',plural:'die Erziehungsnormen',collocations:['gesellschaftliche Erziehungsnormen','Erziehungsnormen hinterfragen']},
+  'die Bürgerbeteiligung': {genitive:'der Bürgerbeteiligung',plural:'meist ohne Plural',collocations:['frühzeitige Bürgerbeteiligung','Bürgerbeteiligung ermöglichen']},
+  'die Gewaltenteilung': {genitive:'der Gewaltenteilung',plural:'meist ohne Plural',collocations:['Gewaltenteilung gewährleisten','Prinzip der Gewaltenteilung']},
+  'die politische Legitimation': {genitive:'der politischen Legitimation',plural:'meist ohne Plural',collocations:['politische Legitimation sichern','an Legitimation verlieren']},
+  'die Kaufentscheidung': {genitive:'der Kaufentscheidung',plural:'die Kaufentscheidungen',collocations:['eine informierte Kaufentscheidung','eine Kaufentscheidung treffen']},
+  'die Zielgruppenansprache': {genitive:'der Zielgruppenansprache',plural:'die Zielgruppenansprachen',collocations:['gezielte Zielgruppenansprache','personalisierte Zielgruppenansprache']},
+  'die Produktplatzierung': {genitive:'der Produktplatzierung',plural:'die Produktplatzierungen',collocations:['kommerzielle Produktplatzierung','Produktplatzierung kennzeichnen']},
  const vocabulary: VocabularyEntry[] = [
   ...theme.words.map(item=>({word:item[0],type:item[1],meaning:item[2],example:item[3],translation:item[4]})),
   ...(supplementaryVocabulary[theme.id] || [])
