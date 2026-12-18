@@ -170,7 +170,7 @@ export default function App() {
     document.documentElement.style.colorScheme = theme;
     try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage may be unavailable */ }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    metaTheme?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f5f6fb');
+    metaTheme?.setAttribute('content', theme === 'dark' ? '#10151D' : '#F6F7F9');
   }, [theme]);
 
   const currentRoute = (): AppRoute => {
