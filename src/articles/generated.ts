@@ -1741,7 +1741,8 @@ const phraseBank = [
 
 /* Ergänzende, themenspezifische C1-Begriffe. Diese Einträge werden in allen
    drei Artikeln des jeweiligen Themenfelds angezeigt und sind im Lesetext anklickbar. */
-const supplementaryVocabulary: Record<string, Entry[]> = {
+type VocabularyEntry = { word: string; type: string; meaning: string; example: string; translation: string };
+const supplementaryVocabulary: Record<string, VocabularyEntry[]> = {
   bildung: [
     {word:'der Bildungsaufstieg',type:'Substantiv, maskulin',meaning:'الحراك التعليمي الصاعد؛ الانتقال إلى مستوى تعليمي أعلى',example:'Eine verlässliche Lernförderung kann den Bildungsaufstieg erleichtern.',translation:'يمكن للدعم التعليمي الموثوق أن يسهّل الحراك التعليمي الصاعد.'},
     {word:'die Lernförderung',type:'Substantiv, feminin',meaning:'الدعم التعليمي؛ المساعدة على تحسين التعلم',example:'Kostenfreie Lernförderung sollte unabhängig vom Einkommen zugänglich sein.',translation:'ينبغي إتاحة الدعم التعليمي مجانًا بغض النظر عن الدخل.'},
