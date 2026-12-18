@@ -1,4 +1,4 @@
-import{useState}from'react';import{Bookmark,Volume2,VolumeX,X}from'lucide-react';
+import{useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;infinitive?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
