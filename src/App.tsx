@@ -480,6 +480,7 @@ export default function App() {
               </section>
 
               <section className="hero-panel">
+                <img className="hero-photo" src={topicImages.sprache} alt="" aria-hidden="true" loading="eager" onError={event => { event.currentTarget.style.display = "none"; }} />
                 <div className="hero-copy">
                   <span className="hero-kicker"><Sparkles /> DEUTSCH AUF C1-NIVEAU</span>
                   <h2>Sprache verstehen.<br /><em>Nuancen erkennen.</em></h2>
@@ -734,7 +735,7 @@ function TopicCard({ topic, number, total, done, onClick }: { topic: Topic; numb
   const priorityLabel = topic.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : topic.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität';
   return (
     <button className="topic-card" onClick={onClick}>
-      <span className="topic-card-image"><img src={topicImages[topic.id] || editorialFallbackImage} alt="" loading="lazy" /><span className="topic-card-index" aria-label={"Thema " + number}>{String(number).padStart(2, "0")}</span></span><div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div>
+      <span className="topic-card-image"><img src={topicImages[topic.id] || editorialFallbackImage} alt="" loading="lazy" decoding="async" onError={event => { const image = event.currentTarget; if (image.dataset.fallbackApplied !== "true" && image.src !== editorialFallbackImage) { image.dataset.fallbackApplied = "true"; image.src = editorialFallbackImage; } else { image.style.display = "none"; } }} /><span className="topic-card-index" aria-label={"Thema " + number}>{String(number).padStart(2, "0")}</span></span><div className="topic-card-top"><span className="topic-icon">{topicIcon(topic)}</span><span className="topic-card-count">{done}/{articleTotal} <span>Artikel</span></span></div>
       <h3>{topic.title}</h3>
       <div className="topic-arabic">{topic.ar}</div>
       <div className={'topic-priority-badge ' + priorityClass}>{priorityLabel}</div>
