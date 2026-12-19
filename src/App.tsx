@@ -587,7 +587,17 @@ export default function App() {
 
           {view === 'article' && (
             <>
-              <button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu {active.title}</button>
+              <div className="mobile-reader-toolbar">
+                <button type="button" onClick={() => goBack({ view: 'topic', topicId: active.id })} aria-label="Zurück"><ChevronRight className="reader-back-icon" /></button>
+                <span>Artikel {articleIndex + 1} / {active.articles.length}</span>
+                <button type="button" onClick={() => setWords(previous => previous.includes(currentArticle.vocabulary[0]?.word || '') ? previous : [...previous, ...(currentArticle.vocabulary[0] ? [currentArticle.vocabulary[0].word] : [])])} aria-label="Wort speichern"><Bookmark /></button>
+              </div>
+              <nav className="mobile-reader-tabs" aria-label="Artikel-Navigation">
+                <button className="active" onClick={() => window.scrollTo({top:0,behavior:'smooth'})}><BookOpen /><span>Lesen</span></button>
+                <button onClick={() => navigateTo({view:'words'})}><Library /><span>Wörter</span></button>
+                <button onClick={() => document.getElementById('quiz')?.scrollIntoView({behavior:'smooth'})}><Check /><span>Übungen</span></button>
+                <button onClick={() => document.getElementById('discussion')?.scrollIntoView({behavior:'smooth'})}><Bookmark /><span>Notizen</span></button>
+              </nav><button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu {active.title}</button>
               <section className="article-heading">
                 <div><span className="eyebrow">LESEVERSTEHEN / {active.title.toUpperCase()} / C1</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
                 <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
