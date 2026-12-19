@@ -3651,7 +3651,9 @@ const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] 
                                   ? { ...section, translations: werbungArticleOneTranslations[sectionIndex] }
                                   : theme.id === 'werbung' && index === 1
                                     ? { ...section, translations: werbungArticleTwoTranslations[sectionIndex] }
-                                    : theme.id === 'mobil' && index === 1\n                                      ? { ...section, translations: mobilArticleTwoTranslations[sectionIndex] }\n                                    : theme.id === 'mobil' && index === 0
+                                    : theme.id === 'mobil' && index === 1
+                                      ? { ...section, translations: mobilArticleTwoTranslations[sectionIndex] }
+                                    : theme.id === 'mobil' && index === 0
                                       ? { ...section, translations: mobilArticleOneTranslations[sectionIndex] }
                                     : theme.id === 'psyche' && index === 0
                                     ? { ...section, translations: psycheArticleOneTranslations[sectionIndex] }
