@@ -486,7 +486,7 @@ export default function App() {
                   <h2>Dein Weg zu C1 beginnt hier.</h2>
                   <p><span className="welcome-rule" />منصة متكاملة لتطوير مهاراتك في اللغة الألمانية حتى مستوى C1.</p>
                 </div>
-                <img src={topicImages.sprache} alt="" aria-hidden="true" />
+                <img src="/images/hero-germany.svg" alt="" aria-hidden="true" />
               </section>
 
               <div className="reference-dashboard-grid">
