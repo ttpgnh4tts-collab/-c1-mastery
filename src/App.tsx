@@ -464,7 +464,12 @@ export default function App() {
             <div className="breadcrumbs"><span>C1 MASTERY</span><ChevronRight /><strong>{pageTitle}</strong></div>
           </div>
           <div className="topbar-actions">
-            <span className="level-chip"><Sparkles /> C1 TRACK</span>
+            <nav className="reference-top-nav" aria-label="Hauptnavigation">
+              <button className={view === 'home' ? 'active' : ''} onClick={() => navigateTo({ view: 'home' })}><LayoutDashboard />Dashboard</button>
+              <button className={view === 'library' || view === 'topic' ? 'active' : ''} onClick={() => navigateTo({ view: 'library' })}><Library />Themen</button>
+              <button className={view === 'words' ? 'active' : ''} onClick={() => navigateTo({ view: 'words' })}><Bookmark />Wörter</button>
+              <button className={view === 'language' ? 'active' : ''} onClick={() => navigateTo({ view: 'language' })}><Brain />Redemittel</button>
+            </nav>
             <button className="theme-toggle icon-button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Zum hellen Design wechseln' : 'Zum dunklen Design wechseln'} title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}>
               {theme === 'dark' ? <Sun /> : <Moon />}
             </button>
