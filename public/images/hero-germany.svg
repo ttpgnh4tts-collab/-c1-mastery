@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" fill="none">
+<defs>
+ <linearGradient id="sky" x1="800" y1="0" x2="800" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#D9DED0"/><stop offset="1" stop-color="#F0E7D7"/></linearGradient>
+ <linearGradient id="haze" x1="0" y1="350" x2="1600" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#F8F4EC" stop-opacity=".05"/><stop offset=".45" stop-color="#F8F4EC" stop-opacity=".02"/><stop offset="1" stop-color="#F8F4EC" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1600" height="700" fill="url(#sky)"/>
+<circle cx="1260" cy="142" r="72" fill="#F8E8C6" opacity=".8"/>
+<path d="M0 440 150 355 260 400 410 315 560 390 710 300 870 380 1030 285 1190 370 1350 290 1600 390V700H0V440Z" fill="#A8B49A" opacity=".55"/>
+<path d="M0 510 170 435 330 480 500 390 660 465 840 385 1010 470 1190 390 1370 460 1600 390V700H0V510Z" fill="#718B72" opacity=".55"/>
+<g fill="#E8DDC9" stroke="#8A9B83" stroke-width="5">
+ <path d="M610 410V260h130v150z"/><path d="M590 260 675 205l85 55z"/>
+ <path d="M755 430V210h165v220z"/><path d="M735 210 837 135l103 75z"/>
+ <path d="M955 425V285h125v140z"/><path d="M940 285 1017 225l78 60z"/>
+ <path d="M1110 440V245h145v195z"/><path d="M1090 245 1182 175l94 70z"/>
+ <path d="M1285 445V310h120v135z"/><path d="M1270 310 1345 252l75 58z"/>
+ <path d="M1450 450V345h105v105z"/><path d="M1435 345 1502 294l68 51z"/>
+</g>
+<g fill="#526D57">
+ <path d="M0 570q40-110 80 0 40-135 85 0 40-90 80 0v130H0z"/>
+ <path d="M430 555q38-110 76 0 40-135 82 0 38-92 78 0v145H430z"/>
+ <path d="M1020 560q38-120 76 0 38-100 76 0 38-135 80 0v140h-232z"/>
+ <path d="M1370 565q35-100 70 0 35-130 75 0 35-95 70 0v135h-215z"/>
+</g>
+<g fill="#F8F4EC" opacity=".72"><rect x="650" y="292" width="18" height="28" rx="3"/><rect x="700" y="292" width="18" height="28" rx="3"/><rect x="800" y="245" width="22" height="32" rx="3"/><rect x="850" y="245" width="22" height="32" rx="3"/><rect x="1140" y="285" width="20" height="30" rx="3"/><rect x="1200" y="285" width="20" height="30" rx="3"/></g>
+<path d="M0 625q300-45 600 0t600 0 400 0v75H0z" fill="#D4C7AF"/>
+<rect width="1600" height="700" fill="url(#haze)"/>
+</svg>
