@@ -473,73 +473,67 @@ export default function App() {
 
         <main className="page-content">
           {view === 'home' && (
-            <>
-              <section className="welcome-row">
-                <div><span className="eyebrow">DEIN PERSÖNLICHER LERNRAUM</span><h1>Willkommen zurück.</h1><p>Ein klarer Lernweg, anspruchsvolle Texte und neue sprachliche Nuancen – alles an einem Ort.</p></div>
-                <div className="date-badge"><span className="date-dot" /> DEIN LERNFORTSCHRITT</div>
+            <div className="reference-dashboard">
+              <section className="reference-welcome">
+                <div className="reference-welcome-copy">
+                  <span className="eyebrow">WILLKOMMEN BEI C1 MASTERY</span>
+                  <h1>Guten Abend!</h1>
+                  <h2>Dein Weg zu C1 beginnt hier.</h2>
+                  <p><span className="welcome-rule" />منصة متكاملة لتطوير مهاراتك في اللغة الألمانية حتى مستوى C1.</p>
+                </div>
+                <img src={topicImages.sprache} alt="" aria-hidden="true" />
               </section>
 
-              <section className="hero-panel">
-                <img className="hero-photo" src={topicImages.sprache} alt="" aria-hidden="true" loading="eager" onError={event => { event.currentTarget.style.display = "none"; }} />
-                <div className="hero-copy">
-                  <span className="hero-kicker"><Sparkles /> DEUTSCH AUF C1-NIVEAU</span>
-                  <h2>Sprache verstehen.<br /><em>Nuancen erkennen.</em></h2>
-                  <p>Lies anspruchsvolle Texte, entdecke präzise Formulierungen und entwickle ein sicheres Sprachgefühl – Schritt für Schritt.</p>
-                  <div className="hero-actions"><button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlernen' : 'Jetzt starten'} <ArrowRight /></button><button className="hero-secondary" onClick={() => navigateTo({ view: 'library' })}>Themen entdecken</button></div>
-                </div>
-                <div className="hero-visual" aria-hidden="true">
-                  <div className="hero-ring ring-one" /><div className="hero-ring ring-two" />
-                  <div className="hero-book"><BookOpen /><span>DE</span></div>
-                  <div className="floating-note note-top"><strong>Wortschatz</strong><small>präzise · lebendig</small></div>
-                  <div className="floating-note note-bottom"><span>01</span><strong>Lesen mit Tiefgang</strong></div>
-                </div>
-                <div className="hero-index">C1 / 01</div>
-              </section>
+              <div className="reference-dashboard-grid">
+                <div className="reference-main-column">
+                  <section className="reference-panel continue-panel">
+                    <div className="reference-panel-heading"><h2><span className="heading-icon play-icon">▶</span>Weiterlernen</h2></div>
+                    <div className="continue-content">
+                      <img src={topicImages[progress.lastOpenedArticle?.topicId || 'bildung'] || editorialFallbackImage} alt="" />
+                      <div className="continue-details">
+                        <span className="eyebrow">THEMA · C1 LESETRAINING</span>
+                        <h3>{progress.lastOpenedArticle ? (topics.find(t => t.id === progress.lastOpenedArticle?.topicId)?.articles[progress.lastOpenedArticle?.articleIndex || 0] || 'Dein letzter Artikel') : 'Starte deine C1-Reise'}</h3>
+                        <p>{progress.lastOpenedArticle ? 'Setze deine letzte Lerneinheit genau dort fort, wo du aufgehört hast.' : 'Wähle ein Thema und beginne mit deinem ersten anspruchsvollen Artikel.'}</p>
+                        <div className="continue-progress"><span><i style={{width: (progress.lastOpenedArticle ? 62 : 0) + '%'}} /></span><b>{progress.lastOpenedArticle ? '62 %' : '0 %'}</b></div>
+                        <button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlesen' : 'Jetzt starten'} <ArrowRight /></button>
+                      </div>
+                      <button className="save-continue icon-button" aria-label="Lesezeichen"><Bookmark /></button>
+                    </div>
+                  </section>
 
-              <section className="stats-grid" aria-label="Lernstatistik">
-                <StatCard icon={<Library />} value={topics.length} label="Themenbereiche" detail={plannedArticles + ' Artikel geplant'} />
-                <StatCard icon={<BookOpen />} value={completedAvailableArticles + ' / ' + availableArticles} label="Artikel abgeschlossen" detail="Verfügbare Leseeinheiten" />
-                <StatCard icon={<Bookmark />} value={words.length} label="Gespeicherte Wörter" detail="Dein persönliches Lexikon" />
-                <StatCard icon={<GraduationCap />} value={completion + '%'} label="Gesamtfortschritt" detail="Auf dem Weg zu C1" />
-              </section>
-
-              <section className="progress-dashboard">
-                <div className="section-heading"><div><span className="eyebrow">DEINE LERNANALYSE</span><h2>Dein Fortschritt im Überblick</h2><p>Ausgewertet aus deinen gespeicherten Leseabschlüssen und Quizversuchen.</p></div></div>
-                <div className="progress-metrics">
-                  <div className="progress-metric"><span>Verfügbare Artikel abgeschlossen</span><strong>{completedAvailableArticles} <small>/ {availableArticles}</small></strong><div className="metric-track"><i style={{width: completion + '%'}} /></div></div>
-                  <div className="progress-metric"><span>Durchschnittliche Quizleistung</span><strong>{quizAttempts.length ? quizAverage + '%' : '–'}</strong><small>{quizAttempts.length} gespeicherte {quizAttempts.length === 1 ? 'Versuch' : 'Versuche'}</small></div>
-                  <div className="progress-metric"><span>Quiz bestanden</span><strong>{quizPassed} <small>/ {quizAttempts.length}</small></strong><small>Bestanden ab 60 %</small></div>
+                  <section className="reference-topics-section">
+                    <div className="reference-section-heading"><h2><span className="heading-icon">▱</span>Themenübersicht</h2><button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen ansehen <ArrowRight /></button></div>
+                    <div className="reference-topic-grid">
+                      {topics.slice(0,4).map((topic,index) => <button className="reference-topic-card" key={topic.id} onClick={() => openTopic(topic)}>
+                        <img src={topicImages[topic.id] || editorialFallbackImage} alt="" loading="lazy" />
+                        <strong>{topic.title}</strong><small>3 Artikel · Wortschatz · Übungen</small>
+                        <span className="reference-topic-progress"><i style={{width: (done.filter(id => id.startsWith(topic.id + '-')).length / 3 * 100) + '%'}} /></span>
+                      </button>)}
+                    </div>
+                  </section>
                 </div>
-                <div className="progress-topic-list"><h3>Fortschritt nach Themen</h3>
-                  {topics.filter(topic => topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0)).map(topic => {
-                    const total = topic.id === 'digital' ? 3 : (generatedArticles[topic.id]?.length || 0);
-                    const completed = done.filter(id => id.startsWith(topic.id + '-') && Number(id.slice(topic.id.length + 1)) < total).length;
-                    return <div className="progress-topic-row" key={topic.id}><span>{topic.title}</span><div className="metric-track"><i style={{width: (completed / total * 100) + '%'}} /></div><strong>{completed}/{total}</strong></div>;
-                  })}
-                </div>
-                <div className="recent-quiz-results"><h3>DEINE LETZTEN QUIZVERSUCHE</h3>
-                  {recentAttempts.length ? recentAttempts.map((attempt,index) => {
-                    const topic = topics.find(item => attempt.articleId.startsWith(item.id + '-'));
-                    const articleNumber = Number(attempt.articleId.slice((topic?.id.length || 0) + 1));
-                    const title = topic?.articles[articleNumber] || 'Artikel';
-                    const percent = attempt.total ? Math.round(attempt.score / attempt.total * 100) : 0;
-                    return <div className="recent-quiz-row" key={attempt.articleId + attempt.completedAt + index}><div><strong>{title}</strong><small>{topic?.title || 'Thema'} · {attempt.completedAt ? new Date(attempt.completedAt).toLocaleDateString('de-DE') : 'Datum unbekannt'}</small></div><b>{attempt.score}/{attempt.total} · {percent}%</b></div>;
-                  }) : <p className="no-quiz-results">Du hast noch keine Quizversuche gespeichert. Nach deinem ersten Test erscheinen deine Ergebnisse hier.</p>}
-                </div>
-              </section>
 
-              <section className="section-heading dashboard-topics-heading">
-                <div><span className="eyebrow">DEIN LERNPFAD</span><h2>Entdecke deine Themen</h2><p>Wähle ein Themenfeld und vertiefe dein C1-Verständnis in drei Perspektiven.</p></div>
-                <button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle {topics.length} Themen <ArrowRight /></button>
-              </section>
-              <section className="topic-grid">
-                {topics.slice(0, 6).map((topic, index) => <TopicCard key={topic.id} topic={topic} number={index + 1} total={topics.length} done={done.filter(id => id.startsWith(topic.id)).length} onClick={() => openTopic(topic)} />)}
-              </section>
-
-              <section className="bottom-callout"><span className="callout-icon"><Target /></span><div><strong>Lernen mit System</strong><p>Verstehe Argumentationsmuster, erkenne komplexe Satzstrukturen und baue deinen aktiven C1-Wortschatz aus.</p></div><ArrowUpRight /></section>
-            </>
+                <aside className="reference-side-column">
+                  <section className="reference-panel weekly-panel">
+                    <h2><span className="heading-icon">◎</span>Dein Wochenziel</h2>
+                    <p className="weekly-count">{Math.min(5, completedAvailableArticles % 6)} von 5 Lerneinheiten</p>
+                    <div className="weekly-dots">{Array.from({length:5},(_,i)=><span className={i < Math.min(5, completedAvailableArticles % 6) ? 'is-done' : ''} key={i}>{i < Math.min(5, completedAvailableArticles % 6) ? '✓' : ''}</span>)}</div>
+                    <div className="weekly-message"><span>🏆</span><p>Bleib dran! Jede Lerneinheit bringt dich deinem C1-Ziel näher.</p></div>
+                  </section>
+                  <section className="reference-panel today-panel">
+                    <h2><span className="heading-icon">▢</span>Heute lernen</h2>
+                    <ul>
+                      <li><span className="task-check">{words.length >= 10 ? '✓' : ''}</span>10 neue Wörter lernen</li>
+                      <li><span className="task-check">{progress.lastOpenedArticle ? '✓' : ''}</span>Einen Artikel lesen</li>
+                      <li><span className="task-check">{quizAttempts.length ? '✓' : ''}</span>5 Verständnisfragen lösen</li>
+                      <li><span className="task-check">{false ? '✓' : ''}</span>Redemittel wiederholen</li>
+                    </ul>
+                  </section>
+                  <section className="reference-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{completion}%</strong><div><i style={{width: completion + '%'}} /></div><small>{completedAvailableArticles} Artikel abgeschlossen</small></section>
+                </aside>
+              </div>
+            </div>
           )}
-
           {view === 'library' && (
             <>
               <section className="page-intro"><span className="eyebrow">WISSEN SYSTEMATISCH AUFBAUEN</span><h1>Themenbibliothek</h1><p>Entdecke {topics.length} Themenfelder, geordnet nach ihrer beobachteten Relevanz in geteilten telc-C1-Allgemein-Erfahrungen.</p></section>
