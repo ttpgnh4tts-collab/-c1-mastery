@@ -4811,7 +4811,7 @@ const gesundArticleOneTranslations = [
 'والحل العادل يوزع المهام بصورة مفهومة ويراعي أن الناس لا يمتلكون جميعًا الموارد نفسها.'
 ],
 [
-'تكون تعزيزات الصحة فعالة عندما توسّع إمكانات الأفراد الواقعية للتصرف واتخاذ الخيارات الصحية.',
+'يكون تعزيز الصحة فعالًا عندما يوسّع إمكانات الأفراد الواقعية للتصرف واتخاذ الخيارات الصحية.',
 'ومن هنا يتضح أن الحلول الجاهزة والبسيطة لا تكفي للتعامل مع هذه القضية.',
 'بل المطلوب نهج يأخذ المصالح المختلفة على محمل الجد، ويوضح افتراضاته، ويكون مستعدًا لاستخلاص النتائج من الآثار الفعلية.',
 'وسيتوقف التطور في المستقبل على مدى القدرة على الربط بين الاحتياجات قصيرة الأجل والمسؤولية طويلة الأمد.',
@@ -4823,7 +4823,7 @@ const gesundArticleOneTranslations = [
 const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections).map((section, sectionIndex) =>
   theme.id === 'gesund' && index === 0
     ? { ...section, translations: gesundArticleOneTranslations[sectionIndex] }
-    :   theme.id === 'bildung' && index === 0
+    : theme.id === 'bildung' && index === 0
     ? { ...section, translations: bildungArticleOneTranslations[sectionIndex] }
     : theme.id === 'bildung' && index === 1
       ? { ...section, translations: bildungArticleTwoTranslations[sectionIndex] }
