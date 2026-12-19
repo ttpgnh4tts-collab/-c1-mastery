@@ -4445,9 +4445,9 @@ const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] 
                                       ? { ...section, translations: seniorenArticleTwoTranslations[sectionIndex] }
                                     : theme.id === 'senioren' && index === 2
                                       ? { ...section, translations: seniorenArticleThreeTranslations[sectionIndex] }
-                                    : theme.id === 'arbeitslos' && index === 1
                                     : theme.id === 'arbeitslos' && index === 2
                                       ? { ...section, translations: arbeitslosArticleThreeTranslations[sectionIndex] }
+                                    : theme.id === 'arbeitslos' && index === 1
                                       ? { ...section, translations: arbeitslosArticleTwoTranslations[sectionIndex] }
                                     : theme.id === 'arbeitslos' && index === 0
                                       ? { ...section, translations: arbeitslosArticleOneTranslations[sectionIndex] }
