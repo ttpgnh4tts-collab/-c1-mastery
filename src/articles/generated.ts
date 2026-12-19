@@ -3051,7 +3051,9 @@ const bildungArticleThreeTranslations = [
                                   ? { ...section, translations: werbungArticleOneTranslations[sectionIndex] }
                                   : theme.id === 'werbung' && index === 1
                                     ? { ...section, translations: werbungArticleTwoTranslations[sectionIndex] }
-                                    : theme.id === 'arbeit' && index === 0\n                                    ? { ...section, translations: arbeitArticleOneTranslations[sectionIndex] }\n                                    : theme.id === 'werbung' && index === 2
+                                    : theme.id === 'arbeit' && index === 0
+                                    ? { ...section, translations: arbeitArticleOneTranslations[sectionIndex] }
+                                    : theme.id === 'werbung' && index === 2
                                     ? { ...section, translations: werbungArticleThreeTranslations[sectionIndex] }
                                     : section
 );
