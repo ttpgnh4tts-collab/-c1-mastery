@@ -1918,7 +1918,54 @@ const makeArticle = (theme: typeof themes[number], spec: ArticleSpec, index: num
    {heading:'Medienmündigkeit statt Symbolpolitik',text:'Ein zeitgemäßer Umgang mit Smartphones verbindet Schutz und Befähigung. Schulen müssen Lernräume schaffen, in denen Konzentration möglich ist, dürfen aber die digitale Lebenswirklichkeit junger Menschen nicht ausblenden.\n\nOb ein Verbot, begrenzte Nutzung oder ein differenziertes Regelwerk sinnvoll ist, hängt von Alter, Schulform und pädagogischem Konzept ab. Maßstab sollte sein, ob die Regelung Lernen, Selbstständigkeit und respektvolles Miteinander tatsächlich stärkt.'}
   ]
  ];
- const finalSections = theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections;
+ const bildungArticleOneTranslations = [
+  [
+    'لا يقتصر التعليم على فتح آفاق مهنية فحسب.',
+    'بل يمكّن الناس من فهم القرارات السياسية، والدفاع عن مصالحهم، والمشاركة في الحياة الثقافية.',
+    'وبذلك يُعد شرطًا أساسيًا للمشاركة الديمقراطية.',
+    'غير أن النجاح التعليمي لا ينتج عن الجهد الفردي وحده.',
+    'فقد تتأثر ظروف التعلم أيضًا بالسكن والموارد المالية والبيئة اللغوية وجودة الخدمات التربوية.',
+    'ومن يتجاهل هذه العوامل قد يعزو الفوارق الاجتماعية، على نحو متسرع، إلى اختلافات فردية في الأداء.'
+  ],
+  [
+    'يمكن للتعليم في مرحلة الطفولة المبكرة أن يدعم النمو قبل أن تترسخ فجوات التعلم.',
+    'فالتنمية اللغوية، ووجود أشخاص موثوقين، وبيئة تعليمية محفزة، لا تعزز المهارات المعرفية فحسب، بل تقوي أيضًا الثقة بالنفس والكفاءات الاجتماعية.',
+    'وتكون البرامج أكثر فاعلية بوجه خاص عندما تشرك الأسر وتراعي اختلاف ظروف الانطلاق.',
+    'لكن توسيع عدد أماكن الرعاية وحده لا يكفي.',
+    'فالعوامل الحاسمة هي جودة العمل التربوي، وتوافر عدد كافٍ من العاملين المؤهلين، والتعاون المستمر بين دور الحضانة والمدارس وغيرها من خدمات الدعم.'
+  ],
+  [
+    'ينشأ الأطفال في ظروف شديدة الاختلاف.',
+    'فبينما يمتلك بعضهم مكانًا هادئًا للدراسة وأجهزة رقمية ودعمًا في الواجبات المدرسية، يضطر آخرون إلى التعامل مع ضيق المسكن أو غياب المساعدة التعليمية.',
+    'ولذلك قد تتطلب المتطلبات نفسها بذل جهود متفاوتة جدًا.',
+    'ومن ثم، فإن المساواة الشكلية في المعاملة لا تعني بالضرورة تحقيق العدالة.',
+    'ويتعين على سياسة تعليمية تكفل تكافؤ الفرص أن تحدد المواضع التي تحتاج إلى دعم إضافي، من دون وصم الأطفال المعنيين أو التقليل من قدراتهم.'
+  ],
+  [
+    'قد يحتاج طفل لا يتلقى مساعدة في الواجبات المدرسية، ويتعين عليه في الوقت نفسه تعلم لغة التدريس الجديدة، إلى وقت أطول ومرافقة موجهة.',
+    'وإذا فُسرت صعوباته الأولية حصرًا على أنها نقص في الموهبة، فقد تتفاقم أوجه الحرمان عبر مراحل الانتقال التعليمي المتعاقبة.',
+    'ويوضح هذا المثال سبب ضرورة النظر إلى الأداء الفردي دائمًا في سياق ظروف التعلم المعنية.',
+    'ولا يعني الدعم هنا خفض المتطلبات من حيث المبدأ، بل تحسين فرص الوصول إلى المقومات اللازمة للتعلم.'
+  ],
+  [
+    'يجمع النهج القابل للاستمرار بين دعم الطفولة المبكرة والفرق متعددة التخصصات والخدمة الاجتماعية المدرسية والبرامج الموثوقة لليوم الدراسي الممتد.',
+    'وينبغي توجيه موارد إضافية إلى الأماكن التي ترتفع فيها الأعباء الاجتماعية والحاجة إلى الدعم بوجه خاص.',
+    'وفي الوقت نفسه، يحتاج العاملون في المجال التربوي إلى وقت للملاحظة والاستشارة والتعاون.',
+    'كما يجب إشراك أولياء الأمور بوصفهم شركاء.',
+    'فالتواصل الواضح، وخدمات الاستشارة سهلة الوصول، والتعاون القائم على التقدير والاحترام، تساعد الأسر على مرافقة المسارات التعليمية لأطفالها بفاعلية.'
+  ],
+  [
+    'لا يفي التعليم بمهمته المجتمعية إلا عندما لا يكون الأصل الاجتماعي والدخل عاملين حاسمين في تحديد فرص التطور المتاحة للفرد.',
+    'ويتطلب ذلك استثمارات طويلة الأجل وتقييمًا لا يقتصر على نتائج الاختبارات، بل يراعي أيضًا المشاركة المجتمعية والتطور الفردي.',
+    'ولا يعد النظام التعليمي العادل بمسارات حياة متطابقة للجميع.',
+    'بل يهيئ ظروفًا منصفة تتيح اكتشاف القدرات المختلفة وتنميتها.'
+  ]
+];
+const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections).map((section, sectionIndex) =>
+  theme.id === 'bildung' && index === 0
+    ? { ...section, translations: bildungArticleOneTranslations[sectionIndex] }
+    : section
+);
  const vocabularyGrammar: Record<string, Partial<VocabularyEntry>> = {
   'die Chancengerechtigkeit': {genitive:'der Chancengerechtigkeit',plural:'meist ohne Plural',collocations:['Chancengerechtigkeit fördern','Chancengerechtigkeit gewährleisten']},
   'die Bildungsbenachteiligung': {genitive:'der Bildungsbenachteiligung',plural:'meist ohne Plural',collocations:['Bildungsbenachteiligung abbauen','von Bildungsbenachteiligung betroffen sein']},
