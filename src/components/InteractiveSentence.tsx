@@ -484,6 +484,7 @@ const articleEntries:Record<string,Entry>={
 'Selbstbestimmung':{lemma:'die Selbstbestimmung',type:'Substantiv, feminin',meaning:'تقرير المصير؛ الاستقلالية في اتخاذ القرار',gender:'die'},
 'entfaltet':{lemma:'entfalten',type:'Verb/Partizip II',meaning:'يُظهر؛ يحقق؛ يطوّر',infinitive:'entfalten',praeteritum:'entfaltete',perfekt:'hat entfaltet',partizip:'entfaltet'},
 'Nutzen':{lemma:'der Nutzen',type:'Substantiv, maskulin',meaning:'الفائدة؛ المنفعة',gender:'der'},
+ 'nutzen':{lemma:'nutzen',type:'Verb, Infinitiv',meaning:'يستخدم؛ يستفيد من',infinitive:'nutzen',praeteritum:'nutzte',perfekt:'hat genutzt',partizip:'genutzt',example:'Wir sollten die vorhandenen Möglichkeiten sinnvoll nutzen.',exampleTranslation:'ينبغي لنا استخدام الإمكانات المتاحة بطريقة مفيدة.'},
 'Einfluss':{lemma:'der Einfluss',type:'Substantiv, maskulin',meaning:'التأثير؛ النفوذ',gender:'der'},
 'Arbeitszeiten':{lemma:'die Arbeitszeit',type:'Substantiv, feminin (Plural)',meaning:'ساعات العمل؛ أوقات العمل',gender:'die',plural:'die Arbeitszeiten'},
 'Führungskräfte':{lemma:'die Führungskraft',type:'Substantiv, feminin (Plural)',meaning:'المديرون؛ القيادات الإدارية',gender:'die',plural:'die Führungskräfte'},
@@ -1141,11 +1142,21 @@ function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyI
   const dictionaryForm = getDictionaryForm(word);
   const target = dictionaryForm.toLocaleLowerCase('de');
   const match = vocabulary?.find(item => {
-    const parts = item.word.split(' ').filter(part => !['der', 'die', 'das'].includes(part.toLocaleLowerCase('de')));
-    return parts.some(part => {
-      const key = part.toLocaleLowerCase('de');
-      return target === key || (key.length >= 7 && target.startsWith(key) && ['e', 'en', 'n', 's', 'r'].includes(target.slice(key.length)));
-    });
+    const rawParts = item.word.trim().split(/\\s+/);
+    const lexicalParts = rawParts.filter(part => !['der', 'die', 'das'].includes(part.toLocaleLowerCase('de')));
+    // Multi-word entries describe phrases/compounds. Do not assign their grammatical
+    // category to an unrelated modifier inside the phrase (e.g. "kulturelle" in
+    // "das kulturelle Erbe").
+    if (lexicalParts.length > 1) {
+      const head = lexicalParts[lexicalParts.length - 1];
+      return head.toLocaleLowerCase('de') === target;
+    }
+    const key = lexicalParts[0]?.toLocaleLowerCase('de');
+    if (!key) return false;
+    // German noun capitalization is meaningful: lowercase "nutzen" is a verb,
+    // while uppercase "Nutzen" is the noun.
+    if (item.type.includes('Substantiv') && word[0] === word[0]?.toLocaleLowerCase('de') && word[0] !== word[0]?.toLocaleUpperCase('de')) return false;
+    return target === key || (key.length >= 7 && target.startsWith(key) && ['e', 'en', 'n', 's', 'r'].includes(target.slice(key.length)));
   });
   return match ? {
     lemma: match.word,
