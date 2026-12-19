@@ -2593,36 +2593,6 @@ const bildungArticleThreeTranslations = [
   ]
  ];
 
- const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections).map((section, sectionIndex) =>
-  theme.id === 'bildung' && index === 0
-    ? { ...section, translations: bildungArticleOneTranslations[sectionIndex] }
-    : theme.id === 'bildung' && index === 1
-      ? { ...section, translations: bildungArticleTwoTranslations[sectionIndex] }
-      : theme.id === 'bildung' && index === 2
-        ? { ...section, translations: bildungArticleThreeTranslations[sectionIndex] }
-        : theme.id === 'medien' && index === 0
-          ? { ...section, translations: medienArticleOneTranslations[sectionIndex] }
-          : theme.id === 'medien' && index === 1
-            ? { ...section, translations: medienArticleTwoTranslations[sectionIndex] }
-            : theme.id === 'medien' && index === 2
-              ? { ...section, translations: medienArticleThreeTranslations[sectionIndex] }
-              : theme.id === 'gesellschaft' && index === 0
-                ? { ...section, translations: gesellschaftArticleOneTranslations[sectionIndex] }
-                : theme.id === 'gesellschaft' && index === 1
-                  ? { ...section, translations: gesellschaftArticleTwoTranslations[sectionIndex] }
-                  : theme.id === 'gesellschaft' && index === 2
-                    ? { ...section, translations: gesellschaftArticleThreeTranslations[sectionIndex] }
-                    : theme.id === 'familie' && index === 0
-                      ? { ...section, translations: familieArticleOneTranslations[sectionIndex] }
-                      : theme.id === 'familie' && index === 1
-                        ? { ...section, translations: familieArticleTwoTranslations[sectionIndex] }
-                        : theme.id === 'familie' && index === 2
-                          ? { ...section, translations: familieArticleThreeTranslations[sectionIndex] }
-                          : theme.id === 'politik' && index === 0
-                            ? { ...section, translations: politikArticleOneTranslations[sectionIndex] }
-                            : section
-);
-
  const politikArticleOneTranslations = [
   [
    'لا تقتصر المشاركة الديمقراطية على الإدلاء بالصوت في الانتخابات، بل تشمل أيضًا الإمكانية المستمرة لفهم القرارات وانتقادها والتأثير فيها.',
@@ -2682,6 +2652,37 @@ const bildungArticleThreeTranslations = [
    'وهذا الاستعداد للموازنة بين الجوانب المختلفة يميز التعامل الموضوعي مع القضايا المجتمعية المعقدة.'
   ]
  ];
+
+
+ const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] : sections).map((section, sectionIndex) =>
+  theme.id === 'bildung' && index === 0
+    ? { ...section, translations: bildungArticleOneTranslations[sectionIndex] }
+    : theme.id === 'bildung' && index === 1
+      ? { ...section, translations: bildungArticleTwoTranslations[sectionIndex] }
+      : theme.id === 'bildung' && index === 2
+        ? { ...section, translations: bildungArticleThreeTranslations[sectionIndex] }
+        : theme.id === 'medien' && index === 0
+          ? { ...section, translations: medienArticleOneTranslations[sectionIndex] }
+          : theme.id === 'medien' && index === 1
+            ? { ...section, translations: medienArticleTwoTranslations[sectionIndex] }
+            : theme.id === 'medien' && index === 2
+              ? { ...section, translations: medienArticleThreeTranslations[sectionIndex] }
+              : theme.id === 'gesellschaft' && index === 0
+                ? { ...section, translations: gesellschaftArticleOneTranslations[sectionIndex] }
+                : theme.id === 'gesellschaft' && index === 1
+                  ? { ...section, translations: gesellschaftArticleTwoTranslations[sectionIndex] }
+                  : theme.id === 'gesellschaft' && index === 2
+                    ? { ...section, translations: gesellschaftArticleThreeTranslations[sectionIndex] }
+                    : theme.id === 'familie' && index === 0
+                      ? { ...section, translations: familieArticleOneTranslations[sectionIndex] }
+                      : theme.id === 'familie' && index === 1
+                        ? { ...section, translations: familieArticleTwoTranslations[sectionIndex] }
+                        : theme.id === 'familie' && index === 2
+                          ? { ...section, translations: familieArticleThreeTranslations[sectionIndex] }
+                          : theme.id === 'politik' && index === 0
+                            ? { ...section, translations: politikArticleOneTranslations[sectionIndex] }
+                            : section
+);
 
  const vocabularyGrammar: Record<string, Partial<VocabularyEntry>> = {
   'die Chancengerechtigkeit': {genitive:'der Chancengerechtigkeit',plural:'meist ohne Plural',collocations:['Chancengerechtigkeit fördern','Chancengerechtigkeit gewährleisten']},
