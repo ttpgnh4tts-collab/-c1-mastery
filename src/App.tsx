@@ -541,7 +541,10 @@ export default function App() {
           )}
           {view === 'library' && (
             <>
-              <section className="page-intro"><span className="eyebrow">WISSEN SYSTEMATISCH AUFBAUEN</span><h1>Themenbibliothek</h1><p>Entdecke {topics.length} Themenfelder, geordnet nach ihrer beobachteten Relevanz in geteilten telc-C1-Allgemein-Erfahrungen.</p></section>
+              <section className="library-editorial-hero">
+                <div className="library-editorial-copy"><span className="eyebrow">DEIN C1-LERNBEREICH</span><h1>Themen entdecken.</h1><p>Vertiefe dein Wissen mit anspruchsvollen Texten, präzisem Wortschatz und vielseitigen Perspektiven.</p><span className="library-topic-count"><strong>{topics.length}</strong> Themenwelten · <strong>{topics.length * 3}</strong> Lernperspektiven</span></div>
+                <img src={topicImages.bildung} alt="" aria-hidden="true" />
+              </section>
               <div className="priority-disclaimer"><strong>So ist die Priorität gemeint:</strong> Die Einstufung beruht auf öffentlich geteilten Prüfungserfahrungen und wiederkehrenden Themenfeldern. Sie ist keine offizielle telc-Statistik und keine Garantie für kommende Prüfungen.</div>
               <div className="library-toolbar">
                 <label className="search-field"><Search /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Thema oder Stichwort suchen …" /><kbd>{filteredTopics.length} / {topics.length}</kbd></label>
@@ -557,7 +560,8 @@ export default function App() {
           {view === 'topic' && (
             <>
               <button className="back-link" onClick={() => goBack({ view: 'library' })}>← Zur Themenbibliothek</button>
-              <section className="topic-hero">
+              <section className="topic-hero topic-hero-editorial">
+                <img className="topic-hero-photo" src={topicImages[active.id] || editorialFallbackImage} alt="" />
                 <div className="topic-hero-icon">{topicIcon(active)}</div>
                 <span className="eyebrow">THEMENBEREICH / C1</span>
                 <h1>{active.title}</h1><p>{active.desc}</p>
