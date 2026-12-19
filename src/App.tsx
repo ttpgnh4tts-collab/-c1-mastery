@@ -39,6 +39,23 @@ function routeFromUrl(fallback: AppRoute): AppRoute {
   return fallback;
 }
 
+type SentenceSegmenter = new (locales?: string | string[], options?: { granularity: 'sentence' }) => {
+  segment(input: string): Iterable<{ segment: string }>;
+};
+
+function splitGermanSentences(text: string): string[] {
+  const Segmenter = (Intl as unknown as { Segmenter?: SentenceSegmenter }).Segmenter;
+  if (Segmenter) {
+    const segmenter = new Segmenter('de', { granularity: 'sentence' });
+    return Array.from(segmenter.segment(text), item => item.segment.trim()).filter(Boolean);
+  }
+
+  // Fallback for older browsers: keep common German abbreviations intact.
+  return (text.match(/(?:[^.!?]|\\b(?:z\\.\\s?B|d\\.\\s?h|u\\.\\s?a|bzw|usw)\\.)+[.!?]+|[^.!?]+$/gi) || [text])
+    .map(sentence => sentence.trim())
+    .filter(Boolean);
+}
+
 function routeUrl(route: AppRoute): string {
   const url = new URL(window.location.href);
   ['view', 'topic', 'article'].forEach(key => url.searchParams.delete(key));
@@ -614,7 +631,7 @@ export default function App() {
                     <section className="reading-section" key={section.heading}>
                       <h2>{section.heading}</h2>
                       <div className="sentence-stack">
-                        {(section.text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [section.text]).map((sentence, sentenceIndex) => (
+                        {splitGermanSentences(section.text).map((sentence, sentenceIndex) => (
                           <InteractiveSentence key={index + '-' + sentenceIndex} text={sentence.trim()} translation={'translations' in section ? section.translations?.[sentenceIndex] : undefined} vocabulary={currentArticle.vocabulary} saved={words} onSave={word => setWords(previous => previous.includes(word) ? previous : [...previous, word])} />
                         ))}
                       </div>
