@@ -1851,3 +1851,10 @@ html[data-theme="dark"] .library-editorial-hero{background:#17251d}
 html[data-theme="dark"] .library-editorial-hero:after{background:linear-gradient(90deg,#17251d 0%,rgba(23,37,29,.96) 42%,rgba(23,37,29,.4) 100%)}
 html[data-theme="dark"] .library-editorial-copy h1,html[data-theme="dark"] .library-editorial-copy p,html[data-theme="dark"] .library-editorial-copy .eyebrow{color:#e6eee6}
 html[data-theme="dark"] .library-topic-count,html[data-theme="dark"] .library-topic-count strong{color:#d3e5d6}
+
+
+/* Vocabulary grammar reference details */
+.saved-word-grammar,.saved-word-collocations{display:grid;gap:5px;margin-top:8px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
+.saved-word-grammar>strong,.saved-word-collocations>strong{font-size:9px;letter-spacing:.04em;color:var(--muted-strong)}
+.saved-word-grammar>small,.saved-word-collocations>small{font-size:10px;line-height:1.65;color:var(--text-soft)}
+.saved-word-grammar b{color:var(--accent-strong);font-weight:700}
