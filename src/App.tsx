@@ -51,7 +51,7 @@ function splitGermanSentences(text: string): string[] {
   }
 
   // Fallback for older browsers: keep common German abbreviations intact.
-  return (text.match(/(?:[^.!?]|\\b(?:z\\.\\s?B|d\\.\\s?h|u\\.\\s?a|bzw|usw)\\.)+[.!?]+|[^.!?]+$/gi) || [text])
+  return (text.match(/(?:[^.!?]|\b(?:z\.\s?B|d\.\s?h|u\.\s?a|bzw|usw)\.)+[.!?]+|[^.!?]+$/gi) || [text])
     .map(sentence => sentence.trim())
     .filter(Boolean);
 }
