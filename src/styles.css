@@ -1814,3 +1814,40 @@ html[data-theme="dark"] .reference-welcome h1{color:#d8e8d8}
   body:has(.mobile-reader-tabs) .app-footer{padding-bottom:90px}
   body:has(.mobile-reader-tabs) .page-content{padding-bottom:100px!important}
 }
+
+
+/* Topic library and topic detail — editorial image-led hierarchy */
+.library-editorial-hero{min-height:250px;position:relative;overflow:hidden;border-radius:22px;margin:6px 0 22px;padding:38px clamp(24px,4vw,54px);display:flex;align-items:center;background:#f0eee5}
+.library-editorial-hero>img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:center 42%}
+.library-editorial-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f0eee5 0%,rgba(240,238,229,.98) 37%,rgba(240,238,229,.35) 72%,rgba(240,238,229,.05))}
+.library-editorial-copy{position:relative;z-index:1;max-width:570px}
+.library-editorial-copy .eyebrow{letter-spacing:2px;color:#526b5b;font-size:11px}
+.library-editorial-copy h1{font:600 clamp(38px,4.6vw,57px)/1.05 'Fraunces',Georgia,serif;color:#173f2f;margin:13px 0}
+.library-editorial-copy p{font-size:15px;line-height:1.7;max-width:470px;color:#34463a;margin:0}
+.library-topic-count{display:inline-flex;gap:5px;align-items:center;margin-top:18px;font-size:12px;color:#526b5b}
+.library-topic-count strong{font-size:15px;color:#17583e}
+.library-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.topic-card{border-radius:18px!important;overflow:hidden;padding:0 17px 17px!important;text-align:left;transition:transform .22s,border-color .22s,box-shadow .22s}
+.topic-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px rgba(25,49,35,.1)}
+.topic-card-image{height:150px!important;margin:0 -17px 15px!important;position:relative;display:block;overflow:hidden}
+.topic-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.topic-card:hover .topic-card-image img{transform:scale(1.045)}
+.topic-card-index{position:absolute;left:13px;top:13px;background:rgba(250,248,242,.92);color:#1b513a;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:700;letter-spacing:1px}
+.topic-card-top{align-items:center}
+.topic-card h3{font:600 23px/1.15 'Fraunces',Georgia,serif;margin:12px 0 4px}
+.topic-arabic{font-size:13px;direction:rtl;text-align:left;color:var(--muted);margin-bottom:10px}
+.topic-priority-badge{display:inline-flex;width:max-content;border-radius:30px;padding:5px 9px;font-size:10px}
+.topic-card p{font-size:12px;line-height:1.65;margin:10px 0 6px}
+.topic-priority-note{font-size:10px;line-height:1.5;color:var(--muted)}
+.topic-card-bottom{margin-top:14px}
+.topic-hero-editorial{position:relative;overflow:hidden;border-radius:22px;padding:38px clamp(22px,4vw,48px)!important;isolation:isolate}
+.topic-hero-photo{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26}
+.topic-hero-editorial:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--surface-raised) 0%,color-mix(in srgb,var(--surface-raised) 82%,transparent) 65%,transparent)}
+.topic-hero-editorial h1{font:600 clamp(38px,5vw,58px)/1.05 'Fraunces',Georgia,serif}
+.topic-hero-editorial>p{max-width:620px}
+@media(max-width:900px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-card-image{height:135px!important}}
+@media(max-width:600px){.library-editorial-hero{min-height:250px;margin:0 -14px 18px;border-radius:0;padding:27px 18px}.library-editorial-hero>img{width:100%;opacity:.48}.library-editorial-hero:after{background:linear-gradient(90deg,#f0eee5 0%,rgba(240,238,229,.9) 54%,rgba(240,238,229,.25) 100%)}.library-editorial-copy h1{font-size:39px}.library-editorial-copy p{font-size:13px}.library-grid{grid-template-columns:1fr;gap:13px}.topic-card-image{height:165px!important}.topic-hero-editorial{padding:27px 18px!important}.topic-hero-photo{opacity:.17}}
+html[data-theme="dark"] .library-editorial-hero{background:#17251d}
+html[data-theme="dark"] .library-editorial-hero:after{background:linear-gradient(90deg,#17251d 0%,rgba(23,37,29,.96) 42%,rgba(23,37,29,.4) 100%)}
+html[data-theme="dark"] .library-editorial-copy h1,html[data-theme="dark"] .library-editorial-copy p,html[data-theme="dark"] .library-editorial-copy .eyebrow{color:#e6eee6}
+html[data-theme="dark"] .library-topic-count,html[data-theme="dark"] .library-topic-count strong{color:#d3e5d6}
