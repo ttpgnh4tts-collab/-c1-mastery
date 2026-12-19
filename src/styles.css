@@ -1769,3 +1769,13 @@ html[data-theme="dark"] .reference-welcome{background:#17251d}
 html[data-theme="dark"] .reference-welcome:after{background:linear-gradient(90deg,#17251d 0%,rgba(23,37,29,.97) 34%,rgba(23,37,29,.3) 76%,rgba(23,37,29,.08))}
 html[data-theme="dark"] .reference-welcome .eyebrow,html[data-theme="dark"] .reference-welcome h2,html[data-theme="dark"] .reference-welcome p{color:#e7eee6}
 html[data-theme="dark"] .reference-welcome h1{color:#d8e8d8}
+
+.topbar:after{display:none!important}
+.topbar-actions:before{display:none!important}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.reference-top-nav{display:flex;align-items:center;gap:5px;margin-right:18px}
+.reference-top-nav button{border:0;background:transparent;color:var(--text);border-radius:9px;padding:12px 13px;display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;white-space:nowrap}
+.reference-top-nav button svg{width:18px;height:18px}
+.reference-top-nav button.active,.reference-top-nav button:hover{background:var(--surface-soft);color:var(--accent)}
+@media(max-width:900px){.reference-top-nav{gap:0;margin-right:5px}.reference-top-nav button{padding:10px 8px;font-size:12px;gap:5px}.reference-top-nav button svg{width:16px;height:16px}}
+@media(max-width:680px){.reference-top-nav button{font-size:0;padding:10px}.reference-top-nav button svg{width:19px;height:19px}.topbar-actions{gap:4px}}
