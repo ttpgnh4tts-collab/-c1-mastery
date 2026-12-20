@@ -511,7 +511,7 @@ export default function App() {
                   <section className="reference-panel continue-panel">
                     <div className="reference-panel-heading"><h2><span className="heading-icon play-icon">▶</span>Weiterlernen</h2></div>
                     <div className="continue-content">
-                      <img src={topicImages[progress.lastOpenedArticle?.topicId || 'bildung'] || editorialFallbackImage} alt="" />
+                      <img src="/images/reference-city-card.svg" alt="" />
                       <div className="continue-details">
                         <span className="eyebrow">THEMA · C1 LESETRAINING</span>
                         <h3>{progress.lastOpenedArticle ? (topics.find(t => t.id === progress.lastOpenedArticle?.topicId)?.articles[progress.lastOpenedArticle?.articleIndex || 0] || 'Dein letzter Artikel') : 'Starte deine C1-Reise'}</h3>
