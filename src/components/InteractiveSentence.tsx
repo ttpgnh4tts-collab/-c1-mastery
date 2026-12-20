@@ -1509,7 +1509,7 @@ export function InteractiveSentence({
       <p className="interactive-text">
         {tokens.map((part, index) =>
           /^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)
-            ? <button
+            ? <button type="button"
                 key={index}
                 className={'word-token ' + (saved.includes(part) ? 'word-saved' : '')}
                 onClick={() => {
@@ -1522,13 +1522,13 @@ export function InteractiveSentence({
         )}
       </p>
       {translation && <>
-        <button className="translation-toggle" onClick={() => setShowTranslation(value => !value)}>
+        <button type="button" className="translation-toggle" onClick={() => setShowTranslation(value => !value)}>
           {showTranslation ? 'إخفاء الترجمة' : 'ترجمة الجملة'}
         </button>
         {showTranslation && <p className="sentence-translation" dir="rtl">{translation}</p>}
       </>}
       {active && entry && <div className="word-popover">
-        <button className="word-close" onClick={() => setActive(null)}><X /></button>
+        <button type="button" className="word-close" onClick={() => setActive(null)}><X /></button>
         <small>WORTANALYSE</small>
         <div className="word-title-row">
           <h3>{active}</h3>
@@ -1581,7 +1581,7 @@ export function InteractiveSentence({
           <small dir="rtl">{entry.exampleTranslation}</small>
         </div>}
         {entry.note && <p className="word-note">{entry.note}</p>}
-        <button className="save-word" onClick={() => onSave(active)}>
+        <button type="button" className="save-word" onClick={() => onSave(active)}>
           <Bookmark /> {saved.includes(active) ? 'Gespeichert' : 'Wort speichern'}
         </button>
       </div>}
