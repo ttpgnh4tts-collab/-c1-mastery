@@ -1,4 +1,4 @@
-import{useEffect,useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
+import{useEffect,useRef,useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;genitive?:string;preposition?:string;case?:string;collocations?:string[];infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
@@ -1434,6 +1434,7 @@ export function InteractiveSentence({
   const [onlineMeaning, setOnlineMeaning] = useState<string | null>(null);
   const [isLookingUp, setIsLookingUp] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
+  const lookupController = useRef<AbortController | null>(null);
 
   const localEntry = active ? (findArticleEntry(active, vocabulary) || fallback(active)) : null;
   const dictionaryForm = active ? getDictionaryForm(active) : '';
@@ -1474,6 +1475,7 @@ export function InteractiveSentence({
     }
 
     const controller = new AbortController();
+    lookupController.current = controller;
     let cancelled = false;
     setOnlineMeaning(null);
     setIsLookingUp(true);
@@ -1481,7 +1483,7 @@ export function InteractiveSentence({
 
     translateWordOnline(dictionaryForm, controller.signal)
       .then(meaning => {
-        if (cancelled) return;
+        if (cancelled || lookupController.current !== controller) return;
         const cache = readTranslationCache();
         cache[cacheKey] = { meaning, savedAt: Date.now() };
         // Keep the most recent 2,000 lookups in local storage.
@@ -1491,13 +1493,14 @@ export function InteractiveSentence({
         setIsLookingUp(false);
       })
       .catch(error => {
-        if (cancelled || error?.name === 'AbortError') return;
+        if (cancelled || lookupController.current !== controller || error?.name === 'AbortError') return;
         setLookupError('لم نتمكن من جلب الترجمة الآن. جرّب مرة أخرى بعد قليل.');
         setIsLookingUp(false);
       });
 
     return () => {
       cancelled = true;
+      if (lookupController.current === controller) lookupController.current = null;
       controller.abort();
     };
   }, [active, localEntry?.meaning, localEntry?.type]);
@@ -1515,6 +1518,8 @@ export function InteractiveSentence({
                 onClick={() => {
                   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
                   setIsSpeaking(false);
+                  lookupController.current?.abort();
+                  lookupController.current = null;
                   setOnlineMeaning(null);
                   setIsLookingUp(false);
                   setLookupError(null);
