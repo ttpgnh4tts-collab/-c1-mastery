@@ -1326,7 +1326,9 @@ function makeRegularPresent(infinitive: string): string | null {
       + ' · wir ' + infinitive + ' · ihr ' + duErStem + 't · sie/Sie ' + infinitive;
   }
   const stem = infinitive.slice(0, -2);
-  const needsE = (/[bcdfghjkpqstvwxyz][mn]$/i.test(stem) && !/nn$/i.test(stem)) || /[dt]$/i.test(stem);
+  const needsE = (/[bcdfghjkpqstvwxyz][mn]$/i.test(stem)
+    && !/nn$/i.test(stem)
+    && !/^(lernen|wohnen|warnen|turnen)$/i.test(infinitive)) || /[dt]$/i.test(stem);
   const duEnding = needsE ? 'est' : /[sßxz]$/i.test(stem) ? 't' : 'st';
   const erEnding = needsE ? 'et' : 't';
   const ichForm = stem + 'e';
