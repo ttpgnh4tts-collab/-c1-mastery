@@ -1935,3 +1935,20 @@ html[data-theme="dark"] .reference-welcome .eyebrow,
 html[data-theme="dark"] .reference-welcome h1,
 html[data-theme="dark"] .reference-welcome h2,
 html[data-theme="dark"] .reference-welcome p { color: #edf2e9; }
+
+.reference-topic-photo {
+  display: block;
+  width: 100%;
+  height: 100px;
+  flex: none;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background-image: url('/images/reference-topic-strip.svg');
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-position-y: center;
+  background-color: var(--surface-soft);
+}
+@media (max-width: 720px) {
+  .reference-topic-photo { height: clamp(78px, 24vw, 112px); }
+}
