@@ -1515,6 +1515,9 @@ export function InteractiveSentence({
                 onClick={() => {
                   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
                   setIsSpeaking(false);
+                  setOnlineMeaning(null);
+                  setIsLookingUp(false);
+                  setLookupError(null);
                   setActive(part);
                 }}
               >{part}</button>
