@@ -1308,7 +1308,6 @@ function getNounPlural(lemma: string, type: string): string {
   if (noPluralNouns.has(lemma)) return 'kein üblicher Plural';
   if (/Plural/.test(type)) return 'Pluralform: siehe Wortform';
   if (/(ung|heit|keit|schaft|tion|tät|ik|enz|anz|ität)$/i.test(core)) return 'die ' + core + 'en';
-  if (/(e)$/i.test(core)) return 'die ' + core + 'n';
   if (/profil$/i.test(core)) return 'die ' + core + 'e';
   if (/platz$/i.test(core)) return 'die ' + core.replace(/a(?=tz$)/i, 'ä') + 'e';
   if (/zeit$/i.test(core)) return 'die ' + core + 'en';
