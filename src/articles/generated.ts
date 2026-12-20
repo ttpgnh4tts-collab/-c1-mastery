@@ -5443,10 +5443,23 @@ const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] 
    why:'Der Lösungsabschnitt nennt diesen Ansatz und erläutert, welche Zuständigkeiten und Voraussetzungen für die Umsetzung wichtig sind.'
   }
  ];
+
+ // Rotate the answer choices deterministically per article and question.
+ // This preserves every option and its explanation while preventing a fixed
+ // answer-position pattern across the generated comprehension quizzes.
+ const questionSeed = theme.id.split('').reduce((sum, char) => sum + char.charCodeAt(0), index);
+ const variedQuestions = questions.map((question, questionIndex) => {
+  const shift = (questionSeed + questionIndex) % question.options.length;
+  return {
+   ...question,
+   options: [...question.options.slice(shift), ...question.options.slice(0, shift)],
+   answer: (question.answer - shift + question.options.length) % question.options.length
+  };
+ });
  return {
   id:theme.id+'-'+index,title:spec.title,level:'C1',readingMinutes:10,
   lead:'Eine differenzierte Analyse von ' + spec.focus.charAt(0).toLowerCase()+spec.focus.slice(1) + ' und den damit verbundenen gesellschaftlichen Zielkonflikten.',
-  sections:resolvedSections,vocabulary,phrases:phraseBank,structures,questions,
+  sections:resolvedSections,vocabulary,phrases:phraseBank,structures,questions:variedQuestions,
   discussion:'Nehmen Sie begründet Stellung zu folgender Frage: Wie lässt sich im Themenfeld „' + spec.title + '“ ein angemessener Ausgleich zwischen individuellen Interessen und gesellschaftlicher Verantwortung erreichen? Beziehen Sie mindestens zwei Perspektiven, ein Gegenargument und ein konkretes Beispiel ein.'
  } as const;
 };
