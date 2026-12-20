@@ -527,7 +527,7 @@ export default function App() {
                     <div className="reference-section-heading"><h2><span className="heading-icon">▱</span>Themenübersicht</h2><button className="text-link" onClick={() => navigateTo({ view: 'library' })}>Alle Themen ansehen <ArrowRight /></button></div>
                     <div className="reference-topic-grid">
                       {topics.slice(0,4).map((topic,index) => <button className="reference-topic-card" key={topic.id} onClick={() => openTopic(topic)}>
-                        <img src={topicImages[topic.id] || editorialFallbackImage} alt="" loading="lazy" />
+                        <span className="reference-topic-photo" style={{ backgroundPosition: `${index * 33.333}% center` }} aria-hidden="true" />
                         <strong>{topic.title}</strong><small>3 Artikel · Wortschatz · Übungen</small>
                         <span className="reference-topic-progress"><i style={{width: (done.filter(id => id.startsWith(topic.id + '-')).length / 3 * 100) + '%'}} /></span>
                       </button>)}
