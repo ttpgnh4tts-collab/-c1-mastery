@@ -1572,9 +1572,9 @@ export function InteractiveSentence({
           <span>Infinitiv: {entry.infinitive}</span>
           {entry.praesensConjugation && <span>Präsens: {entry.praesensConjugation}</span>}
           {!entry.praesensConjugation && entry.praesens && <span>Präsens: {entry.praesens}</span>}
-          <span>Präteritum: {entry.praeteritum}</span>
-          <span>Perfekt: {entry.perfekt}</span>
-          <span>Partizip II: {entry.partizip}</span>
+          {entry.praeteritum && <span>Präteritum: {entry.praeteritum}</span>}
+          {entry.perfekt && <span>Perfekt: {entry.perfekt}</span>}
+          {entry.partizip && <span>Partizip II: {entry.partizip}</span>}
         </div>}
         {entry.example && <div className="word-example">
           <b>Beispiel</b><span>{entry.example}</span>
