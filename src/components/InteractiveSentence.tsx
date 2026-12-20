@@ -1142,7 +1142,7 @@ function findArticleEntry(word: string, vocabulary?: readonly ArticleVocabularyI
   const dictionaryForm = getDictionaryForm(word);
   const target = dictionaryForm.toLocaleLowerCase('de');
   const match = vocabulary?.find(item => {
-    const rawParts = item.word.trim().split(/\\s+/);
+    const rawParts = item.word.trim().split(/\s+/);
     const lexicalParts = rawParts.filter(part => !['der', 'die', 'das'].includes(part.toLocaleLowerCase('de')));
     // Multi-word entries describe phrases/compounds. Do not assign their grammatical
     // category to an unrelated modifier inside the phrase (e.g. "kulturelle" in
