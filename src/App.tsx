@@ -516,7 +516,7 @@ export default function App() {
                         <span className="eyebrow">THEMA · C1 LESETRAINING</span>
                         <h3>{progress.lastOpenedArticle ? (topics.find(t => t.id === progress.lastOpenedArticle?.topicId)?.articles[progress.lastOpenedArticle?.articleIndex || 0] || 'Dein letzter Artikel') : 'Starte deine C1-Reise'}</h3>
                         <p>{progress.lastOpenedArticle ? 'Setze deine letzte Lerneinheit genau dort fort, wo du aufgehört hast.' : 'Wähle ein Thema und beginne mit deinem ersten anspruchsvollen Artikel.'}</p>
-                        <div className="continue-progress"><span><i style={{width: (progress.lastOpenedArticle ? 100 : 0) + '%'}} /></span><b>{progress.lastOpenedArticle ? 'Zuletzt geöffnet' : 'Noch nicht begonnen'}</b></div>
+                        <div className="continue-progress"><b>{progress.lastOpenedArticle ? 'Zuletzt geöffnet' : 'Noch nicht begonnen'}</b></div>
                         <button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlesen' : 'Jetzt starten'} <ArrowRight /></button>
                       </div>
                       <button className="save-continue icon-button" aria-label="Lesezeichen"><Bookmark /></button>
