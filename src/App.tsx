@@ -232,12 +232,15 @@ export default function App() {
         typeof candidate === 'number' && Number.isFinite(candidate)
           ? Math.min(maximum, Math.max(0, Math.floor(candidate)))
           : 0;
+      const lastTotal = validCount(value?.lastTotal, languageExercises.length);
+      const lastScore = validCount(value?.lastScore, lastTotal);
+      const storedLastAt = value?.lastAt;
       return {
         attempts: validCount(value?.attempts, Number.MAX_SAFE_INTEGER),
         best: validCount(value?.best, languageExercises.length),
-        lastScore: validCount(value?.lastScore, languageExercises.length),
-        lastTotal: validCount(value?.lastTotal, languageExercises.length),
-        lastAt: typeof value?.lastAt === 'number' && Number.isFinite(value.lastAt) && value.lastAt > 0 ? value.lastAt : null
+        lastScore,
+        lastTotal,
+        lastAt: typeof storedLastAt === 'number' && Number.isFinite(storedLastAt) && storedLastAt > 0 && storedLastAt <= Date.now() ? storedLastAt : null
       };
     } catch { return {attempts:0,best:0,lastScore:0,lastTotal:0,lastAt:null}; }
   });
