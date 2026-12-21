@@ -228,7 +228,17 @@ export default function App() {
   const [exerciseStats, setExerciseStats] = useState<{attempts:number;best:number;lastScore:number;lastTotal:number;lastAt:number|null}>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('c1-mastery-language-exercises-v1') || '{}');
-      return {attempts:Number(value.attempts)||0,best:Number(value.best)||0,lastScore:Number(value.lastScore)||0,lastTotal:Number(value.lastTotal)||0,lastAt:typeof value.lastAt === 'number' ? value.lastAt : null};
+      const validCount = (candidate: unknown, maximum: number) =>
+        typeof candidate === 'number' && Number.isFinite(candidate)
+          ? Math.min(maximum, Math.max(0, Math.floor(candidate)))
+          : 0;
+      return {
+        attempts: validCount(value?.attempts, Number.MAX_SAFE_INTEGER),
+        best: validCount(value?.best, languageExercises.length),
+        lastScore: validCount(value?.lastScore, languageExercises.length),
+        lastTotal: validCount(value?.lastTotal, languageExercises.length),
+        lastAt: typeof value?.lastAt === 'number' && Number.isFinite(value.lastAt) && value.lastAt > 0 ? value.lastAt : null
+      };
     } catch { return {attempts:0,best:0,lastScore:0,lastTotal:0,lastAt:null}; }
   });
   const currentLanguageExercise = languageExercises[exerciseIndex];
