@@ -675,16 +675,28 @@ export default function App() {
               <div className="reading-layout">
                 <article className="reading-card">
                   <div className="reading-card-top"><span>DER LESETEXT</span><span>0{articleIndex + 1} / {String(active.articles.length).padStart(2, '0')}</span></div>
-                  {currentArticle.sections.map((section, index) => (
-                    <section className="reading-section" key={section.heading}>
-                      <h2>{section.heading}</h2>
-                      <div className="sentence-stack">
-                        {splitGermanSentences(section.text).map((sentence, sentenceIndex) => (
-                          <InteractiveSentence key={index + '-' + sentenceIndex} text={sentence.trim()} translation={'translations' in section ? section.translations?.[sentenceIndex] : undefined} vocabulary={currentArticle.vocabulary} saved={words} onSave={word => setWords(previous => previous.includes(word) ? previous : [...previous, word])} />
-                        ))}
-                      </div>
-                    </section>
-                  ))}
+                  {currentArticle.sections.map((section, index) => {
+                    const sentences = splitGermanSentences(section.text);
+                    const translations = 'translations' in section && Array.isArray(section.translations)
+                      ? section.translations
+                      : undefined;
+                    const translationsAreAligned = Boolean(translations && translations.length === sentences.length);
+                    if (translations && !translationsAreAligned) {
+                      console.warn(
+                        `[C1 Mastery] Translation alignment mismatch in "${currentArticle.id}" / "${section.heading}": ${sentences.length} German sentences, ${translations.length} Arabic translations.`
+                      );
+                    }
+                    return (
+                      <section className="reading-section" key={section.heading}>
+                        <h2>{section.heading}</h2>
+                        <div className="sentence-stack">
+                          {sentences.map((sentence, sentenceIndex) => (
+                            <InteractiveSentence key={index + '-' + sentenceIndex} text={sentence.trim()} translation={translationsAreAligned ? translations?.[sentenceIndex] : undefined} vocabulary={currentArticle.vocabulary} saved={words} onSave={word => setWords(previous => previous.includes(word) ? previous : [...previous, word])} />
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })}
                   <div className="reading-note"><Sparkles /><div><strong>Lese-Tipp</strong><p>Achte auf die Argumentationsstruktur: Problem → Folgen → mögliche Lösungen. Formuliere die Position des Autors in eigenen Worten.</p></div></div>
                 </article>
                 <aside className="reading-aside"><span className="eyebrow">IN DIESEM ARTIKEL</span><button type="button" className="reading-anchor" onClick={() => document.getElementById('vocab')?.scrollIntoView({ behavior: 'smooth' })}>01 · Wortschatz</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('phrases')?.scrollIntoView({ behavior: 'smooth' })}>02 · Redemittel</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('structures')?.scrollIntoView({ behavior: 'smooth' })}>03 · Satzstrukturen</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('quiz')?.scrollIntoView({ behavior: 'smooth' })}>04 · Leseverständnis</button><button type="button" className="reading-anchor" onClick={() => document.getElementById('discussion')?.scrollIntoView({ behavior: 'smooth' })}>05 · Diskussion</button><div className="aside-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{done.includes(currentArticle.id) ? '100%' : 'Im Lernprozess'}</strong></div></aside>
