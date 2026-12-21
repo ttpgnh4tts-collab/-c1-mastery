@@ -79,6 +79,7 @@ type ProgressData = {
 
 const PROGRESS_KEY = 'c1-mastery-progress-v1';
 const THEME_KEY = 'c1-mastery-theme';
+const BOOKMARKS_KEY = 'c1-mastery-bookmarked-articles-v1';
 const emptyProgress = (): ProgressData => ({ completedArticles: [], quizResults: {}, quizAttempts: [], discussionAnswers: {}, lastOpenedArticle: null });
 
 function loadProgress(): ProgressData {
@@ -202,6 +203,12 @@ export default function App() {
   const initialRoute = routeFromUrl(savedRoute);
   const initialArticleId = initialRoute.view === 'article' ? `${initialRoute.topicId}-${initialRoute.articleIndex}` : null;
   const [progress, setProgress] = useState<ProgressData>(initialProgress);
+  const [bookmarkedArticles, setBookmarkedArticles] = useState<string[]>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+      return Array.isArray(value) ? [...new Set(value.filter((item: unknown): item is string => typeof item === 'string'))] : [];
+    } catch { return []; }
+  });
   const [view, setView] = useState<View>(initialRoute.view);
   const [active, setActive] = useState<Topic>(
     topics.find(topic => topic.id === ('topicId' in initialRoute ? initialRoute.topicId : '')) ||
@@ -304,6 +311,10 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch { /* storage may be unavailable */ }
   }, [progress]);
+
+  useEffect(() => {
+    try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarkedArticles)); } catch { /* storage may be unavailable */ }
+  }, [bookmarkedArticles]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -519,7 +530,19 @@ export default function App() {
                         <div className="continue-progress"><b>{progress.lastOpenedArticle ? 'Zuletzt geöffnet' : 'Noch nicht begonnen'}</b></div>
                         <button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlesen' : 'Jetzt starten'} <ArrowRight /></button>
                       </div>
-                      <button className="save-continue icon-button" aria-label="Lesezeichen"><Bookmark /></button>
+                      <button
+                        className={`save-continue icon-button${progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? ' is-saved' : ''}`}
+                        aria-label={progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? 'Lesezeichen entfernen' : 'Artikel als Lesezeichen speichern'}
+                        aria-pressed={Boolean(progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId))}
+                        disabled={!progress.lastOpenedArticle}
+                        onClick={() => {
+                          const articleId = progress.lastOpenedArticle?.articleId;
+                          if (!articleId) return;
+                          setBookmarkedArticles(current => current.includes(articleId)
+                            ? current.filter(id => id !== articleId)
+                            : [...current, articleId]);
+                        }}
+                      ><Bookmark fill={progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? 'currentColor' : 'none'} /></button>
                     </div>
                   </section>
 
