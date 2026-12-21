@@ -681,7 +681,7 @@ export default function App() {
                       ? section.translations
                       : undefined;
                     const translationsAreAligned = Boolean(translations && translations.length === sentences.length);
-                    if (translations && !translationsAreAligned && import.meta.env.DEV) {
+                    if (translations && !translationsAreAligned) {
                       console.warn(
                         `[C1 Mastery] Translation alignment mismatch in "${currentArticle.id}" / "${section.heading}": ${sentences.length} German sentences, ${translations.length} Arabic translations.`
                       );
