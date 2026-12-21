@@ -316,7 +316,11 @@ export default function App() {
       .map(word => ({ word, detail: vocabulary.find(item => item.word.toLocaleLowerCase('de') === word.toLocaleLowerCase('de')) }));
   }, [words, wordQuery]);
   const dueReviewWords = useMemo(
-    () => words.filter(word => !wordReviews[word] || wordReviews[word].dueAt <= Date.now()),
+    () => words.filter(word => {
+      const review = wordReviews[word];
+      // Malformed legacy review dates must never hide a saved word indefinitely.
+      return !review || typeof review.dueAt !== 'number' || !Number.isFinite(review.dueAt) || review.dueAt <= Date.now();
+    }),
     [words, wordReviews]
   );
   const currentReviewWord = dueReviewWords[0];
