@@ -96,11 +96,11 @@ function loadProgress(): ProgressData {
       for (const [id, result] of Object.entries(value.quizResults)) {
         if (!result || typeof result !== 'object') continue;
         const item = result as Record<string, unknown>;
-        if (!item.answers || typeof item.answers !== 'object' || !Number.isFinite(item.score) || !Number.isFinite(item.total)) continue;
+        if (!item.answers || typeof item.answers !== 'object' || Array.isArray(item.answers) || !Number.isInteger(item.score) || !Number.isInteger(item.total) || (item.total as number) < 1 || (item.score as number) < 0 || (item.score as number) > (item.total as number)) continue;
         const answers: Record<number, number> = {};
         for (const [key, answer] of Object.entries(item.answers as Record<string, unknown>)) {
           const index = Number(key);
-          if (Number.isInteger(index) && Number.isInteger(answer)) answers[index] = answer as number;
+          if (Number.isInteger(index) && index >= 0 && index < (item.total as number) && Number.isInteger(answer) && (answer as number) >= 0) answers[index] = answer as number;
         }
         quizResults[id] = {
           answers,
@@ -114,11 +114,11 @@ function loadProgress(): ProgressData {
       ? value.quizAttempts.flatMap((attempt: unknown) => {
           if (!attempt || typeof attempt !== 'object') return [];
           const item = attempt as Record<string, unknown>;
-          if (typeof item.articleId !== 'string' || !item.answers || typeof item.answers !== 'object' || !Number.isFinite(item.score) || !Number.isFinite(item.total)) return [];
+          if (typeof item.articleId !== 'string' || !item.answers || typeof item.answers !== 'object' || Array.isArray(item.answers) || !Number.isInteger(item.score) || !Number.isInteger(item.total) || (item.total as number) < 1 || (item.score as number) < 0 || (item.score as number) > (item.total as number)) return [];
           const answers: Record<number, number> = {};
           for (const [key, answer] of Object.entries(item.answers as Record<string, unknown>)) {
             const index = Number(key);
-            if (Number.isInteger(index) && Number.isInteger(answer)) answers[index] = answer as number;
+            if (Number.isInteger(index) && index >= 0 && index < (item.total as number) && Number.isInteger(answer) && (answer as number) >= 0) answers[index] = answer as number;
           }
           return [{ articleId: item.articleId, answers, score: item.score as number, total: item.total as number, completedAt: typeof item.completedAt === 'string' ? item.completedAt : '' }];
         })
