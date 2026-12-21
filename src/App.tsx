@@ -265,6 +265,18 @@ export default function App() {
   }).length;
   const completion = availableArticles ? Math.round(completedAvailableArticles / availableArticles * 100) : 0;
   const quizAttempts = progress.quizAttempts;
+  const weekStart = new Date();
+  weekStart.setHours(0, 0, 0, 0);
+  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+  const weeklyLearningUnits = new Set(
+    quizAttempts
+      .filter(attempt => {
+        const completedAt = Date.parse(attempt.completedAt);
+        return Number.isFinite(completedAt) && completedAt >= weekStart.getTime() && completedAt <= Date.now();
+      })
+      .map(attempt => attempt.articleId)
+  ).size;
+  const weeklyGoalProgress = Math.min(5, weeklyLearningUnits);
   const quizAverage = quizAttempts.length
     ? Math.round(quizAttempts.reduce((sum, attempt) => sum + (attempt.total ? attempt.score / attempt.total * 100 : 0), 0) / quizAttempts.length)
     : 0;
@@ -561,17 +573,17 @@ export default function App() {
                 <aside className="reference-side-column">
                   <section className="reference-panel weekly-panel">
                     <h2><span className="heading-icon">◎</span>Dein Wochenziel</h2>
-                    <p className="weekly-count">{Math.min(5, completedAvailableArticles % 6)} von 5 Lerneinheiten</p>
-                    <div className="weekly-dots">{Array.from({length:5},(_,i)=><span className={i < Math.min(5, completedAvailableArticles % 6) ? 'is-done' : ''} key={i}>{i < Math.min(5, completedAvailableArticles % 6) ? '✓' : ''}</span>)}</div>
-                    <div className="weekly-message"><span>🏆</span><p>Bleib dran! Jede Lerneinheit bringt dich deinem C1-Ziel näher.</p></div>
+                    <p className="weekly-count">{weeklyGoalProgress} von 5 Artikeln mit Quiz diese Woche</p>
+                    <div className="weekly-dots">{Array.from({length:5},(_,i)=><span className={i < weeklyGoalProgress ? 'is-done' : ''} key={i}>{i < weeklyGoalProgress ? '✓' : ''}</span>)}</div>
+                    <div className="weekly-message"><span>🏆</span><p>Gezählt werden unterschiedliche Artikel, zu denen du diese Woche ein Quiz abgeschlossen hast.</p></div>
                   </section>
                   <section className="reference-panel today-panel">
-                    <h2><span className="heading-icon">▢</span>Heute lernen</h2>
+                    <h2><span className="heading-icon">▢</span>Dein Lernstand</h2>
                     <ul>
-                      <li><span className="task-check">{words.length >= 10 ? '✓' : ''}</span>10 neue Wörter lernen</li>
-                      <li><span className="task-check">{progress.lastOpenedArticle ? '✓' : ''}</span>Einen Artikel lesen</li>
-                      <li><span className="task-check">{quizAttempts.length ? '✓' : ''}</span>5 Verständnisfragen lösen</li>
-                      <li><span className="task-check">{false ? '✓' : ''}</span>Redemittel wiederholen</li>
+                      <li><span className="task-check">{words.length >= 10 ? '✓' : ''}</span>Mindestens 10 Wörter gespeichert</li>
+                      <li><span className="task-check">{progress.completedArticles.length > 0 ? '✓' : ''}</span>Mindestens einen Artikel abgeschlossen</li>
+                      <li><span className="task-check">{quizAttempts.length > 0 ? '✓' : ''}</span>Mindestens einen Quizversuch gespeichert</li>
+                      <li><span className="task-check">{exerciseStats.attempts > 0 ? '✓' : ''}</span>Redemittel-Übung abgeschlossen</li>
                     </ul>
                   </section>
                   <section className="reference-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{completion}%</strong><div><i style={{width: completion + '%'}} /></div><small>{completedAvailableArticles} Artikel abgeschlossen</small></section>
