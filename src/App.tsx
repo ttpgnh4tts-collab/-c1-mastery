@@ -278,11 +278,22 @@ export default function App() {
   }).length;
   const completion = availableArticles ? Math.round(completedAvailableArticles / availableArticles * 100) : 0;
   const quizAttempts = progress.quizAttempts;
+  // Keep legacy records intact, but only count attempts for articles that are
+  // currently part of the learning library in dashboard statistics.
+  const reportableQuizAttempts = quizAttempts.filter(attempt => {
+    const separator = attempt.articleId.lastIndexOf('-');
+    if (separator < 1) return false;
+    const topicId = attempt.articleId.slice(0, separator);
+    const articleIndex = Number(attempt.articleId.slice(separator + 1));
+    const topic = topics.find(item => item.id === topicId);
+    if (!topic || !Number.isInteger(articleIndex) || articleIndex < 0 || articleIndex >= topic.articles.length) return false;
+    return topicId === 'digital' ? articleIndex < 3 : Boolean(generatedArticles[topicId]?.[articleIndex]);
+  });
   const weekStart = new Date();
   weekStart.setHours(0, 0, 0, 0);
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
   const weeklyLearningUnits = new Set(
-    quizAttempts
+    reportableQuizAttempts
       .filter(attempt => {
         const completedAt = Date.parse(attempt.completedAt);
         return Number.isFinite(completedAt) && completedAt >= weekStart.getTime() && completedAt <= Date.now();
@@ -290,11 +301,11 @@ export default function App() {
       .map(attempt => attempt.articleId)
   ).size;
   const weeklyGoalProgress = Math.min(5, weeklyLearningUnits);
-  const quizAverage = quizAttempts.length
-    ? Math.round(quizAttempts.reduce((sum, attempt) => sum + (attempt.total ? attempt.score / attempt.total * 100 : 0), 0) / quizAttempts.length)
+  const quizAverage = reportableQuizAttempts.length
+    ? Math.round(reportableQuizAttempts.reduce((sum, attempt) => sum + (attempt.total ? attempt.score / attempt.total * 100 : 0), 0) / reportableQuizAttempts.length)
     : 0;
-  const quizPassed = quizAttempts.filter(attempt => attempt.total > 0 && attempt.score / attempt.total >= 0.6).length;
-  const recentAttempts = [...quizAttempts].reverse().slice(0, 5);
+  const quizPassed = reportableQuizAttempts.filter(attempt => attempt.total > 0 && attempt.score / attempt.total >= 0.6).length;
+  const recentAttempts = [...reportableQuizAttempts].reverse().slice(0, 5);
   const savedWordDetails = useMemo(() => {
     const allArticles = [digitalArticle, digitalArticle2, digitalArticle3, ...Object.values(generatedArticles).flat()];
     const vocabulary: VocabularyDetail[] = allArticles.flatMap(article => article.vocabulary as VocabularyDetail[]);
