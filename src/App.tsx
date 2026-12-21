@@ -487,11 +487,13 @@ export default function App() {
   return (
     <div className="app-shell" data-theme={theme}>
       <aside className={mobileMenu ? 'sidebar sidebar-open' : 'sidebar'}>
-        <a className="brand" href="#" onClick={event => { event.preventDefault(); navigateTo({ view: 'home' }); }}>
-          <span className="brand-mark">C<span>1</span></span>
-          <span className="brand-copy"><strong>C1 Mastery</strong><small>DEUTSCH · C1 LERNRAUM</small></span>
-          <button className="mobile-close icon-button" aria-label="Menü schließen" onClick={event => { event.preventDefault(); setMobileMenu(false); }}><X /></button>
-        </a>
+        <div className="brand">
+          <a className="brand-link" href="#" onClick={event => { event.preventDefault(); navigateTo({ view: 'home' }); }}>
+            <span className="brand-mark">C<span>1</span></span>
+            <span className="brand-copy"><strong>C1 Mastery</strong><small>DEUTSCH · C1 LERNRAUM</small></span>
+          </a>
+          <button className="mobile-close icon-button" aria-label="Menü schließen" onClick={() => setMobileMenu(false)}><X /></button>
+        </div>
 
         <div className="sidebar-label">LERNBEREICH</div>
         <nav className="main-nav" aria-label="Hauptnavigation">
