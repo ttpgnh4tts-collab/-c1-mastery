@@ -41,7 +41,7 @@ export const digitalArticle = {
  {"phrase":"eine Entscheidung nachvollziehbar machen","meaning":"يجعل القرار وأسبابه قابلين للفهم","use":"Bei öffentlichen Dienstleistungen und automatisierten Entscheidungen."}
  ],
  structures:[
- {sentence:'Wer keinen stabilen Internetzugang besitzt oder mit den erforderlichen Anwendungen nicht vertraut ist, stößt schnell auf Hindernisse.',explain:'جملة شرطية/موصولية عامة تبدأ بـ Wer. الفعل المصرف stößt يأتي في الجملة الرئيسية بعد الفاعل الكامل.'},
+ {sentence:'Wer keinen stabilen Internetzugang besitzt oder mit den erforderlichen Anwendungen nicht vertraut ist, stößt schnell auf Hindernisse.',explain:'جملة موصولة حرة (freier Relativsatz) تبدأ بـ Wer، وتعني «الشخص الذي...»، وتؤدي وظيفة الفاعل في الجملة الرئيسية. يأتي الفعل المصرف stößt في الجملة الرئيسية بعد هذه الجملة.'},
  {sentence:'Nicht die Technik allein ist dafür verantwortlich; entscheidend ist vielmehr, welche sozialen Regeln sich im Umgang mit ihr herausbilden.',explain:'مقابلة باستخدام nicht … allein و vielmehr. الجملة التابعة غير المباشرة تبدأ بـ welche ويأتي الفعل في نهايتها.'},
  {sentence:'Werden analoge Alternativen vorschnell abgeschafft, besteht die Gefahr, dass …',explain:'Passiv في صيغة الشرط دون wenn: Werden + Partizip II. ثم جملة dass لتوضيح الخطر.'},
  {sentence:'Damit Menschen digitale Angebote selbstbestimmt nutzen können, reicht es nicht aus, ihnen Geräte zur Verfügung zu stellen.',explain:'جملة غرض تبدأ بـ Damit، يليها تركيب es reicht nicht aus + zu-Infinitiv.'},
