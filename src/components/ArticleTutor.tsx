@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, ChevronDown, LoaderCircle, Send, Sparkles } from 'lucide-react';
 import { askAi } from '../lib/ai';
 
@@ -15,11 +15,17 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const requestController = useRef<AbortController | null>(null);
+
+  useEffect(() => () => requestController.current?.abort(), []);
 
   const submitQuestion = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const learnerQuestion = question.trim();
     if (!learnerQuestion || loading) return;
+    requestController.current?.abort();
+    const controller = new AbortController();
+    requestController.current = controller;
     setLoading(true);
     setError('');
     setAnswer('');
@@ -35,9 +41,12 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
       });
       setAnswer(result);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : 'Der Tutor ist momentan nicht erreichbar.');
+      if (!controller.signal.aborted) setError(requestError instanceof Error ? requestError.message : 'Der Tutor ist momentan nicht erreichbar.');
     } finally {
-      setLoading(false);
+      if (requestController.current === controller) {
+        requestController.current = null;
+        setLoading(false);
+      }
     }
   };
 
@@ -58,8 +67,7 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
         <ChevronDown className="article-tutor-chevron" aria-hidden="true" />
       </button>
 
-      {expanded && (
-        <div id="article-tutor-panel" className="article-tutor-panel">
+      <div id="article-tutor-panel" className="article-tutor-panel" hidden={!expanded}>
           <div className="article-tutor-context"><BookOpen aria-hidden="true" /><span>Der Tutor bezieht sich auf „{title}“ und soll fehlende Informationen ausdrücklich kennzeichnen.</span></div>
           <form onSubmit={submitQuestion}>
             <label htmlFor="article-tutor-language">Antwortsprache</label>
@@ -87,8 +95,7 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
           </form>
           {error && <p className="article-tutor-error" role="alert">{error}</p>}
           {answer && <div className="article-tutor-answer" aria-live="polite"><strong>Antwort des Tutors</strong><p dir="auto">{answer}</p></div>}
-        </div>
-      )}
+      </div>
     </section>
   );
 }
