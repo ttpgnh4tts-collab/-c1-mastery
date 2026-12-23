@@ -3,5 +3,12 @@
   "main": "./worker/ai-api.ts",
   "compatibility_date": "2026-12-08",
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "ratelimits": [
+    {
+      "name": "AI_RATE_LIMITER",
+      "namespace_id": "2026122301",
+      "simple": { "limit": 12, "period": 60 }
+    }
+  ]
 }

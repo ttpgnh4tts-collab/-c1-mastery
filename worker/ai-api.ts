@@ -1,5 +1,10 @@
+interface RateLimitBinding {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 export interface Env {
   GEMINI_API_KEY: string;
+  AI_RATE_LIMITER: RateLimitBinding;
 }
 
 type AiTask =
@@ -20,12 +25,9 @@ const taskInstructions: Record<AiTask, string> = {
 };
 
 const allowedTasks = new Set<AiTask>(Object.keys(taskInstructions) as AiTask[]);
-const requestCounts = new Map<string, { count: number; resetAt: number }>();
 const MODEL = 'gemini-3.5-flash-lite';
 const MAX_BODY_BYTES = 16_000;
 const MAX_PROMPT_CHARS = 12_000;
-const RATE_LIMIT = 12;
-const RATE_WINDOW_MS = 60_000;
 
 function json(data: unknown, status = 200, origin?: string): Response {
   const headers = new Headers({
@@ -54,27 +56,6 @@ function isTrustedOrigin(origin: string | null): origin is string {
   }
 }
 
-function isRateLimited(request: Request): boolean {
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const now = Date.now();
-  const current = requestCounts.get(ip);
-
-  if (!current || current.resetAt <= now) {
-    requestCounts.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-  } else {
-    current.count += 1;
-    if (current.count > RATE_LIMIT) return true;
-  }
-
-  // Keep the per-isolate map bounded. This is a best-effort guard, not a global quota.
-  if (requestCounts.size > 2_000) {
-    for (const [key, entry] of requestCounts) {
-      if (entry.resetAt <= now) requestCounts.delete(key);
-      if (requestCounts.size <= 1_500) break;
-    }
-  }
-  return false;
-}
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -102,9 +83,20 @@ export default {
 
     if (url.pathname !== '/api/ai') return json({ error: 'Not found.' }, 404, origin);
     if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405, origin);
-    if (isRateLimited(request)) {
-      return json({ error: 'تم الوصول للحد المؤقت. حاول مرة أخرى بعد دقيقة.' }, 429, origin);
+
+    // Cloudflare's Rate Limiting binding is approximate per location, unlike a per-isolate Map.
+    // Fail closed if the binding is unavailable so provider spend is not silently unmetered.
+    try {
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const { success } = await env.AI_RATE_LIMITER.limit({ key: ip });
+      if (!success) {
+        return json({ error: 'تم الوصول للحد المؤقت. حاول مرة أخرى بعد دقيقة.' }, 429, origin);
+      }
+    } catch {
+      console.error('AI rate-limit binding unavailable');
+      return json({ error: 'الخدمة غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.' }, 503, origin);
     }
+
     if (!env.GEMINI_API_KEY) {
       return json({ error: 'خدمة الذكاء الاصطناعي غير مهيأة بعد.' }, 503, origin);
     }
