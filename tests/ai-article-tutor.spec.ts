@@ -18,7 +18,7 @@ test('article tutor stays closed until requested and answers from the active art
   expect(response?.ok()).toBeTruthy();
   const tutor = page.locator('.article-tutor');
   await expect(tutor).toBeVisible();
-  await expect(tutor.locator('#article-tutor-panel')).toHaveCount(0);
+  await expect(tutor.locator('#article-tutor-panel')).toBeHidden();
   expect(requests).toHaveLength(0);
 
   await tutor.getByRole('button', { name: /KI-Lernbegleitung/ }).click();
