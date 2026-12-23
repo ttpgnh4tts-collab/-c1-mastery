@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 const articleRoute = '/?view=article&topic=digital&article=0';
 
@@ -36,6 +37,12 @@ test('contextual vocabulary coach requests an explanation only after the learner
   const answer = popover.locator('.ai-word-answer');
   await expect(answer).toBeVisible();
   await expect(answer).toContainText('المعنى في هذا السياق');
+
+  const accessibility = await new AxeBuilder({ page })
+    .include('.ai-word-explain')
+    .include('.ai-word-answer')
+    .analyze();
+  expect(accessibility.violations).toEqual([]);
   await expect.poll(() => requests.length).toBe(1);
   expect(requests[0].task).toBe('vocabulary');
   expect(requests[0].message).toContain(selectedWord);
