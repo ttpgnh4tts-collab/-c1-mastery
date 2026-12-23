@@ -121,7 +121,7 @@ export default {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
       };
       if (!response.ok) {
-        console.error('Gemini provider error', response.status);
+        console.error('Gemini provider error', response.status, payload.error?.message || 'No provider details');
         return json({ error: response.status === 429
           ? 'الخدمة مشغولة حاليًا. حاول بعد قليل.'
           : 'تعذر تنفيذ الطلب الآن. حاول مرة أخرى.' }, response.status === 429 ? 429 : 502);
