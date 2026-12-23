@@ -25,15 +25,13 @@ test('AI gateway accepts the application’s trusted Cloudflare preview origin',
   const response = await postWithOrigin('https://b421e1be-c1-mastery.ebram-a.workers.dev');
   // The request passes the Origin gate and reaches task validation.
   expect(response.status).toBe(400);
-  await expect(response.json()).resolves.toMatchObject({
-    error: 'نوع المساعدة غير مدعوم.',
-  });
+  const payload = await response.json();
+  expect(payload).toMatchObject({ error: 'نوع المساعدة غير مدعوم.' });
 });
 
 test('AI gateway continues to reject unrelated origins', async () => {
   const response = await postWithOrigin('https://untrusted-example.invalid');
   expect(response.status).toBe(403);
-  await expect(response.json()).resolves.toMatchObject({
-    error: 'Origin not allowed.',
-  });
+  const payload = await response.json();
+  expect(payload).toMatchObject({ error: 'Origin not allowed.' });
 });
