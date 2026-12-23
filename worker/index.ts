@@ -39,8 +39,9 @@ function isAllowedOrigin(request: Request): boolean {
   try {
     const url = new URL(origin);
     const isProductionWorker = url.hostname === 'c1-mastery.ebram-a.workers.dev';
-    // Cloudflare PR previews use an eight-character deployment prefix before the Worker name.
-    const isCloudflarePreview = /^[a-f0-9]{8}-c1-mastery\.ebram-a\.workers\.dev$/i.test(url.hostname);
+    // Cloudflare branch previews use the branch slug before the Worker name.
+    // Keep the suffix anchored to this account and Worker; do not allow arbitrary origins.
+    const isCloudflarePreview = /^[a-z0-9]+(?:-[a-z0-9]+)*-c1-mastery\.ebram-a\.workers\.dev$/i.test(url.hostname);
     return isProductionWorker
       || isCloudflarePreview
       || url.hostname.endsWith('.c1-mastery.pages.dev')
@@ -121,7 +122,11 @@ export default {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
       };
       if (!response.ok) {
-        console.error('Gemini provider error', response.status);
+        console.error(
+  'Gemini provider error',
+  response.status,
+  payload.error?.message || 'No provider details'
+);
         return json({ error: response.status === 429
           ? 'الخدمة مشغولة حاليًا. حاول بعد قليل.'
           : 'تعذر تنفيذ الطلب الآن. حاول مرة أخرى.' }, response.status === 429 ? 429 : 502);
