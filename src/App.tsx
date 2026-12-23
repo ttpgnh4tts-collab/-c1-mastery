@@ -10,6 +10,7 @@ import { digitalArticle2 } from './articles/digitalisierung-02';
 import { digitalArticle3 } from './articles/digitalisierung-03';
 import { generatedArticles } from './articles/generated';
 import { InteractiveSentence } from './components/InteractiveSentence';
+import { ArticleTutor } from './components/ArticleTutor';
 import { languageItems } from './data/languageItems';
 import { languageExercises } from './data/languageExercises';
 
@@ -335,6 +336,10 @@ export default function App() {
   const currentArticle = active.id === 'digital'
     ? (articleIndex === 1 ? digitalArticle2 : articleIndex === 2 ? digitalArticle3 : digitalArticle)
     : (generatedArticles[active.id]?.[articleIndex] || digitalArticle);
+  const articleTutorContext = currentArticle.sections
+    .map(section => `${section.heading}\n${section.text}`)
+    .join('\n\n')
+    .slice(0, 8_500);
 
   useEffect(() => {
     try { localStorage.setItem('c1-mastery-words', JSON.stringify(words)); } catch { /* storage may be unavailable */ }
@@ -689,6 +694,7 @@ export default function App() {
                 <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
               </section>
               <div className="article-meta-line"><span><GraduationCap /> C1-Niveau</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von {active.articles.length}</span></div>
+              <ArticleTutor key={currentArticle.id} title={currentArticle.title} lead={currentArticle.lead} articleText={articleTutorContext} />
               <div className="reading-layout">
                 <article className="reading-card">
                   <div className="reading-card-top"><span>DER LESETEXT</span><span>0{articleIndex + 1} / {String(active.articles.length).padStart(2, '0')}</span></div>
