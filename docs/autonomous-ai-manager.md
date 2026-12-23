@@ -86,7 +86,7 @@ Proposed agent platform:
 8. **Rollback controller** — restores the last known-good deployment/commit when post-deploy health checks fail.
 9. **Daily report** — publishes a concise daily report with findings, completed changes, links, test results, deployment status, risks, and next priorities.
 
-Use the OpenAI API behind a server-side workflow or service. Never expose an API key in frontend code, repository files, logs, screenshots, or prompts. Prefer GitHub's short-lived workflow token for repository operations with least privilege. Store any required provider key only as a GitHub Actions secret.
+Use the Google Gemini API behind a server-side workflow or service. Select a Gemini model appropriate to each bounded task, check current model-specific rate limits before scheduling runs, and treat free-tier quotas as best-effort rather than guaranteed capacity. Never expose an API key in frontend code, repository files, logs, screenshots, or prompts. Prefer GitHub's short-lived workflow token for repository operations with least privilege. Store any required provider key only as a GitHub Actions secret.
 
 ## Current repository risks and prerequisites
 
@@ -95,7 +95,7 @@ Use the OpenAI API behind a server-side workflow or service. Never expose an API
 - The translation audit detects missing/empty arrays and sentence-count mismatches; it does not prove semantic translation quality.
 - The current app stores progress locally, so do not add server-side persistence or account flows as part of the initial agent rollout.
 - A production URL and deployment health-check strategy must be configured for reliable post-deploy verification.
-- An OpenAI API key and a spending limit are required before enabling model-driven GitHub Actions runs. A ChatGPT subscription does not itself provide API credits.
+- A Google Gemini API key is required before enabling model-driven GitHub Actions runs. Store it only as the `GEMINI_API_KEY` GitHub Actions secret; never expose it in frontend code, repository files, logs, screenshots, or prompts. Start with conservative request/token budgets and concurrency limits. The Gemini free tier may be sufficient for development and occasional runs, but it is not a dependable basis for frequent autonomous hourly execution because quotas and model availability vary. Do not enable paid billing or incur charges without the repository owner explicitly choosing to do so.
 
 ## Rollout plan
 
