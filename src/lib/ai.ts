@@ -12,7 +12,9 @@ export async function askAi(input: {
   context?: string;
   signal?: AbortSignal;
 }): Promise<string> {
-  const response = await fetch('/api/ai', {
+  const configuredBase = (import.meta as ImportMeta & { env?: { VITE_AI_API_URL?: string } }).env?.VITE_AI_API_URL?.trim();
+  const endpoint = configuredBase ? `${configuredBase.replace(/\\/$/, '')}/api/ai` : '/api/ai';
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
