@@ -40,7 +40,7 @@ function isAllowedOrigin(request: Request): boolean {
     const url = new URL(origin);
     const isProductionWorker = url.hostname === 'c1-mastery.ebram-a.workers.dev';
     // Cloudflare PR previews use an eight-character deployment prefix before the Worker name.
-    const isCloudflarePreview = /^[a-f0-9]{8}-c1-mastery\\.ebram-a\\.workers\\.dev$/i.test(url.hostname);
+    const isCloudflarePreview = /^[a-f0-9]{8}-c1-mastery\.ebram-a\.workers\.dev$/i.test(url.hostname);
     return isProductionWorker
       || isCloudflarePreview
       || url.hostname.endsWith('.c1-mastery.pages.dev')
