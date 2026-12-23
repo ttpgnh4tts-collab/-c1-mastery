@@ -1,4 +1,5 @@
-import{useEffect,useRef,useState}from'react';\nimport { AIAnswer } from './AIAnswer';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
+import{useEffect,useRef,useState}from'react';
+import { AIAnswer } from './AIAnswer';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;genitive?:string;preposition?:string;case?:string;collocations?:string[];infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
