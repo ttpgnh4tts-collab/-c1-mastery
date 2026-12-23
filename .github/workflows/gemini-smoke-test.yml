@@ -1,0 +1,61 @@
+name: Gemini API smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gemini-api-smoke-test
+  cancel-in-progress: true
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Gemini API access with a minimal request
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          const key = process.env.GEMINI_API_KEY;
+          if (!key) {
+            console.error('GEMINI_API_KEY secret is missing.');
+            process.exit(1);
+          }
+
+          const model = 'gemini-3.5-flash-lite';
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': key,
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: 'Reply with exactly: READY' }] }],
+              generationConfig: { maxOutputTokens: 16, temperature: 0 },
+            }),
+            signal: AbortSignal.timeout(90000),
+          });
+
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            const message = payload?.error?.message || 'No provider error message returned.';
+            console.error(`Gemini API request failed (HTTP ${response.status}): ${message}`);
+            process.exit(1);
+          }
+
+          const text = payload?.candidates?.[0]?.content?.parts
+            ?.map((part) => part.text || '')
+            .join('')
+            .trim();
+          if (!text) {
+            console.error('Gemini API returned HTTP success but no text candidate.');
+            process.exit(1);
+          }
+
+          console.log(`Gemini API access verified. Model: ${payload.modelVersion || model}. Response: ${text}`);
+          NODE
