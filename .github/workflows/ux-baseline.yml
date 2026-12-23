@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'worker/**'
       - 'index.html'
       - 'playwright.config.ts'
       - 'tests/**'
