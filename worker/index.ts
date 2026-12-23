@@ -1,5 +1,6 @@
 export interface Env {
   GEMINI_API_KEY: string;
+  ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
 type AiTask =
@@ -59,7 +60,7 @@ function rateLimited(request: Request): boolean {
 }
 
 export default {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname !== '/api/ai') return env.ASSETS.fetch(request);
     if (request.method === 'OPTIONS') {
