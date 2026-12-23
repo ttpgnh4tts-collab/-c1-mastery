@@ -1454,11 +1454,30 @@ export function InteractiveSentence({
     setIsAiExplaining(true);
     setAiExplanation(null);
     setAiError(null);
+    const dictionaryDetails = entry
+      ? [
+          `المدخل الأساسي: ${entry.lemma}` ,
+          `نوع الكلمة: ${entry.type}` ,
+          `المعنى المسجل: ${entry.meaning}` ,
+          entry.gender ? `الجنس: ${entry.gender}` : '',
+          entry.plural ? `الجمع: ${entry.plural}` : '',
+          entry.genitive ? `Genitiv: ${entry.genitive}` : '',
+          entry.preposition ? `حرف الجر: ${entry.preposition}` : '',
+          entry.case ? `الحالة الإعرابية: ${entry.case}` : '',
+          entry.collocations?.length ? `التراكيب الشائعة: ${entry.collocations.join('، ')}` : '',
+          entry.infinitive ? `Infinitiv: ${entry.infinitive}` : '',
+          entry.praesensConjugation ? `Präsens: ${entry.praesensConjugation}` : entry.praesens ? `Präsens: ${entry.praesens}` : '',
+          entry.praeteritum ? `Präteritum: ${entry.praeteritum}` : '',
+          entry.perfekt ? `Perfekt: ${entry.perfekt}` : '',
+          entry.partizip ? `Partizip II: ${entry.partizip}` : '',
+          entry.note ? `ملاحظة القاموس: ${entry.note}` : '',
+        ].filter(Boolean).join('\n')
+      : 'غير متاحة';
     try {
       const answer = await askAi({
         task: 'vocabulary',
-        message: `اشرح الكلمة الألمانية «${active}» في سياقها. وضّح معناها الدقيق هنا، نوعها وصيغتها الأساسية، وأهم قاعدة أو تركيب مرتبط بها، ثم أعطني مثال C1 قصيرًا وترجمته العربية.`,
-        context: `الجملة الأصلية: ${text}\nبيانات القاموس المحلية: ${entry ? `${entry.lemma}; ${entry.type}; ${entry.meaning}` : 'غير متاحة'}`,
+        message: `اشرح الكلمة الألمانية «${active}» في سياقها. وضّح معناها الدقيق هنا، نوعها وصيغتها الأساسية، وأهم قاعدة أو تركيب مرتبط بها، ثم أعطني مثال C1 قصيرًا وترجمته العربية. لا تخمّن نوعًا أو صيغة أو استعمالًا غير مؤكد.`,
+        context: `الجملة الأصلية: ${text}\nبيانات القاموس المحلية:\n${dictionaryDetails}\nلا تعتبر الحقول غير الموجودة بيانات مؤكدة.`,
         signal: controller.signal,
       });
       if (aiController.current === controller) setAiExplanation(answer);
