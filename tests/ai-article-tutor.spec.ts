@@ -25,7 +25,7 @@ test('article tutor stays closed until requested and answers from the active art
   await expect(tutor.locator('#article-tutor-panel')).toBeVisible();
   await tutor.getByLabel('Was möchtest du über den Artikel wissen?').fill('Welche Hauptthese vertritt der Text?');
   await tutor.getByRole('button', { name: 'Frage stellen' }).click();
-  await expect(tutor.locator('.article-tutor-answer')).toContainText('Der Artikel');
+  await expect(tutor.locator('.article-tutor-answer')).toContainText('يركز المقال');
   await expect.poll(() => requests.length).toBe(1);
   expect(requests[0].task).toBe('tutor');
   expect(requests[0].message).toContain('ausschließlich auf den bereitgestellten Artikeltext');
