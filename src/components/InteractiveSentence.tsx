@@ -1441,6 +1441,11 @@ export function InteractiveSentence({
   const aiController = useRef<AbortController | null>(null);
   const lookupController = useRef<AbortController | null>(null);
 
+  useEffect(() => () => {
+    aiController.current?.abort();
+    aiController.current = null;
+  }, []);
+
   const explainWordWithAi = async () => {
     if (!active || isAiExplaining) return;
     aiController.current?.abort();
