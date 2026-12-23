@@ -37,7 +37,8 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
           language === 'ar' ? 'Antworte auf Arabisch.' : 'Antworte auf Deutsch auf C1-Niveau.',
           'Beziehe dich ausschließlich auf den bereitgestellten Artikeltext. Belege Erklärungen mit konkreten Aussagen oder Abschnitten aus dem Text. Wenn die Information dort nicht steht oder nicht sicher ableitbar ist, sage das ausdrücklich und erfinde keine Antwort. Trenne Textaussage und eigene Interpretation klar. Bei Sprachfragen darfst du Grammatik und Wortgebrauch anhand der zitierten Textstelle erklären.'
         ].join('\n\n'),
-        context: `ARTIKELTITEL: ${title}\nEINLEITUNG: ${lead}\n\nARTIKELTEXT:\n${articleText}`
+        context: `ARTIKELTITEL: ${title}\nEINLEITUNG: ${lead}\n\nARTIKELTEXT:\n${articleText}`,
+        signal: controller.signal
       });
       setAnswer(result);
     } catch (requestError) {
