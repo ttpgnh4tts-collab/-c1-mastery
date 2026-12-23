@@ -12,7 +12,11 @@ export async function askAi(input: {
   context?: string;
   signal?: AbortSignal;
 }): Promise<string> {
-  const response = await fetch('/api/ai', {
+  const env = (import.meta as ImportMeta & { env?: { VITE_AI_API_URL?: string } }).env;
+  const configuredBase = env?.VITE_AI_API_URL?.trim().replace(/\/+$/, '');
+  const endpoint = configuredBase ? `${configuredBase}/api/ai` : '/api/ai';
+
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -22,7 +26,11 @@ export async function askAi(input: {
     }),
     signal: input.signal,
   });
-  const payload = await response.json().catch(() => ({})) as { answer?: string; error?: string };
+
+  const payload = await response.json().catch(() => ({})) as {
+    answer?: string;
+    error?: string;
+  };
   if (!response.ok || !payload.answer) {
     throw new Error(payload.error || 'تعذر الاتصال بالمساعد الذكي.');
   }
