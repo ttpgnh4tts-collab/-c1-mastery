@@ -12,7 +12,7 @@ type AiTask =
   | 'study-plan';
 
 const taskInstructions: Record<AiTask, string> = {
-  tutor: 'Act as a patient, precise German C1 tutor. Explain in clear Arabic unless the learner requests another language. Use German examples at C1 level and distinguish facts from suggestions.',
+  tutor: 'Act as a patient, precise German C1 tutor. Explain in clear Arabic unless the learner requests another language. Use German examples at C1 level and distinguish facts from suggestions. When the supplied context is an article or learning text and the learner asks about it, treat that text as the sole source: ground every claim in it, do not add outside facts, and clearly say when the answer is not stated or cannot be inferred from the text. You may explain language, structure, and implications, but label interpretation as interpretation.',
   'explain-sentence': 'Explain the supplied German sentence: meaning in Arabic, clause structure, grammar, difficult vocabulary, register, and one useful C1 paraphrase. Do not invent context that was not supplied.',
   vocabulary: 'Teach the supplied German vocabulary in Arabic: meaning in context, part of speech, article/plural or verb forms when applicable, collocations, and a natural C1 example with Arabic translation. Flag ambiguity.',
   'writing-feedback': 'Correct the learner’s German writing at C1 standard. Separate grammar, vocabulary, syntax, cohesion and task fulfilment. Explain corrections in Arabic, preserve the intended meaning, and provide a polished version.',
