@@ -1,4 +1,4 @@
-import{useEffect,useRef,useState}from'react';import{Bookmark,Volume2,X}from'lucide-react';
+import{useEffect,useRef,useState}from'react';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;genitive?:string;preposition?:string;case?:string;collocations?:string[];infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
@@ -1435,7 +1435,62 @@ export function InteractiveSentence({
   const [onlineMeaning, setOnlineMeaning] = useState<string | null>(null);
   const [isLookingUp, setIsLookingUp] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
+  const [aiExplanation, setAiExplanation] = useState<string | null>(null);
+  const [isAiExplaining, setIsAiExplaining] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const aiController = useRef<AbortController | null>(null);
   const lookupController = useRef<AbortController | null>(null);
+
+  useEffect(() => () => {
+    aiController.current?.abort();
+    aiController.current = null;
+  }, []);
+
+  const explainWordWithAi = async () => {
+    if (!active || isAiExplaining) return;
+    aiController.current?.abort();
+    const controller = new AbortController();
+    aiController.current = controller;
+    setIsAiExplaining(true);
+    setAiExplanation(null);
+    setAiError(null);
+    const dictionaryDetails = entry
+      ? [
+          `المدخل الأساسي: ${entry.lemma}` ,
+          `نوع الكلمة: ${entry.type}` ,
+          `المعنى المسجل: ${entry.meaning}` ,
+          entry.gender ? `الجنس: ${entry.gender}` : '',
+          entry.plural ? `الجمع: ${entry.plural}` : '',
+          entry.genitive ? `Genitiv: ${entry.genitive}` : '',
+          entry.preposition ? `حرف الجر: ${entry.preposition}` : '',
+          entry.case ? `الحالة الإعرابية: ${entry.case}` : '',
+          entry.collocations?.length ? `التراكيب الشائعة: ${entry.collocations.join('، ')}` : '',
+          entry.infinitive ? `Infinitiv: ${entry.infinitive}` : '',
+          entry.praesensConjugation ? `Präsens: ${entry.praesensConjugation}` : entry.praesens ? `Präsens: ${entry.praesens}` : '',
+          entry.praeteritum ? `Präteritum: ${entry.praeteritum}` : '',
+          entry.perfekt ? `Perfekt: ${entry.perfekt}` : '',
+          entry.partizip ? `Partizip II: ${entry.partizip}` : '',
+          entry.note ? `ملاحظة القاموس: ${entry.note}` : '',
+        ].filter(Boolean).join('\n')
+      : 'غير متاحة';
+    try {
+      const answer = await askAi({
+        task: 'vocabulary',
+        message: `اشرح الكلمة الألمانية «${active}» في سياقها. وضّح معناها الدقيق هنا، نوعها وصيغتها الأساسية، وأهم قاعدة أو تركيب مرتبط بها، ثم أعطني مثال C1 قصيرًا وترجمته العربية. لا تخمّن نوعًا أو صيغة أو استعمالًا غير مؤكد.`,
+        context: `الجملة الأصلية: ${text}\nبيانات القاموس المحلية:\n${dictionaryDetails}\nلا تعتبر الحقول غير الموجودة بيانات مؤكدة.`,
+        signal: controller.signal,
+      });
+      if (aiController.current === controller) setAiExplanation(answer);
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      if (aiController.current === controller) setAiError(error instanceof Error ? error.message : 'تعذر الحصول على الشرح الآن.');
+    } finally {
+      if (aiController.current === controller) {
+        aiController.current = null;
+        setIsAiExplaining(false);
+      }
+    }
+  };
 
   const localEntry = active ? (findArticleEntry(active, vocabulary) || fallback(active)) : null;
   const dictionaryForm = active ? getDictionaryForm(active) : '';
@@ -1524,6 +1579,11 @@ export function InteractiveSentence({
                   setOnlineMeaning(null);
                   setIsLookingUp(false);
                   setLookupError(null);
+                  aiController.current?.abort();
+                  aiController.current = null;
+                  setAiExplanation(null);
+                  setAiError(null);
+                  setIsAiExplaining(false);
                   setActive(part);
                 }}
               >{part}</button>
@@ -1537,7 +1597,7 @@ export function InteractiveSentence({
         {showTranslation && <p className="sentence-translation" dir="rtl">{translation}</p>}
       </>}
       {active && entry && <div className="word-popover">
-        <button type="button" className="word-close" onClick={() => setActive(null)}><X /></button>
+        <button type="button" className="word-close" onClick={() => { aiController.current?.abort(); aiController.current = null; setIsAiExplaining(false); setActive(null); }}><X /></button>
         <small>WORTANALYSE</small>
         <div className="word-title-row">
           <h3>{active}</h3>
@@ -1569,6 +1629,11 @@ export function InteractiveSentence({
         <div className="word-detail"><b>{entry.type.startsWith("Automatische Übersetzung") || entry.type.startsWith("Vermutlich") ? "Wortform" : "Grundform"}</b><span>{entry.lemma}</span></div>
         <div className="word-detail"><b>Wortart</b><span>{entry.type}</span></div>
         <div className="word-detail"><b>المعنى</b><span>{entry.meaning}</span></div>
+        <button type="button" className="translation-toggle ai-word-explain" onClick={explainWordWithAi} disabled={isAiExplaining}>
+          <Sparkles /> {isAiExplaining ? 'جارٍ إعداد شرح سياقي…' : 'اشرح الكلمة بالذكاء الاصطناعي'}
+        </button>
+        {aiExplanation && <div className="word-example ai-word-answer" aria-live="polite"><b>شرح المدرّس الذكي</b><p dir="auto">{aiExplanation}</p></div>}
+        {aiError && <p className="word-note" role="alert">{aiError}</p>}
         {isLookingUp && <p className="word-note">جارٍ جلب الترجمة العربية…</p>}
         {lookupError && <p className="word-note">{lookupError}</p>}
         {entry.gender && <div className="word-detail"><b>Artikel</b><span>{entry.gender}</span></div>}

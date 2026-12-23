@@ -431,6 +431,7 @@ a{color:inherit}
 .sentence-translation{margin:8px 0 2px;padding:11px 13px;border-right:3px solid var(--accent);border-radius:8px;background:var(--surface-soft);color:var(--text-soft);font-size:12px;line-height:1.9;text-align:right}
 .word-example{display:grid;gap:5px;margin-top:10px;padding:11px 12px;background:var(--surface-soft);border:1px solid var(--line);border-radius:9px;font-size:11px;line-height:1.65}
 .word-example>b{font-size:10px;color:var(--muted)}
+.ai-word-answer>b{color:var(--text-soft)}
 .word-example>span{color:var(--text-soft)}
 .word-example>small{color:var(--muted-strong);font-size:10px}
 @media(max-width:620px){.interactive-text{font-size:12px;line-height:1.95}.word-popover{padding:15px 13px;max-height:65vh}.word-detail{grid-template-columns:82px minmax(0,1fr);gap:7px;font-size:10px}.word-close{right:7px;top:7px}}

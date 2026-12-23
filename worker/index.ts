@@ -38,7 +38,11 @@ function isAllowedOrigin(request: Request): boolean {
   if (!origin) return true;
   try {
     const url = new URL(origin);
-    return url.hostname === 'c1-mastery.ebram-a.workers.dev'
+    const isProductionWorker = url.hostname === 'c1-mastery.ebram-a.workers.dev';
+    // Cloudflare PR previews use an eight-character deployment prefix before the Worker name.
+    const isCloudflarePreview = /^[a-f0-9]{8}-c1-mastery\.ebram-a\.workers\.dev$/i.test(url.hostname);
+    return isProductionWorker
+      || isCloudflarePreview
       || url.hostname.endsWith('.c1-mastery.pages.dev')
       || url.hostname === 'localhost'
       || url.hostname === '127.0.0.1';

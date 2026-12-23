@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'worker/**'
       - 'index.html'
       - 'playwright.config.ts'
       - 'tests/**'
@@ -34,11 +35,14 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Build candidate for pull request checks
+        if: github.event_name == 'pull_request'
+        run: npm run build
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run production UX and accessibility baseline
         env:
-          C1_BASE_URL: ${{ vars.C1_PRODUCTION_URL || 'https://c1-mastery.ebram-a.workers.dev' }}
+          C1_BASE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:4173' || vars.C1_PRODUCTION_URL || 'https://c1-mastery.ebram-a.workers.dev' }}
         run: npm run test:ux
       - name: Upload screenshots and audit results
         if: always()
