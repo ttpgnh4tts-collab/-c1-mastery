@@ -1,4 +1,4 @@
-import{useEffect,useRef,useState}from'react';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
+import{useEffect,useRef,useState}from'react';\nimport { AIAnswer } from './AIAnswer';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;genitive?:string;preposition?:string;case?:string;collocations?:string[];infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
@@ -1632,7 +1632,7 @@ export function InteractiveSentence({
         <button type="button" className="translation-toggle ai-word-explain" onClick={explainWordWithAi} disabled={isAiExplaining}>
           <Sparkles /> {isAiExplaining ? 'جارٍ إعداد شرح سياقي…' : 'اشرح الكلمة بالذكاء الاصطناعي'}
         </button>
-        {aiExplanation && <div className="word-example ai-word-answer" aria-live="polite"><b>شرح المدرّس الذكي</b><p dir="auto">{aiExplanation}</p></div>}
+        {aiExplanation && <div className="ai-answer-card"><AIAnswer answer={aiExplanation} /></div>}
         {aiError && <p className="word-note" role="alert">{aiError}</p>}
         {isLookingUp && <p className="word-note">جارٍ جلب الترجمة العربية…</p>}
         {lookupError && <p className="word-note">{lookupError}</p>}
