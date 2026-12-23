@@ -111,9 +111,11 @@ export default {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        // Match the request structure used by the successful Gemini smoke test.
+        // Keep generation settings conservative and omit sampling controls.
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.35, maxOutputTokens: 1400 },
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { maxOutputTokens: 1400 },
         }),
         signal: AbortSignal.timeout(45_000),
       });
