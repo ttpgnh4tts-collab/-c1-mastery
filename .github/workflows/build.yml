@@ -22,3 +22,5 @@ jobs:
         run: npm run audit:translations
       - name: Build application
         run: npm run build
+      - name: Validate standalone AI Worker configuration and bundle
+        run: npx --yes wrangler@4 deploy --config wrangler.ai.jsonc --dry-run

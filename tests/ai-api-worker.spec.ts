@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test';
 import aiWorker from '../worker/ai-api';
 
-const env = { GEMINI_API_KEY: 'test-secret-never-returned' };
+const env = {
+  GEMINI_API_KEY: 'test-secret-never-returned',
+  AI_RATE_LIMITER: { limit: async () => ({ success: true }) },
+};
 const origin = 'https://c1-mastery.ebram-a.workers.dev';
 
 function request(body: unknown, requestOrigin = origin) {
@@ -34,6 +37,27 @@ test('standalone AI Worker handles preflight only for a trusted origin', async (
   expect(response.status).toBe(204);
   expect(response.headers.get('Access-Control-Allow-Origin')).toBe(origin);
   expect(response.headers.get('Access-Control-Allow-Methods')).toBe('POST, OPTIONS');
+});
+
+test('standalone AI Worker enforces the Cloudflare rate-limit binding', async () => {
+  const limitedEnv = {
+    ...env,
+    AI_RATE_LIMITER: { limit: async () => ({ success: false }) },
+  };
+  const response = await aiWorker.fetch(request({ task: 'tutor', message: 'Hello' }), limitedEnv);
+  expect(response.status).toBe(429);
+});
+
+test('standalone AI Worker fails closed when the rate-limit binding errors', async () => {
+  const unavailableEnv = {
+    ...env,
+    AI_RATE_LIMITER: { limit: async () => { throw new Error('binding unavailable'); } },
+  };
+  const response = await aiWorker.fetch(request({ task: 'tutor', message: 'Hello' }), unavailableEnv);
+  expect(response.status).toBe(503);
+  await expect(response.json()).resolves.toMatchObject({
+    error: 'الخدمة غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.',
+  });
 });
 
 test('standalone AI Worker sends the smoke-test-compatible Gemini payload and returns only the answer', async () => {
