@@ -15,7 +15,7 @@ test('article tutor renders structured Arabic and German AI answers safely', asy
       '- Kritisches Denken ist wichtig.',
       '',
       '<img src=x onerror=alert(1)>'
-    ].join('\\n') }),
+    ].join('\n') }),
   }));
 
   await page.goto('/?view=article&topic=digital&article=0');
@@ -28,7 +28,7 @@ test('article tutor renders structured Arabic and German AI answers safely', asy
   await expect(answer.getByRole('heading', { name: 'الفكرة الرئيسية' })).toBeVisible();
   await expect(answer.locator('p strong')).toHaveText('المسؤولية الرقمية');
   await expect(answer.locator('ul li')).toHaveCount(2);
-  await expect(answer.locator('h4[dir="ltr"]')).toContainText('Beispiel auf Deutsch');
+  await expect(answer.locator('h5[dir="ltr"]')).toContainText('Beispiel auf Deutsch');
   await expect(answer.locator('p[dir="rtl"]')).toContainText('<img src=x onerror=alert(1)>');
   await expect(answer.locator('img')).toHaveCount(0);
 });
