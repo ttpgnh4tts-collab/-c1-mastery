@@ -1985,3 +1985,12 @@ html[data-theme="dark"] .reference-welcome p { color: #edf2e9; }
 .article-tutor button:focus-visible,.article-tutor select:focus-visible,.article-tutor textarea:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
 @media(max-width:600px){.article-tutor{margin:0 -2px 18px;border-radius:13px}.article-tutor-toggle{padding:13px}.article-tutor-copy strong{font-size:12px}.article-tutor-copy small{font-size:10px}.article-tutor-panel{padding:0 13px 14px}}
 @media(prefers-reduced-motion:reduce){.article-tutor-chevron{transition:none}.article-tutor-spinner{animation:none}}
+
+
+/* Keep tutor helper text readable against the light surface (WCAG AA). */
+.article-tutor-copy small,
+.article-tutor-context,
+.article-tutor-submit-row small { color: #596653; }
+html[data-theme="dark"] .article-tutor-copy small,
+html[data-theme="dark"] .article-tutor-context,
+html[data-theme="dark"] .article-tutor-submit-row small { color: #b8c5b0; }
