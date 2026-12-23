@@ -1633,7 +1633,7 @@ export function InteractiveSentence({
         <button type="button" className="translation-toggle ai-word-explain" onClick={explainWordWithAi} disabled={isAiExplaining}>
           <Sparkles /> {isAiExplaining ? 'جارٍ إعداد شرح سياقي…' : 'اشرح الكلمة بالذكاء الاصطناعي'}
         </button>
-        {aiExplanation && <div className="ai-answer-card"><AIAnswer answer={aiExplanation} /></div>}
+        {aiExplanation && <div className="ai-answer-card ai-word-answer"><AIAnswer answer={aiExplanation} /></div>}
         {aiError && <p className="word-note" role="alert">{aiError}</p>}
         {isLookingUp && <p className="word-note">جارٍ جلب الترجمة العربية…</p>}
         {lookupError && <p className="word-note">{lookupError}</p>}
