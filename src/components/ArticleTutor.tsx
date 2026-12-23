@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, ChevronDown, LoaderCircle, Send, Sparkles } from 'lucide-react';
-import { askAi } from '../lib/ai';\nimport { AIAnswer } from './AIAnswer';
+import { askAi } from '../lib/ai';
+import { AIAnswer } from './AIAnswer';
 
 type ArticleTutorProps = {
   title: string;
