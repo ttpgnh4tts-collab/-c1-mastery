@@ -18,5 +18,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Audit Arabic translation alignment
+        run: npm run audit:translations
       - name: Build application
         run: npm run build
