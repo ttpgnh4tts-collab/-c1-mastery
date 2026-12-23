@@ -1994,3 +1994,24 @@ html[data-theme="dark"] .reference-welcome p { color: #edf2e9; }
 html[data-theme="dark"] .article-tutor-copy small,
 html[data-theme="dark"] .article-tutor-context,
 html[data-theme="dark"] .article-tutor-submit-row small { color: #b8c5b0; }
+
+
+/* Shared, safe and readable AI answer surface */
+.ai-answer-card,.article-tutor-answer{min-width:0}
+.ai-answer{display:grid;gap:11px;min-width:0;color:var(--text);font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+.ai-answer p{margin:0;max-width:72ch;unicode-bidi:plaintext}
+.ai-answer h3,.ai-answer h4,.ai-answer h5{margin:7px 0 0;color:var(--text);line-height:1.45;font-family:inherit;letter-spacing:0}
+.ai-answer h3{font-size:16px}.ai-answer h4{font-size:14px}.ai-answer h5{font-size:13px}
+.ai-answer ul,.ai-answer ol{display:grid;gap:7px;margin:0;padding-inline-start:24px}
+.ai-answer li{padding-inline-start:3px;unicode-bidi:plaintext}
+.ai-answer strong{color:var(--accent-strong);font-weight:750}
+.ai-answer code{padding:2px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-size:.92em;unicode-bidi:plaintext}
+.ai-answer-card{margin-top:12px;padding:16px 17px;border:1px solid var(--line);border-radius:13px;background:var(--surface-soft)}
+.ai-answer-card .ai-answer{font-size:13px;line-height:1.95}
+.article-tutor-answer{gap:12px;padding:16px 18px}
+.article-tutor-answer .ai-answer{font-size:13px}
+@media(max-width:620px){
+ .ai-answer-card{padding:13px}
+ .ai-answer{font-size:12px;line-height:1.85;gap:9px}
+ .ai-answer h3{font-size:15px}
+}
