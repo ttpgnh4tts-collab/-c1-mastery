@@ -14,7 +14,7 @@ test('mobile primary navigation keeps visible labels beneath icons', async ({ pa
   }
 });
 
-test('article reading surface uses comfortable line spacing and clear secondary text', async ({ page }) => {
+test('article reading surface uses comfortable line spacing and WCAG-compliant secondary text contrast', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?view=article&topic=digital&article=0');
   const section = page.locator('.reading-section').first();
@@ -28,8 +28,30 @@ test('article reading surface uses comfortable line spacing and clear secondary 
     return Number.parseFloat(styles.lineHeight) / Number.parseFloat(styles.fontSize);
   });
   expect(lineHeightRatio).toBeCloseTo(1.35, 2);
+
   const secondary = page.locator('.article-meta-line').first();
-  await expect(secondary).toHaveCSS('color', 'rgb(102, 117, 104)');
+  const contrastRatio = await secondary.evaluate(element => {
+    const card = element.closest('.reading-card');
+    if (!card) throw new Error('Article metadata is not inside the reading surface');
+    const parseRgb = (value: string) => {
+      const match = value.match(/[\\d.]+/g);
+      if (!match || match.length < 3) throw new Error(`Cannot parse computed color: ${value}`);
+      return match.slice(0, 3).map(Number);
+    };
+    const luminance = (rgb: number[]) => {
+      const channels = rgb.map(channel => {
+        const value = channel / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    };
+    const foreground = luminance(parseRgb(getComputedStyle(element).color));
+    const background = luminance(parseRgb(getComputedStyle(card).backgroundColor));
+    const lighter = Math.max(foreground, background);
+    const darker = Math.min(foreground, background);
+    return (lighter + 0.05) / (darker + 0.05);
+  });
+  expect(contrastRatio).toBeGreaterThanOrEqual(4.5);
 });
 
 test('mobile article reading remains single-column and keeps the reader tabs usable', async ({ page }) => {
