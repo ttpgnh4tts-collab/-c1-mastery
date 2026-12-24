@@ -491,6 +491,54 @@ export default function App() {
     : view === 'article' ? 'Leseeinheit'
     : active.title;
 
+  useEffect(() => {
+    const title = view === 'article'
+      ? `${currentArticle.title} | C1 Mastery`
+      : view === 'topic'
+        ? `${active.title} | Themen auf C1-Niveau | C1 Mastery`
+        : `${pageTitle} | C1 Mastery`;
+    const description = view === 'article'
+      ? currentArticle.lead
+      : view === 'topic'
+        ? active.desc
+        : view === 'library'
+          ? 'Entdecke anspruchsvolle Lesetexte und Themenfelder zum Deutschlernen auf C1-Niveau.'
+          : view === 'words'
+            ? 'Verwalte deinen persönlichen deutschen Wortschatz und wiederhole gespeicherte Wörter.'
+            : view === 'language'
+              ? 'Trainiere Redemittel, Grammatik und differenzierten Ausdruck auf C1-Niveau.'
+              : view === 'privacy'
+                ? 'Transparente Übersicht über lokale Speicherung und KI-Datenflüsse in C1 Mastery.'
+                : view === 'about'
+                  ? 'Lerne C1 Mastery kennen: Lesetexte, Wortschatz, Übersetzungen und KI-Lernbegleitung.'
+                  : 'C1 Mastery – dein Lernraum für deutsche Lesetexte, Wortschatz und Leseverständnis auf C1-Niveau.';
+    document.title = title;
+    const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.content = content;
+    };
+    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
+    setMeta('meta[property="og:url"]', 'property', 'og:url', window.location.href);
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = window.location.href;
+  }, [view, active.id, articleIndex, currentArticle.title, currentArticle.lead, pageTitle, active.desc, active.title]);
+
   return (
     <div className="app-shell" data-theme={theme}>
       <aside className={mobileMenu ? 'sidebar sidebar-open' : 'sidebar'}>
