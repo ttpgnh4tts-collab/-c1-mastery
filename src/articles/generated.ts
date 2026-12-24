@@ -5420,26 +5420,26 @@ const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] 
  const questions = [
   {
    q:'Welche Aussage beschreibt den thematischen Schwerpunkt des Artikels am treffendsten?',
-   options:[spec.focus, spec.benefit, spec.risk, spec.outlook],
+   options:[spec.focus, spec.mechanism, spec.example, spec.response],
    answer:0,
    why:'Diese Aussage formuliert den Schwerpunkt, der im ersten Abschnitt eingeführt und im weiteren Verlauf eingeordnet wird.'
   },
   {
    q:'Welche mögliche positive Entwicklung wird im Text ausdrücklich genannt?',
-   options:[spec.risk, spec.mechanism, spec.benefit, spec.outlook],
+   options:[spec.focus, spec.mechanism, spec.benefit, spec.outlook],
    answer:2,
    why:'Der Abschnitt zu den Chancen erläutert diesen möglichen Nutzen und nennt zugleich Bedingungen für seine Verwirklichung.'
   },
   {
    q:'Welches Risiko beziehungsweise welcher Zielkonflikt wird im Artikel hervorgehoben?',
-   options:[spec.benefit, spec.outlook, spec.response, spec.risk],
+   options:[spec.focus, spec.benefit, spec.mechanism, spec.risk],
    answer:3,
    why:'Der Abschnitt zu Grenzen und Risiken beschreibt diesen Einwand und ordnet seine möglichen Folgen ein.'
   },
   {
    q:'Welcher Lösungsansatz wird im Artikel vorgeschlagen?',
-   options:[spec.mechanism, spec.risk, spec.response, spec.focus],
-   answer:2,
+   options:[spec.example, spec.outlook, spec.risk, spec.response],
+   answer:3,
    why:'Der Lösungsabschnitt nennt diesen Ansatz und erläutert, welche Zuständigkeiten und Voraussetzungen für die Umsetzung wichtig sind.'
   }
  ];
