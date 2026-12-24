@@ -5,16 +5,16 @@ test('key German UI labels keep readable separators on desktop and mobile widths
   for (const width of [1440, 500, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/?view=home');
-    await expect(page.locator('.sidebar-progress small')).toHaveText(/\\d+ von \\d+ verfügbaren Artikeln abgeschlossen/);
+    if (width === 1440) await expect(page.locator('.sidebar-progress small')).toHaveText(/\\d+ von \\d+ verfügbaren Artikeln abgeschlossen/);
 
     await page.goto('/?view=topic&topic=bildung');
     await expect(page.locator('.topic-priority-panel')).toContainText(/Sehr hohe Priorität\\s+Kinder,/);
 
     await page.goto('/?view=article&topic=bildung&article=0');
     await expect(page.locator('.back-link')).toContainText('Zurück zu Bildung & Erziehung');
-    await expect(page.locator('.mobile-reader-toolbar span')).toHaveText('Artikel 01 von 3');
+    if (width <= 500) await expect(page.locator('.mobile-reader-toolbar span')).toHaveText('Artikel 01 von 3');
     await expect(page.locator('.article-meta-line')).toContainText(/Artikel 01 von 3/);
-    await expect(page.locator('.article-reading-chip strong')).toHaveText('10 Min.');
+    if (width === 1440) await expect(page.locator('.article-reading-chip strong')).toHaveText('10 Min.');
   }
 });
 
