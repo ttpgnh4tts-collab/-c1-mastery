@@ -35,3 +35,18 @@ for (const topic of topics) {
     await expect(introduction).not.toContainText('Eine differenzierte Analyse von');
   });
 }
+
+for (const topic of topics) {
+  test('generated quiz has four distinct choices per question for ' + topic.id, async ({ page }) => {
+    await page.goto('/?view=article&topic=' + topic.id + '&article=0');
+    const cards = page.locator('#quiz .quiz-card');
+    expect(await cards.count()).toBeGreaterThanOrEqual(4);
+    for (let questionIndex = 0; questionIndex < await cards.count(); questionIndex += 1) {
+      const choices = cards.nth(questionIndex).locator('label span');
+      await expect(choices).toHaveCount(4);
+      const texts = (await choices.allTextContents()).map(value => value.trim());
+      expect(new Set(texts).size, topic.id + ' question ' + (questionIndex + 1)).toBe(4);
+      expect(texts.every(Boolean), topic.id + ' question ' + (questionIndex + 1)).toBeTruthy();
+    }
+  });
+}
