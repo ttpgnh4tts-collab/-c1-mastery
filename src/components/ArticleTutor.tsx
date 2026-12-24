@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { BookOpen, ChevronDown, LoaderCircle, Send, Sparkles } from 'lucide-react';
 import { askAi } from '../lib/ai';
+import { AIAnswer } from './AIAnswer';
 
 type ArticleTutorProps = {
   title: string;
@@ -95,7 +96,7 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
             </div>
           </form>
           {error && <p className="article-tutor-error" role="alert">{error}</p>}
-          {answer && <div className="article-tutor-answer" aria-live="polite"><strong>Antwort des Tutors</strong><p dir="auto">{answer}</p></div>}
+          {answer && <div className="article-tutor-answer"><strong>Antwort des Tutors</strong><AIAnswer answer={answer} label="Antwort des Tutors" /></div>}
       </div>
     </section>
   );
