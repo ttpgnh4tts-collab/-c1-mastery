@@ -14,17 +14,17 @@ import { ArticleTutor } from './components/ArticleTutor';
 import { languageItems } from './data/languageItems';
 import { languageExercises } from './data/languageExercises';
 
-type View = 'home' | 'library' | 'topic' | 'article' | 'words' | 'language';
+type View = 'home' | 'library' | 'topic' | 'article' | 'words' | 'language' | 'about' | 'privacy';
 type Theme = 'light' | 'dark';
 type AppRoute =
-  | { view: 'home' | 'library' | 'words' | 'language' }
+  | { view: 'home' | 'library' | 'words' | 'language' | 'about' | 'privacy' }
   | { view: 'topic'; topicId: string }
   | { view: 'article'; topicId: string; articleIndex: number };
 
 function routeFromUrl(fallback: AppRoute): AppRoute {
   const params = new URLSearchParams(window.location.search);
   const view = params.get('view');
-  if (view === 'home' || view === 'library' || view === 'words' || view === 'language') return { view };
+  if (view === 'home' || view === 'library' || view === 'words' || view === 'language' || view === 'about' || view === 'privacy') return { view };
   if (view === 'topic') {
     const topicId = params.get('topic') || '';
     if (topics.some(topic => topic.id === topicId)) return { view: 'topic', topicId };
@@ -486,6 +486,8 @@ export default function App() {
     : view === 'library' ? 'Themenbibliothek'
     : view === 'words' ? 'Mein Wortschatz'
     : view === 'language' ? 'Redemittel & Grammatik'
+    : view === 'about' ? 'Über C1 Mastery'
+    : view === 'privacy' ? 'Datenschutz & Transparenz'
     : view === 'article' ? 'Leseeinheit'
     : active.title;
 
@@ -829,9 +831,44 @@ export default function App() {
               ) : <div className="words-empty-state"><Bookmark /><h2>Dein Wortschatz beginnt hier</h2><p>Markiere ein Wort in einem Artikel und speichere es. Es erscheint anschließend hier – mit Bedeutung und Beispielen, sofern diese im Artikel hinterlegt sind.</p><button className="button-primary" onClick={() => navigateTo({ view: 'library' })}>Artikel entdecken <ArrowRight /></button></div>}
             </>
           )}
+
+          {view === 'about' && (
+            <section className="page-intro trust-page">
+              <span className="eyebrow">ÜBER DIE PLATTFORM</span>
+              <h1>C1 Mastery</h1>
+              <p>Ein Lernraum für anspruchsvolle deutsche Texte, präzisen Wortschatz und selbstständiges Lernen auf C1-Niveau.</p>
+              <div className="reference-panel">
+                <h2>Was du hier findest</h2>
+                <p>Redaktionell strukturierte Lesetexte, interaktive Wortanalysen, arabische Satzübersetzungen, Verständnisfragen und eine KI-Lernbegleitung zum jeweiligen Artikel.</p>
+                <h2>Unser Lernansatz</h2>
+                <p>Sprache wird im Zusammenhang gelernt: durch Lesen, das Erkennen sprachlicher Muster, aktives Abrufen und die eigene Formulierung von Argumenten.</p>
+                <h2>Transparenz</h2>
+                <p>KI-Antworten sind Lernhilfen und können Fehler enthalten. Prüfe wichtige sprachliche oder sachliche Aussagen anhand verlässlicher Quellen.</p>
+                <button className="button-primary" onClick={() => navigateTo({ view: 'library' })}>Themen entdecken <ArrowRight /></button>
+              </div>
+            </section>
+          )}
+
+          {view === 'privacy' && (
+            <section className="page-intro trust-page">
+              <span className="eyebrow">DATENSCHUTZ & TRANSPARENZ</span>
+              <h1>Wie die Plattform mit Daten umgeht</h1>
+              <p>Diese Übersicht beschreibt die im aktuellen Anwendungscode erkennbaren Datenflüsse. Sie ersetzt keine vollständige Datenschutzerklärung.</p>
+              <div className="reference-panel">
+                <h2>Speicherung auf deinem Gerät</h2>
+                <p>Lernfortschritt, gespeicherte Wörter, Lesezeichen, Wiederholungsstände und die gewählte Darstellung werden im lokalen Browserspeicher dieses Geräts abgelegt. Diese Daten werden für die Lernfunktionen verwendet.</p>
+                <h2>KI-Lernbegleitung</h2>
+                <p>Wenn du eine Frage an die KI-Lernbegleitung oder eine KI-Worterklärung sendest, werden deine Eingabe und der für die Antwort benötigte Lernkontext an den konfigurierten KI-Dienst übermittelt. Sende keine Passwörter oder unnötigen persönlichen Angaben.</p>
+                <h2>Deine Kontrolle</h2>
+                <p>Lokale Browserdaten können über die Website-Daten bzw. den Speicher deines Browsers gelöscht werden. Dadurch kann auch dein gespeicherter Lernfortschritt verloren gehen.</p>
+                <h2>Offene Angaben vor Veröffentlichung</h2>
+                <p>Verantwortliche Stelle, ladungsfähige Anschrift, Kontakt für Datenschutzanfragen, konkrete Rechtsgrundlagen, Aufbewahrungsfristen und vollständige Angaben zu eingesetzten Dienstleistern müssen vom Betreiber ergänzt und rechtlich geprüft werden. Diese Seite behauptet nicht, dass diese Prüfung bereits erfolgt ist.</p>
+              </div>
+            </section>
+          )}
         </main>
 
-        <footer className="app-footer"><span>© 2026 C1 MASTERY</span><span>MIT SYSTEM ZU SICHEREM C1-DEUTSCH</span></footer>
+        <footer className="app-footer"><span>© 2026 C1 MASTERY</span><nav aria-label="Informationen zur Plattform"><button type="button" onClick={() => navigateTo({ view: 'about' })}>Über C1 Mastery</button><button type="button" onClick={() => navigateTo({ view: 'privacy' })}>Datenschutz</button></nav><span>MIT SYSTEM ZU SICHEREM C1-DEUTSCH</span></footer>
       </div>
     </div>
   );
