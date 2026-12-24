@@ -1994,3 +1994,29 @@ html[data-theme="dark"] .reference-welcome p { color: #edf2e9; }
 html[data-theme="dark"] .article-tutor-copy small,
 html[data-theme="dark"] .article-tutor-context,
 html[data-theme="dark"] .article-tutor-submit-row small { color: #b8c5b0; }
+
+/* P0 polish: direct-entry context and a purposeful first-session dashboard state. */
+.direct-link-context{display:flex;align-items:center;gap:18px;margin:0 0 22px;padding:15px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:13px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.direct-link-context>div{display:grid;gap:4px;flex:1;min-width:0}
+.direct-link-context strong{font:700 12px Manrope,sans-serif;color:var(--text)}
+.direct-link-context span{font-size:12px;line-height:1.55;color:var(--text-soft)}
+.direct-link-context .text-link{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.direct-link-context .text-link svg{width:15px;height:15px}
+.direct-link-dismiss{flex:0 0 auto}
+.direct-link-dismiss svg{width:16px;height:16px}
+.continue-panel-empty .continue-empty-state{display:flex;align-items:center;gap:22px;margin-top:14px;padding:18px 20px;border-radius:15px;background:var(--surface-soft)}
+.continue-empty-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;background:var(--accent-soft);color:var(--accent)}
+.continue-empty-mark svg{width:25px;height:25px}
+.continue-empty-state .continue-details h3{max-width:620px}
+.continue-empty-state .continue-details p{max-width:660px}
+.continue-empty-state .button-primary{margin-top:3px}
+.topic-hero-photo[hidden]{display:none}
+@media(max-width:620px){
+  .direct-link-context{align-items:flex-start;flex-wrap:wrap;gap:10px;padding:13px}
+  .direct-link-context>div{flex-basis:calc(100% - 28px)}
+  .direct-link-context .text-link{margin-left:0}
+  .direct-link-context .direct-link-dismiss{margin-left:auto}
+  .continue-panel-empty .continue-empty-state{align-items:flex-start;gap:13px;padding:15px}
+  .continue-empty-mark{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+  .continue-empty-state .continue-details h3{font-size:21px}
+}
