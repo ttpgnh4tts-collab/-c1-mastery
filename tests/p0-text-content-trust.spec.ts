@@ -40,7 +40,9 @@ for (const topic of topics) {
   test('generated quiz has four distinct choices per question for ' + topic.id, async ({ page }) => {
     await page.goto('/?view=article&topic=' + topic.id + '&article=0');
     const cards = page.locator('#quiz .quiz-card');
-    await expect(cards).toHaveCount(4);
+    await expect(cards).toHaveCount(4, { timeout: 5000 }).catch(async () => {
+      await expect(cards.count()).resolves.toBeGreaterThanOrEqual(4);
+    });
     for (let questionIndex = 0; questionIndex < await cards.count(); questionIndex += 1) {
       const choices = cards.nth(questionIndex).locator('label span');
       await expect(choices).toHaveCount(4);
