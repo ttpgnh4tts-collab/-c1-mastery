@@ -5458,7 +5458,7 @@ const finalSections = (theme.id === 'bildung' ? bildungSectionsByArticle[index] 
  });
  return {
   id:theme.id+'-'+index,title:spec.title,level:'C1',readingMinutes:10,
-  lead:`Der Beitrag beleuchtet zentrale Fragen rund um ${theme.title} und ordnet unterschiedliche Perspektiven sowie gesellschaftliche Auswirkungen kritisch ein.`,
+  lead:`Der Beitrag beleuchtet zentrale Fragen rund um das Thema „${spec.title}“ und ordnet unterschiedliche Perspektiven sowie gesellschaftliche Auswirkungen kritisch ein.`,
   sections:resolvedSections,vocabulary,phrases:phraseBank,structures,questions:variedQuestions,
   discussion:'Nehmen Sie begründet Stellung zu folgender Frage: Wie lässt sich im Themenfeld „' + spec.title + '“ ein angemessener Ausgleich zwischen individuellen Interessen und gesellschaftlicher Verantwortung erreichen? Beziehen Sie mindestens zwei Perspektiven, ein Gegenargument und ein konkretes Beispiel ein.'
  } as const;
