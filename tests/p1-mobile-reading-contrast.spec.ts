@@ -29,12 +29,14 @@ test('article reading surface uses comfortable line spacing and WCAG-compliant s
   });
   expect(lineHeightRatio).toBeCloseTo(1.35, 2);
 
-  const secondary = page.locator('.article-meta-line').first();
-  const contrastRatio = await secondary.evaluate(element => {
-    const card = element.closest('.reading-card');
-    if (!card) throw new Error('Article metadata is not inside the reading surface');
+  // The metadata row is above and outside .reading-card. Its visible text
+  // sits in individual .article-meta-line chips, so measure each chip against
+  // its own computed background rather than assuming a card ancestor.
+  const metadataChips = page.locator('.article-meta-line span');
+  await expect(metadataChips.first()).toBeVisible();
+  const minimumContrast = await metadataChips.evaluateAll(elements => {
     const parseRgb = (value: string) => {
-      const match = value.match(/[\d.]+/g);
+      const match = value.match(/[\\d.]+/g);
       if (!match || match.length < 3) throw new Error(`Cannot parse computed color: ${value}`);
       return match.slice(0, 3).map(Number);
     };
@@ -45,13 +47,16 @@ test('article reading surface uses comfortable line spacing and WCAG-compliant s
       });
       return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
     };
-    const foreground = luminance(parseRgb(getComputedStyle(element).color));
-    const background = luminance(parseRgb(getComputedStyle(card).backgroundColor));
-    const lighter = Math.max(foreground, background);
-    const darker = Math.min(foreground, background);
-    return (lighter + 0.05) / (darker + 0.05);
+    return Math.min(...elements.map(element => {
+      const styles = getComputedStyle(element);
+      const foreground = luminance(parseRgb(styles.color));
+      const background = luminance(parseRgb(styles.backgroundColor));
+      const lighter = Math.max(foreground, background);
+      const darker = Math.min(foreground, background);
+      return (lighter + 0.05) / (darker + 0.05);
+    }));
   });
-  expect(contrastRatio).toBeGreaterThanOrEqual(4.5);
+  expect(minimumContrast).toBeGreaterThanOrEqual(4.5);
 });
 
 test('mobile article reading remains single-column and keeps the reader tabs usable', async ({ page }) => {
