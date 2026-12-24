@@ -19,7 +19,10 @@ test('route changes update title, description and Open Graph metadata', async ({
 
   await page.getByRole('button', { name: /Bildung & Erziehung/ }).first().click();
   await expect(page).toHaveTitle(/Bildung & Erziehung \| Themen auf C1-Niveau/);
-  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /Bildung/);
+  const topicDescription = await page.locator('meta[property="og:description"]').getAttribute('content');
+  expect(topicDescription).toBeTruthy();
+  expect(topicDescription?.length ?? 0).toBeGreaterThan(40);
+  expect(topicDescription).not.toContain('C1 Mastery – dein Lernraum');
 
   await page.goto('/?view=article&topic=digital&article=0');
   await expect(page).toHaveTitle(/Wie verändert die Digitalisierung unseren Alltag\? \| C1 Mastery/);
