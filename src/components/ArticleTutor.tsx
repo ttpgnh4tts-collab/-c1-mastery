@@ -82,6 +82,8 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
               value={question}
               onChange={event => setQuestion(event.target.value)}
               maxLength={1200}
+              lang={language}
+              dir={language === 'ar' ? 'rtl' : 'ltr'}
               rows={3}
               placeholder="Zum Beispiel: Welche These vertritt der Autor im zweiten Abschnitt?"
               required
@@ -95,7 +97,7 @@ export function ArticleTutor({ title, lead, articleText }: ArticleTutorProps) {
             </div>
           </form>
           {error && <p className="article-tutor-error" role="alert">{error}</p>}
-          {answer && <div className="article-tutor-answer" aria-live="polite"><strong>Antwort des Tutors</strong><p dir="auto">{answer}</p></div>}
+          {answer && <div className="article-tutor-answer" aria-live="polite"><strong>Antwort des Tutors</strong><p lang={language} dir="auto">{answer}</p></div>}
       </div>
     </section>
   );
