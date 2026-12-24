@@ -1,4 +1,4 @@
-import{useEffect,useRef,useState}from'react';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
+import{useEffect,useId,useRef,useState}from'react';import{Bookmark,Volume2,X,Sparkles}from'lucide-react';import{askAi}from'../lib/ai';
 type Entry={lemma:string;type:string;meaning:string;gender?:string;plural?:string;genitive?:string;preposition?:string;case?:string;collocations?:string[];infinitive?:string;praesens?:string;praesensConjugation?:string;praeteritum?:string;perfekt?:string;partizip?:string;example?:string;exampleTranslation?:string;note?:string};
 const lexicon:Record<string,Entry>={
 'die':{lemma:'der / die / das',type:'bestimmter Artikel',meaning:'أداة تعريف؛ يتحدد معناها حسب جنس الاسم وحالته الإعرابية.'},
@@ -1429,6 +1429,8 @@ export function InteractiveSentence({
   onSave: (w: string) => void;
   vocabulary?: readonly ArticleVocabularyItem[];
 }) {
+  const popoverId = useId();
+  const translationId = useId();
   const [active, setActive] = useState<string | null>(null);
   const [showTranslation, setShowTranslation] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -1565,12 +1567,15 @@ export function InteractiveSentence({
 
   return (
     <div className="interactive-sentence">
-      <p className="interactive-text">
+      <p className="interactive-text" lang="de" dir="ltr">
         {tokens.map((part, index) =>
           /^[\p{L}ÄÖÜäöüß]+(?:[-'][\p{L}ÄÖÜäöüß]+)*$/u.test(part)
             ? <button type="button"
                 key={index}
                 className={'word-token ' + (saved.includes(part) ? 'word-saved' : '')}
+                aria-label={`Wort ${part} analysieren`}
+                aria-expanded={active === part}
+                aria-controls={popoverId}
                 onClick={() => {
                   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
                   setIsSpeaking(false);
@@ -1591,16 +1596,16 @@ export function InteractiveSentence({
         )}
       </p>
       {translation && <>
-        <button type="button" className="translation-toggle" onClick={() => setShowTranslation(value => !value)}>
+        <button type="button" className="translation-toggle" aria-expanded={showTranslation} aria-controls={translationId} onClick={() => setShowTranslation(value => !value)}>
           {showTranslation ? 'إخفاء الترجمة' : 'ترجمة الجملة'}
         </button>
-        {showTranslation && <p className="sentence-translation" dir="rtl">{translation}</p>}
+        {showTranslation && <p id={translationId} className="sentence-translation" lang="ar" dir="rtl">{translation}</p>}
       </>}
-      {active && entry && <div className="word-popover">
-        <button type="button" className="word-close" onClick={() => { aiController.current?.abort(); aiController.current = null; setIsAiExplaining(false); setActive(null); }}><X /></button>
+      {active && entry && <div id={popoverId} className="word-popover" role="dialog" aria-label={`Wortanalyse: ${active}`} dir="auto">
+        <button type="button" className="word-close" aria-label="Wortanalyse schließen" onClick={() => { aiController.current?.abort(); aiController.current = null; setIsAiExplaining(false); setActive(null); }}><X /></button>
         <small>WORTANALYSE</small>
         <div className="word-title-row">
-          <h3>{active}</h3>
+          <h3 id={`${popoverId}-title`} lang="de" dir="ltr">{active}</h3>
           <button
             type="button"
             className={'speak-word ' + (isSpeaking ? 'speaking' : '')}
