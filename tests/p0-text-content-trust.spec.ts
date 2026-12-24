@@ -21,9 +21,17 @@ test('key German UI labels keep readable separators on desktop and mobile widths
 for (const topic of topics) {
   test('generated article intro is grammatical for ' + topic.id, async ({ page }) => {
     await page.goto('/?view=article&topic=' + topic.id + '&article=0');
-    await expect(page.locator('.article-heading p')).toHaveText(
-      /^Der Beitrag beleuchtet zentrale Fragen rund um das Thema „.+“ und ordnet unterschiedliche Perspektiven sowie gesellschaftliche Auswirkungen kritisch ein\.$/,
-    );
-    await expect(page.locator('.article-heading p')).not.toContainText('Eine differenzierte Analyse von');
+    const introduction = page.locator('.article-heading p');
+    if (topic.id === 'digital') {
+      // This topic has a hand-authored introduction and must retain its specific wording.
+      await expect(introduction).toHaveText(
+        'Digitale Technologien erleichtern zahlreiche Abläufe – zugleich verändern sie, wie wir arbeiten, lernen, kommunizieren und am gesellschaftlichen Leben teilnehmen.',
+      );
+    } else {
+      await expect(introduction).toHaveText(
+        /^Der Beitrag beleuchtet zentrale Fragen rund um das Thema „.+“ und ordnet unterschiedliche Perspektiven sowie gesellschaftliche Auswirkungen kritisch ein\.$/,
+      );
+    }
+    await expect(introduction).not.toContainText('Eine differenzierte Analyse von');
   });
 }
