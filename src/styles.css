@@ -1994,3 +1994,17 @@ html[data-theme="dark"] .reference-welcome p { color: #edf2e9; }
 html[data-theme="dark"] .article-tutor-copy small,
 html[data-theme="dark"] .article-tutor-context,
 html[data-theme="dark"] .article-tutor-submit-row small { color: #b8c5b0; }
+
+
+/* Trust pages and footer navigation */
+.app-footer nav{display:flex;align-items:center;gap:14px}
+.app-footer nav button{border:0;background:transparent;padding:4px 0;color:var(--muted-strong);font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.app-footer nav button:hover{color:var(--accent)}
+.trust-page{max-width:900px;margin:0 auto}
+.trust-page>p{max-width:760px;line-height:1.8;color:var(--muted-strong)}
+.trust-page .reference-panel{margin-top:24px;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.trust-page .reference-panel h2{margin:24px 0 8px;font:700 18px Manrope;color:var(--text)}
+.trust-page .reference-panel h2:first-child{margin-top:0}
+.trust-page .reference-panel p{max-width:75ch;color:var(--muted-strong);font-size:13px;line-height:1.8}
+.app-footer nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media(max-width:680px){.app-footer{flex-wrap:wrap;gap:10px}.app-footer nav{order:3;width:100%;justify-content:center;padding-top:8px;border-top:1px solid var(--line)}.trust-page .reference-panel{padding:20px}}
