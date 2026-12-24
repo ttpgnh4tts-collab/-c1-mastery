@@ -520,7 +520,7 @@ export default function App() {
           <div className="progress-orbit" style={{ background: `conic-gradient(var(--accent) ${completion * 3.6}deg, var(--line) 0deg)` }}><span>{completion}%</span></div>
           <div><strong>Dein Lernziel</strong><p>Schritt für Schritt zu sicherem C1-Deutsch.</p></div>
           <div className="progress-track"><i style={{ width: completion + '%' }} /></div>
-          <small>{completedAvailableArticles} von {availableArticles} verfügbaren Artikeln abgeschlossen</small>
+          <small>{completedAvailableArticles}{' von '}{availableArticles}{' verfügbaren Artikeln abgeschlossen'}</small>
         </div>
 
         <div className="sidebar-footer">
@@ -621,7 +621,7 @@ export default function App() {
                       <li><span className="task-check">{exerciseStats.attempts > 0 ? '✓' : ''}</span>Redemittel-Übung abgeschlossen</li>
                     </ul>
                   </section>
-                  <section className="reference-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{completion}%</strong><div><i style={{width: completion + '%'}} /></div><small>{completedAvailableArticles} Artikel abgeschlossen</small></section>
+                  <section className="reference-mini-progress"><span>DEIN FORTSCHRITT</span><strong>{completion}%</strong><div><i style={{width: completion + '%'}} /></div><small>{completedAvailableArticles}{' Artikel abgeschlossen'}</small></section>
                 </aside>
               </div>
             </div>
@@ -652,7 +652,7 @@ export default function App() {
                 <div className="topic-hero-icon">{topicIcon(active)}</div>
                 <span className="eyebrow">THEMENBEREICH / C1</span>
                 <h1>{active.title}</h1><p>{active.desc}</p>
-                <div className={'topic-priority-panel ' + (active.priority === 'Sehr hoch' ? 'priority-very-high' : active.priority === 'Hoch' ? 'priority-high' : 'priority-medium')}><strong>{active.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : active.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität'}</strong><span>{active.priorityNote}</span></div>
+                <div className={'topic-priority-panel ' + (active.priority === 'Sehr hoch' ? 'priority-very-high' : active.priority === 'Hoch' ? 'priority-high' : 'priority-medium')}><strong>{active.priority === 'Sehr hoch' ? 'Sehr hohe Priorität' : active.priority === 'Hoch' ? 'Hohe Priorität' : 'Mittlere Priorität'}</strong>{' '}<span>{active.priorityNote}</span></div>
                 <div className="topic-meta"><span><BookOpen /> {active.articles.length} Artikel</span><span><GraduationCap /> Niveau C1</span><span><Clock3 /> ca. 30–50 Min.</span></div>
                 <div className="topic-progress-line"><span style={{ width: Math.min(100, done.filter(id => id.startsWith(active.id)).length / active.articles.length * 100) + '%' }} /></div>
               </section>
@@ -680,7 +680,7 @@ export default function App() {
             <>
               <div className="mobile-reader-toolbar">
                 <button type="button" onClick={() => goBack({ view: 'topic', topicId: active.id })} aria-label="Zurück"><ChevronRight className="reader-back-icon" /></button>
-                <span>Artikel {articleIndex + 1} / {active.articles.length}</span>
+                <span>{'Artikel '}{String(articleIndex + 1).padStart(2, '0')}{' von '}{active.articles.length}</span>
                 <button type="button" onClick={() => setWords(previous => previous.includes(currentArticle.vocabulary[0]?.word || '') ? previous : [...previous, ...(currentArticle.vocabulary[0] ? [currentArticle.vocabulary[0].word] : [])])} aria-label="Wort speichern"><Bookmark /></button>
               </div>
               <nav className="mobile-reader-tabs" aria-label="Artikel-Navigation">
@@ -688,12 +688,12 @@ export default function App() {
                 <button onClick={() => navigateTo({view:'words'})}><Library /><span>Wörter</span></button>
                 <button onClick={() => document.getElementById('quiz')?.scrollIntoView({behavior:'smooth'})}><Check /><span>Übungen</span></button>
                 <button onClick={() => document.getElementById('discussion')?.scrollIntoView({behavior:'smooth'})}><Bookmark /><span>Notizen</span></button>
-              </nav><button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu {active.title}</button>
+              </nav><button className="back-link" onClick={() => goBack({ view: 'topic', topicId: active.id })}>← Zurück zu{' '}{active.title}</button>
               <section className="article-heading">
                 <div><span className="eyebrow">LESEVERSTEHEN / {active.title.toUpperCase()} / C1</span><h1>{currentArticle.title}</h1><p>{currentArticle.lead}</p></div>
-                <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes} Min.</strong><small>LESEDAUER</small></span></div>
+                <div className="article-reading-chip"><BookOpen /><span><strong>{currentArticle.readingMinutes}{' Min.'}</strong><small>LESEDAUER</small></span></div>
               </section>
-              <div className="article-meta-line"><span><GraduationCap /> C1-Niveau</span><span><Clock3 /> {currentArticle.readingMinutes} Minuten</span><span><BookOpen /> Artikel 0{articleIndex + 1} von {active.articles.length}</span></div>
+              <div className="article-meta-line"><span><GraduationCap /> C1-Niveau</span><span><Clock3 /> {currentArticle.readingMinutes}{' Minuten'}</span><span><BookOpen />{' Artikel '}{String(articleIndex + 1).padStart(2, '0')}{' von '}{active.articles.length}</span></div>
               <ArticleTutor key={currentArticle.id} title={currentArticle.title} lead={currentArticle.lead} articleText={articleTutorContext} />
               <div className="reading-layout">
                 <article className="reading-card">
@@ -726,7 +726,7 @@ export default function App() {
               </div>
 
               <section id="vocab" className="learning-section"><span className="eyebrow">01 / WORTSCHATZ</span><h2>C1-Wortschatz</h2><p className="section-description">Lerne neue Wörter im Kontext – mit Bedeutung und Beispielen.</p>
-                <div className="vocabulary-table">{(currentArticle.vocabulary as VocabularyDetail[]).map((item, index) => <div className="vocabulary-row" key={item.word}><div className="vocab-number">{String(index + 1).padStart(2, '0')}</div><div className="vocab-main"><strong>{item.word}</strong><small>{item.type}</small></div><div className="vocab-definition"><span>{item.meaning}</span><p>{item.example}</p><small>{item.translation}</small>{(item.genitive || item.plural || item.verbForms || item.preposition || item.collocations?.length) && <div className="vocab-grammar"><strong>Grammatik & Gebrauch</strong>{item.genitive && <span>Genitiv: {item.genitive}</span>}{item.plural && <span>Plural: {item.plural}</span>}{item.verbForms && <span>Formen: {item.verbForms}</span>}{item.preposition && <span>Präposition: {item.preposition}{item.case ? ` + ${item.case}` : ''}</span>}{item.collocations?.length ? <span>Typische Verbindungen: {item.collocations.join(' · ')}</span> : null}</div>}</div><button className={words.includes(item.word) ? 'bookmark-button saved' : 'bookmark-button'} aria-label="Wort speichern" onClick={() => setWords(previous => previous.includes(item.word) ? previous.filter(word => word !== item.word) : [...previous, item.word])}><Bookmark fill={words.includes(item.word) ? 'currentColor' : 'none'} /></button></div>)}</div>
+                <div className="vocabulary-table">{(currentArticle.vocabulary as VocabularyDetail[]).map((item, index) => <div className="vocabulary-row" key={item.word}><div className="vocab-number">{String(index + 1).padStart(2, '0')}</div><div className="vocab-main"><strong>{item.word}</strong><small>{item.type}</small></div><div className="vocab-definition"><span>{item.meaning}</span><p>{item.example}</p><small>{item.translation}</small>{(item.genitive || item.plural || item.verbForms || item.preposition || item.collocations?.length) && <div className="vocab-grammar"><strong>Grammatik & Gebrauch</strong>{item.genitive && <span>{'Genitiv: '}{item.genitive}</span>}{item.plural && <span>Plural: {item.plural}</span>}{item.verbForms && <span>Formen: {item.verbForms}</span>}{item.preposition && <span>Präposition: {item.preposition}{item.case ? ` + ${item.case}` : ''}</span>}{item.collocations?.length ? <span>Typische Verbindungen: {item.collocations.join(' · ')}</span> : null}</div>}</div><button className={words.includes(item.word) ? 'bookmark-button saved' : 'bookmark-button'} aria-label="Wort speichern" onClick={() => setWords(previous => previous.includes(item.word) ? previous.filter(word => word !== item.word) : [...previous, item.word])}><Bookmark fill={words.includes(item.word) ? 'currentColor' : 'none'} /></button></div>)}</div>
               </section>
 
               <section id="phrases" className="learning-section"><span className="eyebrow">02 / AUSDRUCK</span><h2>Redemittel & C1-Ausdrücke</h2><div className="phrase-grid">{currentArticle.phrases.map((phrase, index) => <div className="phrase-card" key={phrase.phrase}><span>0{index + 1}</span><strong>{phrase.phrase}</strong><p>{phrase.meaning}</p><small>{phrase.use}</small></div>)}</div></section>
