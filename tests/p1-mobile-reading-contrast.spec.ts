@@ -36,7 +36,7 @@ test('article reading surface uses comfortable line spacing and WCAG-compliant s
   await expect(metadataChips.first()).toBeVisible();
   const minimumContrast = await metadataChips.evaluateAll(elements => {
     const parseRgb = (value: string) => {
-      const match = value.match(/[\\d.]+/g);
+      const match = value.match(/[\d.]+/g);
       if (!match || match.length < 3) throw new Error(`Cannot parse computed color: ${value}`);
       return match.slice(0, 3).map(Number);
     };
