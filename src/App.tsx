@@ -166,7 +166,7 @@ const topicImages: Record<string, string> = {
   psyche: 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=85',
   familie: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=85',
   gesellschaft: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85',
-  migration: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85',
+  migration: '/images/hero-germany.svg',
   politik: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=85',
   wirtschaft: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85',
   medien: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=85',
@@ -180,7 +180,7 @@ const topicImages: Record<string, string> = {
   reisen: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85',
   tiere: 'https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85'
 };
-const editorialFallbackImage = 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=88';
+const editorialFallbackImage = '/images/hero-germany.svg';
 
 function topicIcon(topic: Topic) {
   const icons: Record<string, ReactNode> = {
@@ -211,6 +211,11 @@ export default function App() {
     } catch { return []; }
   });
   const [view, setView] = useState<View>(initialRoute.view);
+  const [showDirectLinkContext, setShowDirectLinkContext] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedView = params.get('view');
+    return (requestedView === 'topic' || requestedView === 'article') && initialRoute.view === requestedView;
+  });
   const [active, setActive] = useState<Topic>(
     topics.find(topic => topic.id === ('topicId' in initialRoute ? initialRoute.topicId : '')) ||
     topics.find(topic => topic.id === initialProgress.lastOpenedArticle?.topicId) || topics[0]
@@ -422,6 +427,7 @@ export default function App() {
         nextUrl
       );
     }
+    setShowDirectLinkContext(false);
     applyRoute(route);
   };
 
@@ -552,6 +558,16 @@ export default function App() {
         </header>
 
         <main className="page-content">
+          {showDirectLinkContext && (view === 'topic' || view === 'article') && (
+            <aside className="direct-link-context" aria-label="Direkter Einstieg">
+              <div>
+                <strong>Direkter Einstieg</strong>
+                <span>Du bist direkt bei {view === 'article' ? 'einem Artikel' : 'einem Themenbereich'} gelandet. In der Bibliothek findest du alle weiteren C1-Themen.</span>
+              </div>
+              <button type="button" className="text-link" onClick={() => navigateTo({ view: 'library' })}>Zur Bibliothek <ArrowRight /></button>
+              <button type="button" className="direct-link-dismiss icon-button" aria-label="Hinweis schließen" onClick={() => setShowDirectLinkContext(false)}><X /></button>
+            </aside>
+          )}
           {view === 'home' && (
             <div className="reference-dashboard">
               <section className="reference-welcome">
@@ -566,31 +582,42 @@ export default function App() {
 
               <div className="reference-dashboard-grid">
                 <div className="reference-main-column">
-                  <section className="reference-panel continue-panel">
+                  <section className={'reference-panel continue-panel' + (progress.lastOpenedArticle ? '' : ' continue-panel-empty')}>
                     <div className="reference-panel-heading"><h2><span className="heading-icon play-icon">▶</span>Weiterlernen</h2></div>
-                    <div className="continue-content">
-                      <img src="/images/reference-city-card.svg" alt="" />
-                      <div className="continue-details">
-                        <span className="eyebrow">THEMA · C1 LESETRAINING</span>
-                        <h3>{progress.lastOpenedArticle ? (topics.find(t => t.id === progress.lastOpenedArticle?.topicId)?.articles[progress.lastOpenedArticle?.articleIndex || 0] || 'Dein letzter Artikel') : 'Starte deine C1-Reise'}</h3>
-                        <p>{progress.lastOpenedArticle ? 'Setze deine letzte Lerneinheit genau dort fort, wo du aufgehört hast.' : 'Wähle ein Thema und beginne mit deinem ersten anspruchsvollen Artikel.'}</p>
-                        <div className="continue-progress"><b>{progress.lastOpenedArticle ? 'Zuletzt geöffnet' : 'Noch nicht begonnen'}</b></div>
-                        <button className="button-primary" onClick={resumeLearning}>{progress.lastOpenedArticle ? 'Weiterlesen' : 'Jetzt starten'} <ArrowRight /></button>
+                    {progress.lastOpenedArticle ? (
+                      <div className="continue-content">
+                        <img src="/images/reference-city-card.svg" alt="" />
+                        <div className="continue-details">
+                          <span className="eyebrow">THEMA · C1 LESETRAINING</span>
+                          <h3>{topics.find(t => t.id === progress.lastOpenedArticle?.topicId)?.articles[progress.lastOpenedArticle?.articleIndex || 0] || 'Dein letzter Artikel'}</h3>
+                          <p>Setze deine letzte Lerneinheit genau dort fort, wo du aufgehört hast.</p>
+                          <div className="continue-progress"><b>Zuletzt geöffnet</b></div>
+                          <button className="button-primary" onClick={resumeLearning}>Weiterlesen <ArrowRight /></button>
+                        </div>
+                        <button
+                          className={'save-continue icon-button' + (bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? ' is-saved' : '')}
+                          aria-label={bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? 'Lesezeichen entfernen' : 'Artikel als Lesezeichen speichern'}
+                          aria-pressed={bookmarkedArticles.includes(progress.lastOpenedArticle.articleId)}
+                          onClick={() => {
+                            const articleId = progress.lastOpenedArticle?.articleId;
+                            if (!articleId) return;
+                            setBookmarkedArticles(current => current.includes(articleId)
+                              ? current.filter(id => id !== articleId)
+                              : [...current, articleId]);
+                          }}
+                        ><Bookmark fill={bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? 'currentColor' : 'none'} /></button>
                       </div>
-                      <button
-                        className={`save-continue icon-button${progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? ' is-saved' : ''}`}
-                        aria-label={progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? 'Lesezeichen entfernen' : 'Artikel als Lesezeichen speichern'}
-                        aria-pressed={Boolean(progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId))}
-                        disabled={!progress.lastOpenedArticle}
-                        onClick={() => {
-                          const articleId = progress.lastOpenedArticle?.articleId;
-                          if (!articleId) return;
-                          setBookmarkedArticles(current => current.includes(articleId)
-                            ? current.filter(id => id !== articleId)
-                            : [...current, articleId]);
-                        }}
-                      ><Bookmark fill={progress.lastOpenedArticle && bookmarkedArticles.includes(progress.lastOpenedArticle.articleId) ? 'currentColor' : 'none'} /></button>
-                    </div>
+                    ) : (
+                      <div className="continue-empty-state">
+                        <div className="continue-empty-mark" aria-hidden="true"><BookOpen /></div>
+                        <div className="continue-details">
+                          <span className="eyebrow">DEIN NÄCHSTER SCHRITT · C1 LESETRAINING</span>
+                          <h3>Starte mit einem Thema, das dich interessiert.</h3>
+                          <p>Öffne die Themenbibliothek und wähle deinen ersten Artikel. Dein Lernfortschritt erscheint anschließend genau hier.</p>
+                          <button className="button-primary" onClick={() => navigateTo({ view: 'library' })}>Themen entdecken <ArrowRight /></button>
+                        </div>
+                      </div>
+                    )}
                   </section>
 
                   <section className="reference-topics-section">
@@ -648,7 +675,20 @@ export default function App() {
             <>
               <button className="back-link" onClick={() => goBack({ view: 'library' })}>← Zur Themenbibliothek</button>
               <section className="topic-hero topic-hero-editorial">
-                <img className="topic-hero-photo" src={topicImages[active.id] || editorialFallbackImage} alt="" />
+                <img
+                  className="topic-hero-photo"
+                  src={topicImages[active.id] || editorialFallbackImage}
+                  alt=""
+                  onError={event => {
+                    const image = event.currentTarget;
+                    if (image.dataset.fallbackApplied !== 'true' && image.src !== new URL(editorialFallbackImage, window.location.origin).href) {
+                      image.dataset.fallbackApplied = 'true';
+                      image.src = editorialFallbackImage;
+                    } else {
+                      image.hidden = true;
+                    }
+                  }}
+                />
                 <div className="topic-hero-icon">{topicIcon(active)}</div>
                 <span className="eyebrow">THEMENBEREICH / C1</span>
                 <h1>{active.title}</h1><p>{active.desc}</p>
