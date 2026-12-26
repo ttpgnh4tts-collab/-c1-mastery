@@ -14,7 +14,7 @@ test('mobile primary navigation keeps visible labels beneath icons', async ({ pa
   }
 });
 
-test('article reading surface uses comfortable line spacing and WCAG-compliant secondary text contrast', async ({ page }) => {
+test('article reading surface uses comfortable line spacing and measures rendered metadata contrast', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?view=article&topic=digital&article=0');
   const section = page.locator('.reading-section').first();
@@ -29,34 +29,59 @@ test('article reading surface uses comfortable line spacing and WCAG-compliant s
   });
   expect(lineHeightRatio).toBeCloseTo(1.35, 2);
 
-  // The metadata row is above and outside .reading-card. Its visible text
-  // sits in individual .article-meta-line chips, so measure each chip against
-  // its own computed background rather than assuming a card ancestor.
-  const metadataChips = page.locator('.article-meta-line span');
-  await expect(metadataChips.first()).toBeVisible();
-  const minimumContrast = await metadataChips.evaluateAll(elements => {
-    const parseRgb = (value: string) => {
-      const match = value.match(/[\d.]+/g);
-      if (!match || match.length < 3) throw new Error(`Cannot parse computed color: ${value}`);
-      return match.slice(0, 3).map(Number);
-    };
-    const luminance = (rgb: number[]) => {
-      const channels = rgb.map(channel => {
-        const value = channel / 255;
-        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-      });
-      return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-    };
-    return Math.min(...elements.map(element => {
-      const styles = getComputedStyle(element);
-      const foreground = luminance(parseRgb(styles.color));
-      const background = luminance(parseRgb(styles.backgroundColor));
-      const lighter = Math.max(foreground, background);
-      const darker = Math.min(foreground, background);
-      return (lighter + 0.05) / (darker + 0.05);
-    }));
-  });
-  expect(minimumContrast).toBeGreaterThanOrEqual(4.5);
+  // Metadata is outside .reading-card. Compute its effective background by
+  // alpha-compositing every ancestor background, rather than treating a
+  // transparent chip background as opaque black.
+  for (const width of [1440, 500, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const metadataChips = page.locator('.article-meta-line span');
+    await expect(metadataChips.first()).toBeVisible();
+    const minimumContrast = await metadataChips.evaluateAll(elements => {
+      const parseColor = (value: string) => {
+        const match = value.match(/[\d.]+/g);
+        if (!match || match.length < 3) throw new Error(`Cannot parse computed color: ${value}`);
+        return {
+          rgb: match.slice(0, 3).map(Number),
+          alpha: match.length >= 4 ? Number(match[3]) : 1,
+        };
+      };
+      const composite = (foreground: number[], background: number[], alpha: number) =>
+        foreground.map((channel, index) => channel * alpha + background[index] * (1 - alpha));
+      const luminance = (rgb: number[]) => {
+        const channels = rgb.map(channel => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+      };
+      const contrast = (a: number[], b: number[]) => {
+        const lighter = Math.max(luminance(a), luminance(b));
+        const darker = Math.min(luminance(a), luminance(b));
+        return (lighter + 0.05) / (darker + 0.05);
+      };
+
+      return Math.min(...elements.map(element => {
+        const ancestry: Element[] = [];
+        let current: Element | null = element;
+        while (current) {
+          ancestry.unshift(current);
+          current = current.parentElement;
+        }
+
+        // CSS canvas defaults to white when no ancestor paints a background.
+        let background = [255, 255, 255];
+        for (const ancestor of ancestry) {
+          const layer = parseColor(getComputedStyle(ancestor).backgroundColor);
+          background = composite(layer.rgb, background, layer.alpha);
+        }
+
+        const foreground = parseColor(getComputedStyle(element).color);
+        const renderedForeground = composite(foreground.rgb, background, foreground.alpha);
+        return contrast(renderedForeground, background);
+      }));
+    });
+    expect(minimumContrast, `Metadata contrast at viewport width ${width}px`).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test('mobile article reading remains single-column and keeps the reader tabs usable', async ({ page }) => {
