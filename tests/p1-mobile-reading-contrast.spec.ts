@@ -32,9 +32,11 @@ test('article reading surface uses comfortable line spacing and measures rendere
   // Metadata is outside .reading-card. Compute its effective background by
   // alpha-compositing every ancestor background, rather than treating a
   // transparent chip background as opaque black.
-  for (const width of [1440, 500, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    const metadataChips = page.locator('.article-meta-line span');
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(value => document.documentElement.setAttribute('data-theme', value), theme);
+    for (const width of [1440, 500, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const metadataChips = page.locator('.article-meta-line span');
     await expect(metadataChips.first()).toBeVisible();
     const minimumContrast = await metadataChips.evaluateAll(elements => {
       const parseColor = (value: string) => {
@@ -80,7 +82,8 @@ test('article reading surface uses comfortable line spacing and measures rendere
         return contrast(renderedForeground, background);
       }));
     });
-    expect(minimumContrast, `Metadata contrast at viewport width ${width}px`).toBeGreaterThanOrEqual(4.5);
+      expect(minimumContrast, `Metadata contrast in ${theme} theme at ${width}px`).toBeGreaterThanOrEqual(4.5);
+    }
   }
 });
 
